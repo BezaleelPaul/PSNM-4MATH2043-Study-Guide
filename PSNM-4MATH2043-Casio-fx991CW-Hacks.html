@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Casio fx-991CW Hacks for PSNM (4MATH2043)</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
+<style>
+  :root { --accent: #0f766e; --bg: #f8fafc; --card: #ffffff; --border: #cbd5e1; --text: #0f172a; }
+  * { box-sizing: border-box; }
+  body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; margin: 0; padding: 28px 38px; color: var(--text); background: var(--bg); line-height: 1.55; max-width: 980px; margin: 0 auto; }
+  h1 { color: #0f172a; border-bottom: 3px solid var(--accent); padding-bottom: 8px; font-size: 1.65rem; }
+  h2 { color: var(--accent); margin-top: 26px; border-left: 4px solid var(--accent); padding-left: 10px; font-size: 1.25rem; }
+  h3 { color: #1e293b; margin-top: 16px; font-size: 1.02rem; }
+  .card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 18px; margin: 12px 0; break-inside: avoid; }
+  .key { display: inline-block; background: #1e293b; color: #fff; font-family: monospace; font-size: 0.82rem; padding: 1px 6px; border-radius: 4px; margin: 0 1px; }
+  .menu { display: inline-block; background: #ccfbf1; color: #115e59; font-weight: 600; font-size: 0.84rem; padding: 1px 6px; border-radius: 4px; border: 1px solid #99f6e4; }
+  .warn { background: #fef3c7; border-left: 4px solid #d97706; padding: 10px 14px; border-radius: 6px; margin: 12px 0; font-size: 0.92rem; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 0.88rem; }
+  th, td { border: 1px solid var(--border); padding: 7px 10px; text-align: left; }
+  th { background: #f1f5f9; }
+  ul { margin: 6px 0; padding-left: 20px; }
+  @media print { body { background: #fff; padding: 0; } .card { box-shadow: none; } }
+</style>
+</head>
+<body>
+
+<h1>Casio fx-991CW — Exam Hacks &amp; Fast-Check Guide for PSNM (4MATH2043)</h1>
+<p><strong>Course:</strong> Probability, Statistics and Numerical Methods (Modules 1–5) | <strong>Calculator:</strong> Casio <code>fx-991CW</code> (ClassWiz)</p>
+
+<div class="warn">
+  <strong>Before You Start (30-Second Exam Setup):</strong>
+  <ul>
+    <li><strong>Turn ON Frequency Column in Statistics:</strong> <span class="key">HOME</span> &rarr; <span class="menu">Statistics</span> &rarr; <span class="key">TOOLS</span> &rarr; <span class="menu">Frequency</span> &rarr; <span class="menu">On</span>. (Needed for discrete RV mean/variance &amp; grouped data!)</li>
+    <li><strong>Use Radians for Calculus/Trig:</strong> <span class="key">SETTINGS</span> &rarr; <span class="menu">Calc Settings</span> &rarr; <span class="menu">Angle Unit</span> &rarr; <span class="menu">Radian</span> (critical for <code>sin(πx)</code> in Module 5 Q136!).</li>
+    <li><strong>Note on Log:</strong> On the fx-991CW, <span class="key">log</span> is base-10 (or <span class="key">SHIFT</span>+<span class="key">log</span> for <code>log_a(b)</code>), while <span class="key">ln</span> is natural log <code>log_e</code>.</li>
+  </ul>
+</div>
+
+
+<h2>Super Shortcuts: Cut Solving Time by 70% (Paper + fx-991CW)</h2>
+<div class="card">
+  <table>
+    <tr><th>Module</th><th>Super Shortcut</th><th>Saves Time On</th></tr>
+    <tr>
+      <td><strong>M1</strong></td>
+      <td><strong>Symmetry Rule:</strong> If $x$ is symmetric around $0$ with $P(-x)=P(x)$, then $E[X]=0$ instantly and $E[X^2] = 2\sum_{x&gt;0} x^2 P(x)$.<br><strong>Power-PDF Rule:</strong> For $f(x)=cx^2$ on $[0,a]$, $P(X \le b) = (b/a)^3$ directly!</td>
+      <td>Q23, Q24, Q27, Q29</td>
+    </tr>
+    <tr>
+      <td><strong>M2</strong></td>
+      <td><strong>Independent Factoring:</strong> If $f(x,y) = c\,g(x)h(y)$ on a rectangle, $c = [\sum g(x) \cdot \sum h(y)]^{-1}$.<br><strong>Symmetry Copy:</strong> If $f(x,y)$ is symmetric in $x,y$ on $[0,1]^2$, $E(X)=E(Y)$ and $\sigma_X=\sigma_Y$.<br><strong>Coding Trick:</strong> Set $X = (x - \bar{x})/h$ so $\sum X = 0 \implies a = \sum y / n$, $b = \sum Xy / \sum X^2$.</td>
+      <td>Q42, Q43, Q44, Q49, Q51–Q56</td>
+    </tr>
+    <tr>
+      <td><strong>M3</strong></td>
+      <td><strong>1-Line Sampling Check:</strong> Know $\mu_{\bar{x}}=\mu$ and $\sigma_{\bar{x}} = \frac{\sigma}{\sqrt{n}}$ (with rep) or $\frac{\sigma}{\sqrt{n}}\sqrt{\frac{N-n}{N-1}}$ (without rep) <em>before</em> listing samples.<br><strong>Spreadsheet $\chi^2$:</strong> <code>=(A1-B1)^2/B1</code> + Fill Formula + <code>=Sum(C1:C10)</code>.</td>
+      <td>Q71–Q75, Q86–Q90</td>
+    </tr>
+    <tr>
+      <td><strong>M4</strong></td>
+      <td><strong>Newton-Raphson 1-Key Loop:</strong> Store $x_0$ in <code>Ans</code>, run <code>Ans - f(Ans)/f'(Ans)</code>, press <span class="key">EXE</span> 3 times.<br><strong>Table Bracket:</strong> Use <span class="menu">Table</span> mode (step 1) to spot sign change $[a,b]$ in 5 seconds.</td>
+      <td>Q100, Q115–Q118</td>
+    </tr>
+    <tr>
+      <td><strong>M5</strong></td>
+      <td><strong>Laplace/CN Symmetry:</strong> Equal left/right BCs ($u_1=u_3$) shrinks $3\times 3 \to 2\times 2$. Anti-symmetric ($100$ top/left, $0$ bottom/right) gives $u_3=u_5=u_7=50$ immediately!<br><strong>3-Sec PDE Check:</strong> Ignore $u_x, u_y, u$, and RHS; only check $B^2 - 4AC$.<br><strong>Simultaneous Solver:</strong> <span class="menu">Equation</span> &rarr; <span class="menu">Simultaneous</span> solves Crank-Nicolson in 5s.</td>
+      <td>Q121–Q128, Q133, Q139–Q146, Q149</td>
+    </tr>
+  </table>
+</div>
+
+<h2>Module 1 Hacks: Probability Distributions</h2>
+
+<div class="card">
+  <h3>Hack 1.1: Instant Mean, Variance &amp; SD for Discrete RV (Q14, Q21–Q25, Q30)</h3>
+  <p><strong>Steps:</strong> <span class="key">HOME</span> &rarr; <span class="menu">Statistics</span> &rarr; <span class="menu">1-Variable</span></p>
+  <ol>
+    <li>Ensure <strong>Frequency = On</strong> (<span class="key">TOOLS</span> &rarr; <span class="menu">Frequency</span> &rarr; <span class="menu">On</span>).</li>
+    <li>Enter all $x$ values in column <strong>x</strong>, and probabilities $P(x)$ in column <strong>Freq</strong>. <em>(Tip: For Q23/Q24/Q25 with $k$, enter the coefficients $1, 2, 3\dots$ in <strong>Freq</strong> — the calculator automatically divides by $\sum 	ext{Freq} = 1/k$!)</em></li>
+    <li>Press <span class="key">OK</span> (or <span class="key">EXE</span>) &rarr; <span class="menu">1-Var Results</span>:
+      <ul>
+        <li><code>x̄</code> = <strong>Mean $E[X]$</strong></li>
+        <li><code>σ²x</code> = <strong>Variance $	ext{Var}(X)$</strong>, &nbsp;<code>σx</code> = <strong>Standard Deviation $\sigma$</strong></li>
+        <li><code>n</code> = $\sum 	ext{Freq}$ (verifies $\sum P(x) = 1$, or gives $1/k$ directly!)</li>
+      </ul>
+    </li>
+  </ol>
+  <p><em>Example (Q14):</em> Enter $x=[1..6]$, $	ext{Freq}=[0.15, 0.25, 0.30, 0.15, 0.10, 0.05]$ &rarr; instantly reads <code>x̄ = 2.95</code>, <code>σ²x = 1.8475</code>, <code>σx = 1.3592</code>.</p>
+</div>
+
+<div class="card">
+  <h3>Hack 1.2: Verify Continuous PDF Integrals (Q26–Q29)</h3>
+  <p><strong>Steps:</strong> <span class="key">HOME</span> &rarr; <span class="menu">Calculate</span> &rarr; <span class="key">CATALOG</span> &rarr; <span class="menu">Func Analysis</span> &rarr; <span class="menu">∫dx</span></p>
+  <p>Enter $\int_{1.5}^{2.5} e^{-x}\,dx$ &rarr; instantly gives <code>0.141045</code> (matches Q26!). Great for checking every definite integral in 3 seconds.</p>
+</div>
+
+<div class="card">
+  <h3>Hack 1.3: Binomial, Poisson &amp; Normal Probabilities</h3>
+  <p><strong>Steps:</strong> <span class="key">HOME</span> &rarr; <span class="menu">Distribution</span> &rarr; choose <span class="menu">Binomial PD/CD</span>, <span class="menu">Poisson PD/CD</span>, or <span class="menu">Normal CD</span>.</p>
+</div>
+
+<h2>Module 2 Hacks: Joint Probability &amp; Least Squares Curve Fitting</h2>
+
+<div class="card">
+  <h3>Hack 2.1: Instant Straight Line &amp; Parabola Fitting (Q37–Q38, Q51–Q57, Q60)</h3>
+  <p><strong>Steps:</strong> <span class="key">HOME</span> &rarr; <span class="menu">Statistics</span> &rarr; select:</p>
+  <ul>
+    <li><strong>Straight line ($y = a + bx$):</strong> <span class="menu">y = a + bx</span></li>
+    <li><strong>Parabola ($y = a + bx + cx^2$):</strong> <span class="menu">y = a + bx + cx²</span></li>
+  </ul>
+  <p>Enter $x$ and $y$ columns (keep <code>Freq = 1</code> or Off), press <span class="key">OK</span> &rarr; <span class="menu">Reg Results</span>:</p>
+  <ul>
+    <li>Reads <code>a</code>, <code>b</code> (and <code>c</code> for parabola) directly!</li>
+    <li>Press <span class="key">OK</span> &rarr; <span class="menu">Statistics Calc</span> (or use <span class="key">CATALOG</span> &rarr; <span class="menu">Statistics</span> &rarr; <code>Σx</code>, <code>Σx²</code>, <code>Σy</code>, <code>Σxy</code>) to copy the exact summation table totals onto your exam paper!</li>
+    <li><strong>Predict $y$ at $x=1300$ (Q55):</strong> In <span class="menu">Statistics Calc</span>, type <code>1300</code> then <span class="key">CATALOG</span> &rarr; <span class="menu">Statistics</span> &rarr; <span class="menu">Regression</span> &rarr; <code>ŷ</code> &rarr; <span class="key">EXE</span> = <code>225</code>!</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>Hack 2.2: Exponential Curves $y = ab^x$ &amp; $y = ae^{bx}$ (Q53, Q58, Q59)</h3>
+  <p><strong>Steps:</strong> <span class="key">HOME</span> &rarr; <span class="menu">Statistics</span> &rarr; select <span class="menu">y = a·b^x</span> (for Q53, Q58) or <span class="menu">y = a·e^(bx)</span> (for Q59).</p>
+  <p>Enter $(x, y)$ directly (no manual $\ln$ needed!) &rarr; <span class="menu">Reg Results</span> gives exact $a$ and $b$! <em>(Check: Q59 gives <code>a = 10.4063</code>, <code>b = -0.3299</code>.)</em></p>
+</div>
+
+<div class="card">
+  <h3>Hack 2.3: Joint PMF Marginals &amp; Correlation $
+ho(X,Y)$ (Q45–Q48)</h3>
+  <p>In <span class="menu">Statistics</span> &rarr; <span class="menu">y = a + bx</span> with <strong>Frequency = On</strong>, enter every $(x_i, y_j)$ pair and its probability $p_{ij}$ in <strong>Freq</strong> (multiply fractions by common denominator like $8$ if easier!). Then <span class="menu">Reg Results</span> gives <code>r</code> = <strong>$
+ho(X,Y)$</strong>, and <span class="menu">2-Var Results</span> gives <code>x̄</code>=$E(X)$, <code>ȳ</code>=$E(Y)$, <code>σx</code>, <code>σy</code>, and <code>Σxy/n</code>=$E(XY)$!</p>
+</div>
+
+<h2>Module 3 Hacks: Sampling &amp; Hypothesis Testing</h2>
+
+<div class="card">
+  <h3>Hack 3.1: Population Mean &amp; SD in 10 Seconds (Q71–Q75, Q88)</h3>
+  <p><span class="key">HOME</span> &rarr; <span class="menu">Statistics</span> &rarr; <span class="menu">1-Variable</span> (Frequency Off). Enter population $\{2,3,6,8,11\}$ &rarr; <code>x̄ = 6</code> ($\mu$), <code>σx = 3.2863</code> ($\sigma$). Note: <code>σx</code> uses $1/N$ (population SD), while <code>sx</code> uses $1/(n-1)$ (sample SD)!</p>
+</div>
+
+<div class="card">
+  <h3>Hack 3.2: Instant Chi-Square $\chi^2 = \sum rac{(O-E)^2}{E}$ via Spreadsheet (Q86–Q90)</h3>
+  <p><strong>Steps:</strong> <span class="key">HOME</span> &rarr; <span class="menu">Spreadsheet</span></p>
+  <ol>
+    <li>Enter Observed $O_i$ in Column <strong>A</strong> (e.g., <code>A1:A10</code>) and Expected $E_i$ in Column <strong>B</strong> (e.g., <code>B1:B10</code>).</li>
+    <li>In cell <code>C1</code>, enter formula: <code>=(A1-B1)^2/B1</code> and fill down (<span class="key">TOOLS</span> &rarr; <span class="menu">Fill Formula</span>) for all rows.</li>
+    <li>In <code>C11</code>, enter <code>=Sum(C1:C10)</code> &rarr; gives exact $\chi^2$ (e.g., <code>23.28</code> for Q87)!</li>
+  </ol>
+</div>
+
+<h2>Module 4 Hacks: Root Finding, Interpolation &amp; ODEs</h2>
+
+<div class="card">
+  <h3>Hack 4.1: Find Root Bracket $[a,b]$ Instantly with Table Mode (Q100, Q115–Q118)</h3>
+  <p><strong>Steps:</strong> <span class="key">HOME</span> &rarr; <span class="menu">Table</span> &rarr; define $f(x) = x^3 - 2x - 5$ &rarr; <span class="key">TOOLS</span> &rarr; <span class="menu">Table Range</span> (Start <code>0</code>, End <code>5</code>, Step <code>1</code>) &rarr; look for sign change ($f(2)=-1, f(3)=16$).</p>
+</div>
+
+<div class="card">
+  <h3>Hack 4.2: One-Button-Per-Iteration Newton-Raphson (Q100, Q115, Q116)</h3>
+  <p><strong>Steps:</strong> <span class="key">HOME</span> &rarr; <span class="menu">Calculate</span></p>
+  <ol>
+    <li>Type initial guess (e.g., <code>2</code>) and press <span class="key">EXE</span> (stores <code>2</code> in <code>Ans</code>).</li>
+    <li>Type the Newton-Raphson formula using <span class="key">Ans</span>:
+      <br><code>Ans - (Ans^3 - 2Ans - 5) ÷ (3Ans^2 - 2)</code></li>
+    <li>Every time you press <span class="key">EXE</span>, it prints the next iteration: <code>2.1</code> &rarr; <code>2.094568</code> &rarr; <code>2.094551</code>!</li>
+  </ol>
+  <p><em>Verify final root:</em> <span class="key">HOME</span> &rarr; <span class="menu">Equation</span> &rarr; <span class="menu">Polynomial</span> (degree 3) or <span class="menu">Solver</span>!</p>
+</div>
+
+<div class="card">
+  <h3>Hack 4.3: Verify RK4 &amp; Modified Euler Without Arithmetic Mistakes (Q104–Q111, Q119–Q120)</h3>
+  <p>Use <strong>Variables</strong> (<span class="key">VARIABLE</span> button) to store $x, y, k_1, k_2, k_3, k_4$ in <code>A, B, C, D, E, F</code>, or use <span class="key">Table</span> / <span class="key">Calculate</span> with <code>x</code> and <code>y</code> stored via <span class="key">STO</span> (<span class="key">SHIFT</span> + <span class="key">VARIABLE</span>).</p>
+</div>
+
+<h2>Module 5 Hacks: Laplace, Liebmann, Bender-Schmidt &amp; Crank-Nicolson</h2>
+
+<div class="card">
+  <h3>Hack 5.1: Solve 2×2 &amp; 3×3 Crank-Nicolson / Laplace Systems in 5 Seconds (Q133, Q139–Q141)</h3>
+  <p><strong>Steps:</strong> <span class="key">HOME</span> &rarr; <span class="menu">Equation</span> &rarr; <span class="menu">Simultaneous</span> &rarr; choose <strong>3 Unknowns</strong> (or <strong>4 Unknowns</strong> for Q133!).</p>
+  <p>Enter the matrix coefficients directly:</p>
+  <ul>
+    <li><em>Q139 Crank-Nicolson:</em> Enter <code>[4, -1, 0 | 25]</code>, <code>[-1, 4, -1 | 37.5]</code>, <code>[0, -1, 4 | 25]</code> &rarr; <span class="key">EXE</span> gives <code>x = 9.8214</code>, <code>y = 14.2857</code>, <code>z = 9.8214</code>!</li>
+    <li><em>Q133 Laplace (4 unknowns):</em> Enter the $4	imes 4$ five-point system &rarr; <span class="key">EXE</span> gives <code>45.833</code>, <code>40.417</code>, <code>22.917</code>, <code>15.833</code>!</li>
+  </ul>
+</div>
+
+<div class="card">
+  <h3>Hack 5.2: Bender-Schmidt Grid in Spreadsheet Mode (Q136–Q138, Q147, Q150)</h3>
+  <p><strong>Steps:</strong> <span class="key">HOME</span> &rarr; <span class="menu">Spreadsheet</span></p>
+  <ol>
+    <li>Row 1 (<code>A1:F1</code>): enter initial values $u(x,0)$ (e.g., <code>0, 24, 84, 144, 144, 0</code> for Q137).</li>
+    <li>Set boundary columns <code>A</code> and <code>F</code> to <code>0</code>.</li>
+    <li>In <code>B2</code>, enter <code>=(A1+C1)/2</code> and fill across <code>B2:E2</code> and down to Row 7 &rarr; reads every time step up to $t=3$ s automatically!</li>
+  </ol>
+</div>
+
+</body>
+</html>

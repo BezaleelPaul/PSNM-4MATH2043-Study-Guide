@@ -1,0 +1,3367 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PSNM (4MATH2043) — All-In-One Study Guide &amp; Question Bank</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.css">
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/katex.min.js"></script>
+<script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.11/dist/contrib/auto-render.min.js"
+  onload="renderMathInElement(document.body, {
+    delimiters: [
+      {left: '$$', right: '$$', display: true},
+      {left: '$', right: '$', display: false}
+    ],
+    throwOnError: false
+  });"></script>
+<style>
+  :root {
+    --bg: #f8fafc;
+    --card: #ffffff;
+    --text: #1e293b;
+    --muted: #64748b;
+    --accent: #2563eb;
+    --accent-soft: #eff6ff;
+    --border: #e2e8f0;
+    --sidebar-w: 270px;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.65;
+  }
+  .sidebar {
+    position: fixed; top: 0; left: 0; bottom: 0; width: var(--sidebar-w);
+    background: #0f172a; color: #e2e8f0; padding: 20px 16px; overflow-y: auto;
+    z-index: 100;
+  }
+  .sidebar h2 { font-size: 1rem; margin: 0 0 4px; color: #fff; }
+  .sidebar .sub { font-size: 0.78rem; color: #94a3b8; margin-bottom: 14px; }
+  .sidebar input {
+    width: 100%; padding: 8px 10px; border-radius: 6px; border: 1px solid #334155;
+    background: #1e293b; color: #fff; font-size: 0.85rem; margin-bottom: 12px;
+  }
+  .sidebar .nav-group { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: #94a3b8; margin: 14px 0 6px; }
+  .sidebar a {
+    display: block; color: #cbd5e1; text-decoration: none; font-size: 0.85rem;
+    padding: 5px 8px; border-radius: 5px; margin-bottom: 2px;
+  }
+  .sidebar a:hover { background: #1e293b; color: #fff; }
+  .controls { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 12px; }
+  .btn {
+    background: var(--accent); color: #fff; border: none; border-radius: 6px;
+    padding: 6px 10px; font-size: 0.78rem; cursor: pointer; font-weight: 600;
+  }
+  .btn.secondary { background: #334155; }
+  .btn:hover { opacity: 0.9; }
+  .main {
+    margin-left: var(--sidebar-w); padding: 32px 44px; max-width: 1100px;
+  }
+  h1 { font-size: 1.75rem; color: #0f172a; border-bottom: 3px solid var(--accent); padding-bottom: 8px; margin-top: 32px; }
+  h2 { font-size: 1.35rem; color: #1e40af; margin-top: 28px; }
+  h3 { font-size: 1.05rem; color: #0f172a; margin: 0; }
+  table {
+    border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.9rem; background: #fff;
+  }
+  th, td { border: 1px solid var(--border); padding: 8px 12px; text-align: left; }
+  th { background: #f1f5f9; font-weight: 600; color: #0f172a; }
+  tr:nth-child(even) td { background: #fafafa; }
+  .q-card {
+    background: var(--card); border: 1px solid var(--border); border-left: 4px solid var(--accent);
+    border-radius: 8px; margin: 16px 0; padding: 14px 18px;
+    box-shadow: 0 1px 3px rgba(0,0,0,0.04);
+  }
+  .q-header {
+    display: flex; justify-content: space-between; align-items: flex-start; gap: 12px;
+    cursor: pointer;
+  }
+  .q-header h3 em { color: var(--accent); font-style: normal; font-size: 0.82rem; background: var(--accent-soft); padding: 2px 8px; border-radius: 12px; white-space: nowrap; }
+  .q-solution { margin-top: 10px; padding-top: 10px; border-top: 1px dashed var(--border); }
+  .q-card.collapsed .q-solution { display: none; }
+  .katex-display { overflow-x: auto; overflow-y: hidden; padding: 4px 0; }
+  code { background: #f1f5f9; padding: 2px 5px; border-radius: 4px; font-size: 0.88em; }
+  @media (max-width: 900px) {
+    .sidebar { position: static; width: 100%; }
+    .main { margin-left: 0; padding: 18px; }
+  }
+  @media print {
+    .sidebar { display: none; }
+    .main { margin-left: 0; max-width: 100%; padding: 0; }
+    .q-card { break-inside: avoid; box-shadow: none; }
+    .q-card.collapsed .q-solution { display: block !important; }
+  }
+</style>
+</head>
+<body>
+<aside class="sidebar">
+  <h2>PSNM (4MATH2043)</h2>
+  <div class="sub">All-In-One Study Guide &amp; 150 Q&amp;A</div>
+  <input type="text" id="searchBox" placeholder="Search Q#, topic, formula..." oninput="filterCards()">
+  <div class="controls">
+    <button class="btn" onclick="toggleAll(false)">Expand All</button>
+    <button class="btn secondary" onclick="toggleAll(true)">Hide Answers</button>
+    <button class="btn secondary" onclick="window.print()">Print / PDF</button>
+  </div>
+  <div class="nav-group">Overview &amp; Formulas</div>
+  <a href="#part-1-complete-source-document-analysis-see-exam-blueprint">Part 1: Files &amp; SEE Blueprint</a>
+  <a href="#part-2-complete-formula-sheets-definitions-class-note-conventions-modules-15">Part 2: Formula Sheets (M1–M5)</a>
+  <div class="nav-group">Question Bank (Q1–Q150)</div>
+  <a href="#module-1-probability-distributions-co1">Module 1: Probability (Q1–Q30)</a>
+  <a href="#module-2-joint-probability-distributions-curve-fitting-co2">Module 2: Joint Prob &amp; Curves (Q31–Q60)</a>
+  <a href="#module-3-testing-of-hypothesis-sampling-distributions-co3">Module 3: Hypothesis Testing (Q61–Q90)</a>
+  <a href="#module-4-numerical-methods-i-co4">Module 4: Numerical I (Q91–Q120)</a>
+  <a href="#module-5-numerical-methods-ii-partial-differential-equations-co5">Module 5: Numerical II / PDEs (Q121–Q150)</a>
+</aside>
+<main class="main">
+  <h1 id="psnm-4math2043-all-in-one-master-study-guide-complete-question-bank-with-solutions">PSNM (<code>4MATH2043</code>) — All-In-One Master Study Guide &amp; Complete Question Bank with Solutions</h1>
+<ul>
+<li><strong>Institution:</strong> CMR University — School of Engineering and Technology</li>
+<li><strong>Course:</strong> <code>4MATH2043</code> — <em>Probability, Statistics and Numerical Methods (PSNM)</em></li>
+<li><strong>Semester:</strong> III | <strong>Academic Year:</strong> 2026–2027 | <strong>Batch:</strong> 2025 | <strong>Branches:</strong> CSE / IT / AIML / CST / CE / DS</li>
+</ul>
+<hr />
+<h2 id="part-1-complete-source-document-analysis-see-exam-blueprint">PART 1: Complete Source Document Analysis &amp; SEE Exam Blueprint</h2>
+<h3 id="11-inventory-of-all-7-source-files-analyzed">1.1 Inventory of All 7 Source Files Analyzed</h3>
+<table>
+<thead>
+<tr>
+<th>#</th>
+<th>File Name</th>
+<th>Format &amp; Size</th>
+<th>Contents &amp; Role</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td><code>WhatsApp Image 2026-11-26 at 16.14.48.jpeg</code></td>
+<td>JPEG (65 KB)</td>
+<td><strong>SEE 100-Mark Exam Blueprint</strong> (Section A: <code>10×2=20</code>, Section B: <code>5×16=80</code>).</td>
+</tr>
+<tr>
+<td>2</td>
+<td><code>PSNM-4MATH2043-QB final(1).xlsx</code></td>
+<td>Excel (894 KB, 358 rows, 84 images)</td>
+<td><strong>Official Question Bank</strong>: 150 questions (30/module: 10 Part-A + 20 Part-B). 83 question image placements + 1 logo. <strong>Q49</strong> has 2 images; <strong>Q50</strong> is blank; 7 duplicate pairs exist.</td>
+</tr>
+<tr>
+<td>3</td>
+<td><code>Module 1-PSNM.pdf</code></td>
+<td>Scanned PDF (24 pages)</td>
+<td>Handwritten notes &amp; worked solutions for <strong>Module 1</strong> (Probability Distributions + Exponential MGF).</td>
+</tr>
+<tr>
+<td>4</td>
+<td><code>Module-2 (PSNM).pdf</code></td>
+<td>Scanned PDF (48 pages)</td>
+<td>Handwritten notes &amp; worked solutions for <strong>Module 2</strong> (Joint PMF/PDF, Covariance, Correlation, Least Squares Curve Fitting).</td>
+</tr>
+<tr>
+<td>5</td>
+<td><code>Module 3-PSNM.pdf</code></td>
+<td>Scanned PDF (27 pages)</td>
+<td>Handwritten notes &amp; worked solutions for <strong>Module 3</strong> (Sampling Distributions, Z-test, t-test, Chi-Square test + 2-sample formulas).</td>
+</tr>
+<tr>
+<td>6</td>
+<td><code>Module 4-PSNM.pdf</code></td>
+<td>Scanned PDF (35 pages)</td>
+<td>Handwritten notes &amp; worked solutions for <strong>Module 4</strong> (Newton-Raphson, Regula-Falsi, Taylor Series, Modified Euler, RK4, Milne's Method).</td>
+</tr>
+<tr>
+<td>7</td>
+<td><code>PSNM_Module-5.pdf</code></td>
+<td>Scanned PDF (21 pages)</td>
+<td>Handwritten notes &amp; worked solutions for <strong>Module 5</strong> (PDE Classification, 5-Point Formula, Liebmann's Method with SFPF/DFPF init, Bender-Schmidt, Crank-Nicolson).</td>
+</tr>
+</tbody>
+</table>
+<h3 id="12-see-exam-paper-structure-total-100-marks">1.2 SEE Exam Paper Structure (<code>Total = 100 Marks</code>)</h3>
+<ul>
+<li><strong>Section A — Short Answers (<code>10 × 2 = 20 Marks</code>, all compulsory):</strong></li>
+<li><code>Q1, Q2</code> → Module 1 | <code>Q3, Q4</code> → Module 2 | <code>Q5, Q6</code> → Module 3 | <code>Q7, Q8</code> → Module 4 | <code>Q9, Q10</code> → Module 5</li>
+<li><strong>Section B — Long Answers (<code>5 × 16 = 80 Marks</code>, internal <code>OR</code> choice per module):</strong></li>
+<li><strong>Module 1:</strong> <code>(Q11, Q12)</code> <strong>OR</strong> <code>(Q13, Q14)</code></li>
+<li><strong>Module 2:</strong> <code>(Q15, Q16)</code> <strong>OR</strong> <code>(Q17, Q18)</code></li>
+<li><strong>Module 3:</strong> <code>(Q19, Q20)</code> <strong>OR</strong> <code>(Q21, Q22)</code></li>
+<li><strong>Module 4:</strong> <code>(Q23, Q24)</code> <strong>OR</strong> <code>(Q25, Q26)</code></li>
+<li><strong>Module 5:</strong> <code>(Q27, Q28)</code> <strong>OR</strong> <code>(Q29, Q30)</code></li>
+</ul>
+<hr />
+<h2 id="part-2-complete-formula-sheets-definitions-class-note-conventions-modules-15">PART 2: Complete Formula Sheets, Definitions &amp; Class-Note Conventions (Modules 1–5)</h2>
+<h3 id="module-1-probability-distributions-co1">Module 1: Probability Distributions (<code>CO1</code>)</h3>
+<ul>
+<li><strong>Basic Terms (from PDF p.1):</strong></li>
+<li><em>Random Experiment:</em> Experiment whose outcome cannot be predicted with certainty.</li>
+<li><em>Probability:</em> $P = \frac{\text{Favourable events}}{\text{Exhaustive (maximum) events}}$, $q = 1 - p \implies p + q = 1$.</li>
+<li><em>Sample Space ($S$):</em> Set of all possible outcomes.</li>
+<li><em>Trial &amp; Event:</em> Performing an experiment is a trial; an outcome/subset of $S$ is an event.</li>
+<li><strong>Distributions Summary:</strong></li>
+</ul>
+<table>
+<thead>
+<tr>
+<th>Distribution</th>
+<th>PMF / PDF</th>
+<th>Mean $E[X]$</th>
+<th>Variance $\text{Var}(X)$</th>
+<th>MGF $M_X(t)$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Binomial</strong> $B(n,p)$</td>
+<td>$\binom{n}{x}p^x q^{n-x},\; x=0..n$</td>
+<td>$np$</td>
+<td>$npq$</td>
+<td>$(q + pe^t)^n$</td>
+</tr>
+<tr>
+<td><strong>Poisson</strong> $P(\lambda)$</td>
+<td>$\frac{e^{-\lambda}\lambda^x}{x!},\; x=0,1,2,\dots$</td>
+<td>$\lambda$</td>
+<td>$\lambda$</td>
+<td>$e^{\lambda(e^t - 1)}$</td>
+</tr>
+<tr>
+<td><strong>Exponential</strong> ($\lambda &gt; 0$)</td>
+<td>$\lambda e^{-\lambda x},\; x \ge 0$</td>
+<td>$\frac{1}{\lambda}$</td>
+<td>$\frac{1}{\lambda^2}$</td>
+<td>$\frac{\lambda}{\lambda - t}$ <em>(PDF p.8)</em></td>
+</tr>
+<tr>
+<td><strong>Normal</strong> $N(\mu, \sigma^2)$</td>
+<td>$\frac{1}{\sigma\sqrt{2\pi}}e^{-\frac{(x-\mu)^2}{2\sigma^2}}$</td>
+<td>$\mu$</td>
+<td>$\sigma^2$</td>
+<td>$\exp\!\left(\mu t + \frac{1}{2}\sigma^2 t^2\right)$</td>
+</tr>
+</tbody>
+</table>
+<h3 id="module-2-joint-probability-curve-fitting-co2">Module 2: Joint Probability &amp; Curve Fitting (<code>CO2</code>)</h3>
+<ul>
+<li><strong>Joint &amp; Marginal Distributions:</strong></li>
+<li><em>Discrete:</em> $p(x_i,y_j) \ge 0$, $\sum_i\sum_j p(x_i,y_j)=1$; Marginals: $f(x_i)=\sum_j p_{ij}$, $g(y_j)=\sum_i p_{ij}$.</li>
+<li><em>Continuous:</em> $f(x,y) \ge 0$, $\iint f(x,y)\,dx\,dy = 1$; Marginals: $f_X(x)=\int f(x,y)\,dy$, $f_Y(y)=\int f(x,y)\,dx$.</li>
+<li><strong>Expectation, Covariance &amp; Correlation:</strong></li>
+<li>$\text{Cov}(X,Y) = E(XY) - E(X)E(Y)$</li>
+<li>$\rho(X,Y) = \frac{\text{Cov}(X,Y)}{\sigma_X \sigma_Y}$, where $\sigma_X^2 = E(X^2) - [E(X)]^2$, $\sigma_Y^2 = E(Y^2) - [E(Y)]^2$.</li>
+<li><strong>Method of Least Squares (Normal Equations):</strong></li>
+<li><em>Straight line</em> $y = a + bx$: $\sum y = na + b\sum x$, $\;\sum xy = a\sum x + b\sum x^2$. <em>(Tip from PDF p.34: shift/scale $X = \frac{x - x_0}{h}$ when $x$ values are large and equally spaced!)</em></li>
+<li><em>Parabola</em> $y = a + bx + cx^2$: $\sum y = na + b\sum x + c\sum x^2$, $\;\sum xy = a\sum x + b\sum x^2 + c\sum x^3$, $\;\sum x^2y = a\sum x^2 + b\sum x^3 + c\sum x^4$.</li>
+<li><em>Exponential</em> $y = ab^x$ / $y = ae^{bx}$: Take $\log$ on both sides to linearize to $Y = A + Bx$.</li>
+</ul>
+<h3 id="module-3-sampling-hypothesis-testing-co3">Module 3: Sampling &amp; Hypothesis Testing (<code>CO3</code>)</h3>
+<ul>
+<li><strong>Population vs. Sample (from PDF p.1):</strong></li>
+<li><em>Population (Parameters):</em> Size $N$, Mean $\mu$, SD $\sigma$, Proportion $P$.</li>
+<li><em>Sample (Statistics):</em> Size $n$, Mean $\bar{x}$, SD $s$, Proportion $p$.</li>
+<li><strong>Sampling Distribution of Means:</strong></li>
+<li>$\mu_{\bar{x}} = \mu$.</li>
+<li><em>With replacement:</em> $\sigma_{\bar{x}} = \frac{\sigma}{\sqrt{n}}$. <em>Without replacement:</em> $\sigma_{\bar{x}} = \frac{\sigma}{\sqrt{n}}\sqrt{\frac{N-n}{N-1}}$.</li>
+<li><strong>5-Step Hypothesis Testing &amp; Critical Values (PDF p.13–14, 18):</strong></li>
+<li><strong>One-Sample Z-test ($n \ge 30$ or $\sigma$ known):</strong> $Z = \frac{\bar{x} - \mu}{\sigma/\sqrt{n}}$. Critical $Z$: Two-tailed $\pm 1.96$ ($5\%$), $\pm 2.58$ ($1\%$); One-tailed $\pm 1.645$ ($5\%$), $\pm 2.33$ ($1\%$).</li>
+<li><strong>Two-Sample Z-test (PDF p.18):</strong> $Z = \frac{\bar{x}_1 - \bar{x}_2}{\sqrt{\frac{\sigma_1^2}{n_1} + \frac{\sigma_2^2}{n_2}}}$.</li>
+<li><strong>One-Sample t-test ($n &lt; 30$, $\text{df}=n-1$):</strong> $t = \frac{\bar{x} - \mu}{s/\sqrt{n}}$ <em>(class-note convention)</em>.</li>
+<li><strong>Two-Sample t-test (PDF p.18):</strong> $t = \frac{\bar{x}_1 - \bar{x}_2}{s\sqrt{\frac{1}{n_1} + \frac{1}{n_2}}}$ with pooled $s$.</li>
+<li><strong>Chi-Square Goodness of Fit ($\text{df}=n-1$):</strong> $\chi^2 = \sum \frac{(O_i - E_i)^2}{E_i}$.</li>
+</ul>
+<h3 id="module-4-numerical-methods-i-co4">Module 4: Numerical Methods — I (<code>CO4</code>)</h3>
+<ul>
+<li><strong>Root Finding:</strong></li>
+<li><em>Newton-Raphson:</em> $x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}$.</li>
+<li><em>Regula-Falsi:</em> $x_2 = \frac{x_0 f(x_1) - x_1 f(x_0)}{f(x_1) - f(x_0)}$ on $[x_0, x_1]$ with $f(x_0)f(x_1) &lt; 0$.</li>
+<li><strong>Newton's Forward Interpolation:</strong> $f(x_0 + ph) = y_0 + p\Delta y_0 + \frac{p(p-1)}{2!}\Delta^2 y_0 + \frac{p(p-1)(p-2)}{3!}\Delta^3 y_0 + \cdots$, $p = \frac{x - x_0}{h}$.</li>
+<li><strong>ODE Solvers ($\frac{dy}{dx} = f(x,y)$, $y(x_0)=y_0$):</strong></li>
+<li><em>Taylor's Series:</em> $y(x) = y_0 + (x-x_0)y_0' + \frac{(x-x_0)^2}{2!}y_0'' + \frac{(x-x_0)^3}{3!}y_0''' + \cdots$ <em>(Extra PDF p.9 example: $y' = x^2y - 1, y(0)=1 \implies y(0.1) = 0.9003$)</em>.</li>
+<li><em>Modified Euler:</em> Predictor $y_1^{(0)} = y_0 + h f(x_0,y_0)$; Corrector $y_1^{(k+1)} = y_0 + \frac{h}{2}[f(x_0,y_0) + f(x_1, y_1^{(k)})]$.</li>
+<li><em>Runge-Kutta 4th Order (RK4):</em> $k_1 = hf(x_0,y_0)$, $k_2 = hf(x_0+\frac{h}{2}, y_0+\frac{k_1}{2})$, $k_3 = hf(x_0+\frac{h}{2}, y_0+\frac{k_2}{2})$, $k_4 = hf(x_0+h, y_0+k_3)$, $y_1 = y_0 + \frac{1}{6}(k_1 + 2k_2 + 2k_3 + k_4)$.</li>
+<li><em>Milne's Predictor-Corrector:</em> $y_4^{(p)} = y_0 + \frac{4h}{3}(2y_1' - y_2' + 2y_3')$; $y_4^{(c)} = y_2 + \frac{h}{3}(y_2' + 4y_3' + y_4')$.</li>
+</ul>
+<h3 id="module-5-numerical-methods-ii-pdes-co5">Module 5: Numerical Methods — II (PDEs) (<code>CO5</code>)</h3>
+<ul>
+<li><strong>2nd-Order Linear PDE Classification:</strong> $A u_{xx} + B u_{xy} + C u_{yy} + \dots = G$, $\Delta = B^2 - 4AC$:</li>
+<li>$\Delta &lt; 0 \implies$ <strong>Elliptic</strong> | $\Delta = 0 \implies$ <strong>Parabolic</strong> | $\Delta &gt; 0 \implies$ <strong>Hyperbolic</strong>.</li>
+<li><strong>Laplace's Equation ($u_{xx} + u_{yy} = 0$):</strong></li>
+<li><em>Standard 5-Point Formula (SFPF):</em> $u_{i,j} = \frac{1}{4}(u_{i-1,j} + u_{i+1,j} + u_{i,j-1} + u_{i,j+1})$.</li>
+<li><em>Diagonal 5-Point Formula (DFPF):</em> $u_{i,j} = \frac{1}{4}(u_{i-1,j-1} + u_{i+1,j-1} + u_{i-1,j+1} + u_{i+1,j+1})$.</li>
+<li><em>Class-Note Liebmann Initialization (PDF pp. 5, 10, 12–13):</em> Compute $u_5$ by SFPF (step $2h$), then corners $u_1, u_3, u_7, u_9$ by DFPF, then edge midpoints $u_2, u_4, u_6, u_8$ by SFPF, then iterate Gauss-Seidel (Liebmann).</li>
+<li><strong>1D Heat Equation ($u_{xx} = a\,u_t$, where $a = 1/c^2$):</strong></li>
+<li><em>Bender-Schmidt Explicit Formula</em> ($\lambda = \frac{k}{a h^2} = \frac{1}{2} \implies k = \frac{a h^2}{2}$): $u_{i,j+1} = \frac{1}{2}(u_{i-1,j} + u_{i+1,j})$.</li>
+<li><em>Crank-Nicolson Simplified Formula</em> ($\lambda = \frac{k}{a h^2} = 1 \implies k = a h^2$): $u_{i,j+1} = \frac{1}{4}(u_{i-1,j+1} + u_{i+1,j+1} + u_{i-1,j} + u_{i+1,j})$.</li>
+</ul>
+<hr />
+<h2 id="part-3-complete-question-bank-with-detailed-solutions-q1q150">PART 3: Complete Question Bank with Detailed Solutions (Q1–Q150)</h2>
+<h1 id="module-1-probability-distributions-co1_1">MODULE 1: Probability Distributions (<code>CO1</code>)</h1>
+<h2 id="part-a-2-mark-questions-q1q10">Part A — 2-Mark Questions (Q1–Q10)</h2>
+<div class="q-card" id="q1" data-q="q1">
+  <div class="q-header"><h3 id="q1-define-trial-and-events-l1-co1-2-marks">Q1. Define trial and Events. <em>(L1, CO1, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li><strong>Trial:</strong> Performing a random experiment once is called a <strong>trial</strong> (e.g., tossing a coin once).</li>
+<li><strong>Event:</strong> Any possible outcome or a subset of the sample space $S$ of a random experiment is called an <strong>event</strong> (e.g., getting a Head or a Tail when tossing a coin).</li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q2" data-q="q2">
+  <div class="q-header"><h3 id="q2-define-sample-space-l1-co1-2-marks">Q2. Define Sample space. <em>(L1, CO1, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>The set of <strong>all possible outcomes</strong> of a random experiment is called the <strong>sample space</strong>, denoted by $S$.</li>
+<li><em>Example:</em> For a single coin toss, $S = \{H, T\}$; for a die roll, $S = \{1, 2, 3, 4, 5, 6\}$.</li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q3" data-q="q3">
+  <div class="q-header"><h3 id="q3-define-random-variable-and-types-l1-co1-2-marks">Q3. Define Random Variable and types. <em>(L1, CO1, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>A <strong>Random Variable (RV)</strong> $X$ is a real-valued function defined on the sample space $S$ that assigns a real number $X(\omega)$ to each outcome $\omega \in S$.</li>
+<li><strong>Types:</strong></li>
+<li><strong>Discrete Random Variable:</strong> Takes a finite or countably infinite set of isolated values (e.g., $0, 1, 2, \dots$).</li>
+<li><strong>Continuous Random Variable:</strong> Takes any real value within an interval $(a, b)$ or $(-\infty, \infty)$.</li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q4" data-q="q4">
+  <div class="q-header"><h3 id="q4-write-the-properties-of-discrete-random-variable-and-continuous-random-variable-l2-co1-2-marks">Q4. Write the properties of Discrete Random variable and Continuous Random variable. <em>(L2, CO1, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li><strong>Discrete RV (PMF $P(X = x_i) = p(x_i)$):</strong></li>
+<li>$p(x_i) \ge 0$ for all $x_i$</li>
+<li>$\sum_{i} p(x_i) = 1$</li>
+<li><strong>Continuous RV (PDF $f(x)$):</strong></li>
+<li>$f(x) \ge 0$ for all $x \in (-\infty, \infty)$</li>
+<li>$\int_{-\infty}^{\infty} f(x)\,dx = 1$</li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q5" data-q="q5">
+  <div class="q-header"><h3 id="q5-define-the-binomial-distribution-and-write-its-probability-mass-function-l1-co1-2-marks">Q5. Define the Binomial distribution and write its probability mass function. <em>(L1, CO1, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>A discrete random variable $X$ representing the number of successes in $n$ independent Bernoulli trials, each with constant probability of success $p$ (and failure $q = 1 - p$), follows a <strong>Binomial distribution</strong> $B(n, p)$.</li>
+<li><strong>PMF:</strong>
+  $$P(X = x) = \binom{n}{x} p^x q^{n-x}, \quad x = 0, 1, 2, \dots, n, \quad (p + q = 1)$$</li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q6" data-q="q6">
+  <div class="q-header"><h3 id="q6-state-poisson-distribution-l2-co1-2-marks">Q6. State Poisson distribution. <em>(L2, CO1, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>A discrete random variable $X$ follows a <strong>Poisson distribution</strong> with parameter $\lambda &gt; 0$ (average rate of occurrence) if its PMF is:
+  $$P(X = x) = \frac{e^{-\lambda} \lambda^x}{x!}, \quad x = 0, 1, 2, \dots$$</li>
+<li>It is the limiting case of Binomial distribution as $n \to \infty$, $p \to 0$ such that $np = \lambda$ (finite).</li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q7" data-q="q7">
+  <div class="q-header"><h3 id="q7-state-exponential-distribution-l2-co1-2-marks">Q7. State exponential distribution. <em>(L2, CO1, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>A continuous random variable $X$ follows an <strong>Exponential distribution</strong> with rate parameter $\alpha &gt; 0$ (or $\lambda &gt; 0$) if its PDF is:
+  $$f(x) = \begin{cases} \alpha e^{-\alpha x}, &amp; x \ge 0 \\ 0, &amp; x &lt; 0 \end{cases}$$</li>
+<li>Mean $= \frac{1}{\alpha}$, Variance $= \frac{1}{\alpha^2}$.</li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q8" data-q="q8">
+  <div class="q-header"><h3 id="q8-state-normal-distribution-l2-co1-2-marks">Q8. State normal distribution. <em>(L2, CO1, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>A continuous random variable $X$ follows a <strong>Normal distribution</strong> with mean $\mu$ and variance $\sigma^2$ ($\sigma &gt; 0$), denoted $N(\mu, \sigma^2)$, if its PDF is:
+  $$f(x) = \frac{1}{\sigma\sqrt{2\pi}} \exp\!\left(-\frac{(x-\mu)^2}{2\sigma^2}\right), \quad -\infty &lt; x &lt; \infty$$</li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q9" data-q="q9">
+  <div class="q-header"><h3 id="q9-state-any-two-properties-of-the-normal-distribution-l2-co1-2-marks">Q9. State any two properties of the normal distribution. <em>(L2, CO1, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ol>
+<li>The normal curve is <strong>bell-shaped and symmetric</strong> about the mean $x = \mu$, so <strong>Mean = Median = Mode = $\mu$</strong>.</li>
+<li>The total area under the normal curve is $1$, and the curve approaches the $x$-axis asymptotically as $x \to \pm\infty$ (with points of inflection at $x = \mu \pm \sigma$).</li>
+</ol>
+</div>
+</div>
+<div class="q-card" id="q10" data-q="q10">
+  <div class="q-header"><h3 id="q10-write-the-moment-generating-function-mgf-of-a-poisson-distribution-with-parameter-math_267-l2-co1-2-marks">Q10. Write the moment generating function (MGF) of a Poisson distribution with parameter $\lambda$. <em>(L2, CO1, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<p>$$M_X(t) = E(e^{tX}) = \sum_{x=0}^{\infty} e^{tx} \frac{e^{-\lambda}\lambda^x}{x!} = e^{-\lambda} \sum_{x=0}^{\infty} \frac{(\lambda e^t)^x}{x!} = e^{-\lambda} e^{\lambda e^t} = e^{\lambda(e^t - 1)}$$</p>
+</div>
+</div>
+<hr />
+<h2 id="part-b-8-mark-questions-q11q30">Part B — 8-Mark Questions (Q11–Q30)</h2>
+<div class="q-card" id="q11" data-q="q11">
+  <div class="q-header"><h3 id="q11-derive-mean-and-variance-of-binomial-distribution-l2-co1-8-marks">Q11. Derive mean and variance of Binomial distribution. <em>(L2, CO1, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>PMF:</strong> $P(X=x) = \binom{n}{x} p^x q^{n-x}$ for $x=0,1,\dots,n$, where $p+q=1$.</p>
+<ol>
+<li>
+<p><strong>Mean ($E[X]$):</strong>
+   $$E[X] = \sum_{x=0}^{n} x \binom{n}{x} p^x q^{n-x} = \sum_{x=1}^{n} x \frac{n!}{x!(n-x)!} p^x q^{n-x}$$
+   $$= np \sum_{x=1}^{n} \frac{(n-1)!}{(x-1)!(n-x)!} p^{x-1} q^{(n-1)-(x-1)}$$
+   Let $k = x - 1$:
+   $$E[X] = np \sum_{k=0}^{n-1} \binom{n-1}{k} p^k q^{(n-1)-k} = np(p+q)^{n-1} = np(1)^{n-1} = \mathbf{np}$$</p>
+</li>
+<li>
+<p><strong>Variance ($\text{Var}(X) = E[X^2] - (E[X])^2$):</strong>
+   First compute $E[X(X-1)]$:
+   $$E[X(X-1)] = \sum_{x=2}^{n} x(x-1) \frac{n!}{x!(n-x)!} p^x q^{n-x} = n(n-1)p^2 \sum_{x=2}^{n} \binom{n-2}{x-2} p^{x-2} q^{n-x}$$
+   $$= n(n-1)p^2 (p+q)^{n-2} = n(n-1)p^2$$
+   Now $E[X^2] = E[X(X-1)] + E[X] = n(n-1)p^2 + np = n^2 p^2 - np^2 + np$.
+   Therefore:
+   $$\text{Var}(X) = (n^2 p^2 - np^2 + np) - (np)^2 = np(1 - p) = \mathbf{npq}$$</p>
+</li>
+</ol>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q12" data-q="q12">
+  <div class="q-header"><h3 id="q12-derive-mean-and-variance-of-poisson-distribution-l2-co1-8-marks">Q12. Derive mean and variance of Poisson distribution. <em>(L2, CO1, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>PMF:</strong> $P(X=x) = \frac{e^{-\lambda}\lambda^x}{x!}$, $x = 0, 1, 2, \dots$ ($\lambda &gt; 0$).</p>
+<ol>
+<li>
+<p><strong>Mean ($E[X]$):</strong>
+   $$E[X] = \sum_{x=0}^{\infty} x \frac{e^{-\lambda}\lambda^x}{x!} = \sum_{x=1}^{\infty} \frac{e^{-\lambda}\lambda^x}{(x-1)!} = \lambda e^{-\lambda} \sum_{x=1}^{\infty} \frac{\lambda^{x-1}}{(x-1)!} = \lambda e^{-\lambda} e^{\lambda} = \mathbf{\lambda}$$</p>
+</li>
+<li>
+<p><strong>Variance ($\text{Var}(X)$):</strong>
+   $$E[X(X-1)] = \sum_{x=2}^{\infty} x(x-1)\frac{e^{-\lambda}\lambda^x}{x!} = \lambda^2 e^{-\lambda} \sum_{x=2}^{\infty} \frac{\lambda^{x-2}}{(x-2)!} = \lambda^2 e^{-\lambda} e^{\lambda} = \lambda^2$$
+   $$E[X^2] = E[X(X-1)] + E[X] = \lambda^2 + \lambda$$
+   $$\text{Var}(X) = E[X^2] - (E[X])^2 = (\lambda^2 + \lambda) - \lambda^2 = \mathbf{\lambda}$$</p>
+</li>
+</ol>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q13" data-q="q13">
+  <div class="q-header"><h3 id="q13-derive-mean-and-variance-of-exponential-distribution-l2-co1-8-marks">Q13. Derive mean and variance of exponential distribution. <em>(L2, CO1, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><em>(Also covers </em><em>Q18</em><em>: Obtain mean and variance of exponential distribution.)</em></p>
+<p><strong>PDF:</strong> $f(x) = \alpha e^{-\alpha x}$ for $x \ge 0$ ($\alpha &gt; 0$), and $0$ for $x &lt; 0$.</p>
+<ol>
+<li>
+<p><strong>Mean ($E[X]$):</strong>
+   $$E[X] = \int_{0}^{\infty} x \cdot \alpha e^{-\alpha x}\,dx$$
+   Integrating by parts ($u = x$, $dv = \alpha e^{-\alpha x}dx \implies du = dx$, $v = -e^{-\alpha x}$):
+   $$E[X] = \left[ -x e^{-\alpha x} \right]_0^{\infty} + \int_0^{\infty} e^{-\alpha x}\,dx = 0 + \left[ -\frac{e^{-\alpha x}}{\alpha} \right]_0^{\infty} = \mathbf{\frac{1}{\alpha}}$$</p>
+</li>
+<li>
+<p><strong>Variance ($\text{Var}(X)$):</strong>
+   $$E[X^2] = \int_0^{\infty} x^2 \cdot \alpha e^{-\alpha x}\,dx$$
+   Integrating by parts ($u = x^2$, $dv = \alpha e^{-\alpha x}dx$):
+   $$E[X^2] = \left[ -x^2 e^{-\alpha x} \right]_0^{\infty} + 2\int_0^{\infty} x e^{-\alpha x}\,dx = \frac{2}{\alpha} \int_0^{\infty} x(\alpha e^{-\alpha x})\,dx = \frac{2}{\alpha}\cdot\frac{1}{\alpha} = \frac{2}{\alpha^2}$$
+   $$\text{Var}(X) = E[X^2] - (E[X])^2 = \frac{2}{\alpha^2} - \left(\frac{1}{\alpha}\right)^2 = \mathbf{\frac{1}{\alpha^2}}$$</p>
+</li>
+</ol>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q14" data-q="q14">
+  <div class="q-header"><h3 id="q14-image-image8png-identical-to-q30-show-that-the-following-probabilities-satisfy-the-properties-of-discrete-random-variable-find-mean-variance-and-standard-deviation-l2-co1-8-marks">Q14. <em>(Image <code>image8.png</code> — identical to Q30)</em> Show that the following probabilities satisfy the properties of discrete random variable. Find mean, variance and standard deviation. <em>(L2, CO1, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<table>
+<thead>
+<tr>
+<th>$x$</th>
+<th>1</th>
+<th>2</th>
+<th>3</th>
+<th>4</th>
+<th>5</th>
+<th>6</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$P(x)$</td>
+<td>0.15</td>
+<td>0.25</td>
+<td>0.30</td>
+<td>0.15</td>
+<td>0.10</td>
+<td>0.05</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Solution:</strong>
+1. <strong>Properties check:</strong>
+   - All $P(x_i) \ge 0$.
+   - $\sum P(x_i) = 0.15 + 0.25 + 0.30 + 0.15 + 0.10 + 0.05 = \mathbf{1.00}$.
+   Hence, $P(x)$ is a valid discrete probability distribution.
+2. <strong>Mean ($\mu$):</strong>
+   $$E[X] = \sum x P(x) = 1(0.15) + 2(0.25) + 3(0.30) + 4(0.15) + 5(0.10) + 6(0.05) = 0.15 + 0.50 + 0.90 + 0.60 + 0.50 + 0.30 = \mathbf{2.95}$$
+3. <strong>Variance ($\sigma^2$) &amp; Standard Deviation ($\sigma$):</strong>
+   $$E[X^2] = \sum x^2 P(x) = 1(0.15) + 4(0.25) + 9(0.30) + 16(0.15) + 25(0.10) + 36(0.05) = 0.15 + 1.00 + 2.70 + 2.40 + 2.50 + 1.80 = 10.55$$
+   $$\text{Var}(X) = E[X^2] - (E[X])^2 = 10.55 - (2.95)^2 = 10.55 - 8.7025 = \mathbf{1.8475}$$
+   $$\sigma = \sqrt{1.8475} \approx \mathbf{1.3592}$$</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q15" data-q="q15">
+  <div class="q-header"><h3 id="q15-derive-mean-of-normal-distribution-l2-co1-8-marks">Q15. Derive mean of normal distribution. <em>(L2, CO1, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>PDF:</strong> $f(x) = \frac{1}{\sigma\sqrt{2\pi}} e^{-\frac{(x-\mu)^2}{2\sigma^2}}$, $-\infty &lt; x &lt; \infty$.</p>
+<p>$$E[X] = \frac{1}{\sigma\sqrt{2\pi}} \int_{-\infty}^{\infty} x\, e^{-\frac{(x-\mu)^2}{2\sigma^2}}\,dx$$
+Substitute $z = \frac{x-\mu}{\sigma} \implies x = \mu + \sigma z$, $dx = \sigma\,dz$:
+$$E[X] = \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} (\mu + \sigma z) e^{-z^2/2}\,dz = \mu \left(\frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} e^{-z^2/2}\,dz\right) + \frac{\sigma}{\sqrt{2\pi}} \int_{-\infty}^{\infty} z e^{-z^2/2}\,dz$$
+- Since $\int_{-\infty}^{\infty} e^{-z^2/2}\,dz = \sqrt{2\pi}$, the first term is $\mu \cdot 1 = \mu$.
+- Since $z e^{-z^2/2}$ is an <strong>odd function</strong> on $(-\infty, \infty)$, the second integral is $0$.
+Therefore, <strong>$E[X] = \mu$</strong>.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q16" data-q="q16">
+  <div class="q-header"><h3 id="q16-obtain-variance-and-mgf-of-binomial-distribution-l2-co1-8-marks">Q16. Obtain variance and MGF of Binomial distribution. <em>(L2, CO1, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<ol>
+<li><strong>Variance:</strong> <em>(See Q11 Part 2)</em> $\implies \text{Var}(X) = \mathbf{npq}$.</li>
+<li><strong>Moment Generating Function (MGF):</strong>
+   $$M_X(t) = E[e^{tX}] = \sum_{x=0}^{n} e^{tx} \binom{n}{x} p^x q^{n-x} = \sum_{x=0}^{n} \binom{n}{x} (pe^t)^x q^{n-x} = \mathbf{(q + pe^t)^n}$$</li>
+</ol>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q17" data-q="q17">
+  <div class="q-header"><h3 id="q17-obtain-variance-and-mgf-of-poisson-distribution-l2-co1-8-marks">Q17. Obtain variance and MGF of Poisson distribution. <em>(L2, CO1, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<ol>
+<li><strong>Variance:</strong> <em>(See Q12 Part 2)</em> $\implies \text{Var}(X) = \mathbf{\lambda}$.</li>
+<li><strong>MGF:</strong> <em>(See Q10)</em> $\implies M_X(t) = \mathbf{e^{\lambda(e^t - 1)}}$.</li>
+</ol>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q18" data-q="q18">
+  <div class="q-header"><h3 id="q18-obtain-mean-and-variance-of-exponential-distribution-l2-co1-8-marks">Q18. Obtain mean and variance of exponential distribution. <em>(L2, CO1, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><em>(Identical to </em><em>Q13</em><em>)</em>: Mean $= \frac{1}{\alpha}$, Variance $= \frac{1}{\alpha^2}$.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q19" data-q="q19">
+  <div class="q-header"><h3 id="q19-derive-variance-of-normal-distribution-l2-co1-8-marks">Q19. Derive variance of normal distribution. <em>(L2, CO1, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p>$$\text{Var}(X) = E[(X - \mu)^2] = \frac{1}{\sigma\sqrt{2\pi}} \int_{-\infty}^{\infty} (x-\mu)^2 e^{-\frac{(x-\mu)^2}{2\sigma^2}}\,dx$$
+Substitute $z = \frac{x-\mu}{\sigma} \implies x-\mu = \sigma z$, $dx = \sigma\,dz$:
+$$\text{Var}(X) = \frac{\sigma^2}{\sqrt{2\pi}} \int_{-\infty}^{\infty} z^2 e^{-z^2/2}\,dz = \frac{2\sigma^2}{\sqrt{2\pi}} \int_0^{\infty} z^2 e^{-z^2/2}\,dz$$
+Put $t = \frac{z^2}{2} \implies z = \sqrt{2t}$, $dz = \frac{dt}{\sqrt{2t}}$:
+$$\text{Var}(X) = \frac{2\sigma^2}{\sqrt{2\pi}} \int_0^{\infty} 2t\, e^{-t} \frac{dt}{\sqrt{2t}} = \frac{2\sigma^2}{\sqrt{\pi}} \int_0^{\infty} t^{1/2} e^{-t}\,dt = \frac{2\sigma^2}{\sqrt{\pi}} \Gamma\!\left(\frac{3}{2}\right)$$
+Since $\Gamma\!\left(\frac{3}{2}\right) = \frac{1}{2}\Gamma\!\left(\frac{1}{2}\right) = \frac{\sqrt{\pi}}{2}$:
+$$\text{Var}(X) = \frac{2\sigma^2}{\sqrt{\pi}} \cdot \frac{\sqrt{\pi}}{2} = \mathbf{\sigma^2}$$</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q20" data-q="q20">
+  <div class="q-header"><h3 id="q20-derive-mgf-of-normal-distribution-l2-co1-8-marks">Q20. Derive MGF of normal distribution. <em>(L2, CO1, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p>$$M_X(t) = E[e^{tX}] = \frac{1}{\sigma\sqrt{2\pi}} \int_{-\infty}^{\infty} e^{tx} e^{-\frac{(x-\mu)^2}{2\sigma^2}}\,dx$$
+Substitute $z = \frac{x-\mu}{\sigma} \implies x = \mu + \sigma z$, $dx = \sigma\,dz$:
+$$M_X(t) = \frac{e^{\mu t}}{\sqrt{2\pi}} \int_{-\infty}^{\infty} e^{\sigma t z - z^2/2}\,dz$$
+Complete the square in the exponent:
+$$-\frac{z^2}{2} + \sigma t z = -\frac{1}{2}(z - \sigma t)^2 + \frac{\sigma^2 t^2}{2}$$
+Thus:
+$$M_X(t) = e^{\mu t + \frac{1}{2}\sigma^2 t^2} \left( \frac{1}{\sqrt{2\pi}} \int_{-\infty}^{\infty} e^{-\frac{(z-\sigma t)^2}{2}}\,dz \right) = \mathbf{\exp\!\left(\mu t + \frac{1}{2}\sigma^2 t^2\right)}$$</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q21" data-q="q21">
+  <div class="q-header"><h3 id="q21-image-image2png-show-that-the-following-probabilities-satisfy-the-properties-of-discrete-random-variable-find-mean-variance-and-standard-deviation-l3-co1-8-marks">Q21. <em>(Image <code>image2.png</code>)</em> Show that the following probabilities satisfy the properties of discrete random variable. Find mean, variance and standard deviation. <em>(L3, CO1, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<table>
+<thead>
+<tr>
+<th>$x$</th>
+<th>10</th>
+<th>20</th>
+<th>30</th>
+<th>40</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$P(x)$</td>
+<td>$1/8$</td>
+<td>$3/8$</td>
+<td>$3/8$</td>
+<td>$1/8$</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Solution:</strong>
+1. <strong>Properties:</strong> $P(x_i) \ge 0$ and $\sum P(x_i) = \frac{1}{8} + \frac{3}{8} + \frac{3}{8} + \frac{1}{8} = \frac{8}{8} = \mathbf{1}$. Valid discrete RV.
+2. <strong>Mean:</strong> $E[X] = 10\left(\frac{1}{8}\right) + 20\left(\frac{3}{8}\right) + 30\left(\frac{3}{8}\right) + 40\left(\frac{1}{8}\right) = \frac{10 + 60 + 90 + 40}{8} = \frac{200}{8} = \mathbf{25}$.
+3. <strong>Variance &amp; SD:</strong>
+   $$E[X^2] = 100\left(\frac{1}{8}\right) + 400\left(\frac{3}{8}\right) + 900\left(\frac{3}{8}\right) + 1600\left(\frac{1}{8}\right) = \frac{100+1200+2700+1600}{8} = \frac{5600}{8} = 700$$
+   $$\text{Var}(X) = 700 - 25^2 = 700 - 625 = \mathbf{75}, \qquad \sigma = \sqrt{75} = 5\sqrt{3} \approx \mathbf{8.6603}$$</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q22" data-q="q22">
+  <div class="q-header"><h3 id="q22-image-image3png-show-that-the-following-probabilities-satisfy-the-properties-of-discrete-random-variable-find-mean-variance-and-standard-deviation-l3-co1-8-marks">Q22. <em>(Image <code>image3.png</code>)</em> Show that the following probabilities satisfy the properties of discrete random variable. Find mean, variance and standard deviation. <em>(L3, CO1, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><em>(Same distribution as Q21, listed in reverse order $x = 40, 30, 20, 10$ with $P(x) = 1/8, 3/8, 3/8, 1/8$.)</em>
+- <strong>Sum:</strong> $1$ | <strong>Mean:</strong> $25$ | <strong>Variance:</strong> $75$ | <strong>SD:</strong> $\mathbf{8.6603}$.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q23" data-q="q23">
+  <div class="q-header"><h3 id="q23-image-image50png-find-math_338-mean-variance-and-standard-deviation-math_339-math_340-math_341-from-l2-co1-8-marks">Q23. <em>(Image <code>image50.png</code>)</em> Find $k$, mean, variance and standard deviation, $P(X \le 1)$, $P(X \ge 1)$, $P(-1 \le X \le 2)$ from: <em>(L2, CO1, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<table>
+<thead>
+<tr>
+<th>$x$</th>
+<th>$-4$</th>
+<th>$-3$</th>
+<th>$-2$</th>
+<th>$-1$</th>
+<th>$0$</th>
+<th>$1$</th>
+<th>$2$</th>
+<th>$3$</th>
+<th>$4$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$P(x)$</td>
+<td>$k$</td>
+<td>$2k$</td>
+<td>$3k$</td>
+<td>$4k$</td>
+<td>$5k$</td>
+<td>$4k$</td>
+<td>$3k$</td>
+<td>$2k$</td>
+<td>$k$</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Solution:</strong>
+1. <strong>Find $k$:</strong> $\sum P(x) = (1+2+3+4+5+4+3+2+1)k = 25k = 1 \implies \mathbf{k = \frac{1}{25} = 0.04}$.
+2. <strong>Mean:</strong> By symmetry around $x=0$, $E[X] = \mathbf{0}$.
+3. <strong>Variance &amp; SD:</strong>
+   $$E[X^2] = 2\left[1^2(4k) + 2^2(3k) + 3^2(2k) + 4^2(k)\right] = 2k(4 + 12 + 18 + 16) = 100k = \frac{100}{25} = \mathbf{4}$$
+   $$\text{Var}(X) = 4 - 0^2 = \mathbf{4}, \qquad \sigma = \sqrt{4} = \mathbf{2}$$
+4. <strong>Probabilities:</strong>
+   - $P(X \le 1) = (1+2+3+4+5+4)k = \frac{19}{25} = \mathbf{0.76}$
+   - $P(X \ge 1) = (4+3+2+1)k = \frac{10}{25} = \mathbf{\frac{2}{5} = 0.40}$
+   - $P(-1 \le X \le 2) = (4+5+4+3)k = \mathbf{\frac{16}{25} = 0.64}$</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q24" data-q="q24">
+  <div class="q-header"><h3 id="q24-image-image4png-find-the-value-of-math_369-mean-variance-and-standard-deviation-math_370-math_371-math_372-from-l2-co1-8-marks">Q24. <em>(Image <code>image4.png</code>)</em> Find the value of $k$, mean, variance and standard deviation, $P(X \le 1)$, $P(X \ge 1)$, $P(-1 \le X \le 2)$ from: <em>(L2, CO1, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<table>
+<thead>
+<tr>
+<th>$x$</th>
+<th>$-3$</th>
+<th>$-2$</th>
+<th>$-1$</th>
+<th>$0$</th>
+<th>$1$</th>
+<th>$2$</th>
+<th>$3$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$P(x)$</td>
+<td>$k$</td>
+<td>$2k$</td>
+<td>$3k$</td>
+<td>$4k$</td>
+<td>$3k$</td>
+<td>$2k$</td>
+<td>$k$</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Solution:</strong>
+1. <strong>Find $k$:</strong> $(1+2+3+4+3+2+1)k = 16k = 1 \implies \mathbf{k = \frac{1}{16}}$.
+2. <strong>Mean:</strong> By symmetry around $0$, $E[X] = \mathbf{0}$.
+3. <strong>Variance &amp; SD:</strong>
+   $$E[X^2] = 2\left[1^2(3k) + 2^2(2k) + 3^2(k)\right] = 2k(3 + 8 + 9) = 40k = \frac{40}{16} = \mathbf{\frac{5}{2} = 2.5}$$
+   $$\text{Var}(X) = \mathbf{2.5}, \qquad \sigma = \sqrt{2.5} \approx \mathbf{1.5811}$$
+4. <strong>Probabilities:</strong>
+   - $P(X \le 1) = (1+2+3+4+3)k = \mathbf{\frac{13}{16} = 0.8125}$
+   - $P(X \ge 1) = (3+2+1)k = \frac{6}{16} = \mathbf{\frac{3}{8} = 0.375}$
+   - $P(-1 \le X \le 2) = (3+4+3+2)k = \frac{12}{16} = \mathbf{\frac{3}{4} = 0.75}$</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q25" data-q="q25">
+  <div class="q-header"><h3 id="q25-image-image5png-show-that-the-following-probabilities-satisfy-the-properties-of-discrete-random-variable-find-math_396-mean-variance-and-standard-deviation-math_397-math_398-l3-co1-8-marks">Q25. <em>(Image <code>image5.png</code>)</em> Show that the following probabilities satisfy the properties of discrete random variable. Find $k$, mean, variance and standard deviation, $P(X \ge 5)$, $P(3 &lt; X \le 6)$. <em>(L3, CO1, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<table>
+<thead>
+<tr>
+<th>$x$</th>
+<th>$0$</th>
+<th>$1$</th>
+<th>$2$</th>
+<th>$3$</th>
+<th>$4$</th>
+<th>$5$</th>
+<th>$6$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$P(x)$</td>
+<td>$k$</td>
+<td>$3k$</td>
+<td>$5k$</td>
+<td>$7k$</td>
+<td>$9k$</td>
+<td>$11k$</td>
+<td>$13k$</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Solution:</strong>
+1. <strong>Find $k$:</strong> $(1+3+5+7+9+11+13)k = 49k = 1 \implies \mathbf{k = \frac{1}{49}}$. Since $k &gt; 0$, all $P(x_i) &gt; 0$ and $\sum P(x_i) = 1$.
+2. <strong>Mean:</strong>
+   $$E[X] = \frac{0(1)+1(3)+2(5)+3(7)+4(9)+5(11)+6(13)}{49} = \frac{0+3+10+21+36+55+78}{49} = \frac{203}{49} = \mathbf{\frac{29}{7} \approx 4.1429}$$
+3. <strong>Variance &amp; SD:</strong>
+   $$E[X^2] = \frac{0(1)+1(3)+4(5)+9(7)+16(9)+25(11)+36(13)}{49} = \frac{3+20+63+144+275+468}{49} = \frac{973}{49} = \frac{139}{7}$$
+   $$\text{Var}(X) = \frac{139}{7} - \left(\frac{29}{7}\right)^2 = \frac{973 - 841}{49} = \mathbf{\frac{132}{49} \approx 2.6939}, \qquad \sigma = \frac{\sqrt{132}}{7} \approx \mathbf{1.6413}$$
+4. <strong>Probabilities:</strong>
+   - $P(X \ge 5) = P(5)+P(6) = (11+13)k = \mathbf{\frac{24}{49}}$
+   - $P(3 &lt; X \le 6) = P(4)+P(5)+P(6) = (9+11+13)k = \mathbf{\frac{33}{49}}$</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q26" data-q="q26">
+  <div class="q-header"><h3 id="q26-image-image6png-show-the-function-math_422-is-a-probability-density-function-hence-find-math_423-l3-co1-8-marks">Q26. <em>(Image <code>image6.png</code>)</em> Show the function $f(x) = \begin{cases} e^{-x}, &amp; x \ge 0 \\ 0, &amp; x &lt; 0 \end{cases}$ is a probability density function. Hence, find $P(1.5 &lt; X &lt; 2.5)$. <em>(L3, CO1, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+1. <strong>PDF Verification:</strong>
+   - $f(x) = e^{-x} &gt; 0$ for $x \ge 0$ and $0$ for $x &lt; 0$, so $f(x) \ge 0\ \forall x$.
+   - $\int_{-\infty}^{\infty} f(x)\,dx = \int_0^{\infty} e^{-x}\,dx = \left[-e^{-x}\right]_0^{\infty} = 0 - (-1) = \mathbf{1}$.
+   Hence $f(x)$ is a valid PDF.
+2. <strong>Probability:</strong>
+   $$P(1.5 &lt; X &lt; 2.5) = \int_{1.5}^{2.5} e^{-x}\,dx = \left[-e^{-x}\right]_{1.5}^{2.5} = e^{-1.5} - e^{-2.5} \approx 0.22313 - 0.082085 = \mathbf{0.1410}$$</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q27" data-q="q27">
+  <div class="q-header"><h3 id="q27-image-image40png-if-math_431-is-a-probability-density-function-math_432-for-math_433-find-math_434-and-also-find-i-math_435-ii-math_436-iii-math_437-iv-math_438-l2-co1-8-marks">Q27. <em>(Image <code>image40.png</code>)</em> If $f(x)$ is a probability density function, $f(x) = kx^2$ for $0 \le x \le 3$, find $k$ and also find (i) $P(X \le 1)$ (ii) $P(1 \le X \le 2)$ (iii) $P(X \le 2)$ (iv) $P(X \ge 2)$. <em>(L2, CO1, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+1. <strong>Find $k$:</strong> $\int_0^3 kx^2\,dx = 1 \implies k\left[\frac{x^3}{3}\right]_0^3 = 9k = 1 \implies \mathbf{k = \frac{1}{9}}$.
+2. <strong>(i)</strong> $P(X \le 1) = \int_0^1 \frac{x^2}{9}\,dx = \left[\frac{x^3}{27}\right]_0^1 = \mathbf{\frac{1}{27} \approx 0.0370}$.
+3. <strong>(ii)</strong> $P(1 \le X \le 2) = \int_1^2 \frac{x^2}{9}\,dx = \frac{2^3 - 1^3}{27} = \mathbf{\frac{7}{27} \approx 0.2593}$.
+4. <strong>(iii)</strong> $P(X \le 2) = \int_0^2 \frac{x^2}{9}\,dx = \mathbf{\frac{8}{27} \approx 0.2963}$.
+5. <strong>(iv)</strong> $P(X \ge 2) = 1 - P(X &lt; 2) = 1 - \frac{8}{27} = \mathbf{\frac{19}{27} \approx 0.7037}$.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q28" data-q="q28">
+  <div class="q-header"><h3 id="q28-image-image7png-show-the-function-math_445-is-a-probability-density-function-hence-find-math_446-and-math_447-l3-co1-8-marks">Q28. <em>(Image <code>image7.png</code>)</em> Show the function $f(x) = \begin{cases} e^{-x}, &amp; x \ge 0 \\ 0, &amp; x &lt; 0 \end{cases}$ is a probability density function. Hence, find $P(2.5 &lt; X &lt; 3.5)$ and $P(X \ge 1)$. <em>(L3, CO1, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+1. <strong>PDF Verification:</strong> <em>(Same as Q26)</em> $\int_0^{\infty} e^{-x}\,dx = 1$, $f(x) \ge 0$.
+2. $P(2.5 &lt; X &lt; 3.5) = e^{-2.5} - e^{-3.5} \approx 0.082085 - 0.030197 = \mathbf{0.0519}$.
+3. $P(X \ge 1) = \int_1^{\infty} e^{-x}\,dx = e^{-1} \approx \mathbf{0.3679}$.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q29" data-q="q29">
+  <div class="q-header"><h3 id="q29-images-image35png-image36png-if-math_452-is-a-probability-density-function-math_453-for-math_454-find-math_455-and-also-find-math_456-math_457-math_458-and-math_459-l2-co1-8-marks">Q29. <em>(Images <code>image35.png</code>, <code>image36.png</code>)</em> If $f(x)$ is a probability density function, $f(x) = cx^2$ for $0 \le x \le 4$, find $c$ and also find $P(X \le 1)$, $P(1 \le X \le 2)$, $P(X \le 2)$, and $P(X \ge 2)$. <em>(L2, CO1, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+1. <strong>Find $c$:</strong> $\int_0^4 cx^2\,dx = 1 \implies c\left[\frac{x^3}{3}\right]_0^4 = \frac{64}{3}c = 1 \implies \mathbf{c = \frac{3}{64}}$.
+2. $P(X \le 1) = \int_0^1 \frac{3}{64}x^2\,dx = \left[\frac{x^3}{64}\right]_0^1 = \mathbf{\frac{1}{64} = 0.015625}$.
+3. $P(1 \le X \le 2) = \frac{2^3 - 1^3}{64} = \mathbf{\frac{7}{64} = 0.109375}$.
+4. $P(X \le 2) = \frac{2^3}{64} = \frac{8}{64} = \mathbf{\frac{1}{8} = 0.125}$.
+5. $P(X \ge 2) = 1 - \frac{1}{8} = \mathbf{\frac{7}{8} = 0.875}$.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q30" data-q="q30">
+  <div class="q-header"><h3 id="q30-image-image8png-identical-to-q14-show-that-the-following-probabilities-satisfy-the-properties-of-discrete-random-variable-find-mean-variance-and-standard-deviation-l3-co1-8-marks">Q30. <em>(Image <code>image8.png</code> — identical to Q14)</em> Show that the following probabilities satisfy the properties of discrete random variable. Find mean, variance and standard deviation. <em>(L3, CO1, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><em>(See </em><em>Q14</em><em> for complete solution: $\sum P(x)=1$, Mean $= 2.95$, Variance $= 1.8475$, SD $= 1.3592$.)</em></p>
+</div>
+</div>
+<hr />
+<h1 id="module-2-joint-probability-distributions-curve-fitting-co2">MODULE 2: Joint Probability Distributions &amp; Curve Fitting (<code>CO2</code>)</h1>
+<h2 id="part-a-2-mark-questions-q31q40">Part A — 2-Mark Questions (Q31–Q40)</h2>
+<div class="q-card" id="q31" data-q="q31">
+  <div class="q-header"><h3 id="q31-define-joint-probability-distribution-of-two-random-variables-math_470-and-math_471-l1-co2-2-marks">Q31. Define joint probability distribution of two random Variables $X$ and $Y$. <em>(L1, CO2, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>If $X$ and $Y$ are two random variables defined on the same sample space, the function $f(x, y) = P(X = x, Y = y)$ (discrete) or $f(x, y)$ (continuous) that specifies the simultaneous probability behavior of $(X, Y)$ is called the <strong>joint probability distribution</strong> of $X$ and $Y$.</li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q32" data-q="q32">
+  <div class="q-header"><h3 id="q32-state-the-conditions-satisfied-by-a-joint-probability-mass-function-l2-co2-2-marks">Q32. State the conditions satisfied by a joint probability mass function. <em>(L2, CO2, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<p>For a discrete bivariate random variable $(X, Y)$ with joint PMF $p(x_i, y_j) = P(X = x_i, Y = y_j)$:
+1. $p(x_i, y_j) \ge 0$ for all $(x_i, y_j)$
+2. $\sum_{i} \sum_{j} p(x_i, y_j) = 1$</p>
+</div>
+</div>
+<div class="q-card" id="q33" data-q="q33">
+  <div class="q-header"><h3 id="q33-what-is-meant-by-a-joint-probability-density-function-l1-co2-2-marks">Q33. What is meant by a joint probability density function? <em>(L1, CO2, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>For two continuous random variables $X$ and $Y$, a non-negative function $f(x, y) \ge 0$ such that $\int_{-\infty}^{\infty} \int_{-\infty}^{\infty} f(x, y)\,dx\,dy = 1$ and $P(a \le X \le b, c \le Y \le d) = \int_c^d \int_a^b f(x, y)\,dx\,dy$ is called the <strong>joint probability density function (joint PDF)</strong>.</li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q34" data-q="q34">
+  <div class="q-header"><h3 id="q34-how-do-you-obtain-the-marginal-pdf-of-math_489-from-the-joint-pdf-l2-co2-2-marks">Q34. How do you obtain the marginal PDF of $X$ from the joint PDF? <em>(L2, CO2, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>Integrate the joint PDF $f(x, y)$ over the entire range of $Y$:
+  $$f_X(x) = \int_{-\infty}^{\infty} f(x, y)\,dy$$</li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q35" data-q="q35">
+  <div class="q-header"><h3 id="q35-write-the-formula-for-the-covariance-of-two-random-variables-math_492-and-math_493-l2-co2-2-marks">Q35. Write the formula for the covariance of two random variables $X$ and $Y$. <em>(L2, CO2, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<p>$$\text{Cov}(X, Y) = E[(X - \mu_X)(Y - \mu_Y)] = E(XY) - E(X)\,E(Y)$$</p>
+</div>
+</div>
+<div class="q-card" id="q36" data-q="q36">
+  <div class="q-header"><h3 id="q36-define-the-correlation-coefficient-between-two-random-variables-l1-co2-2-marks">Q36. Define the correlation coefficient between two random variables. <em>(L1, CO2, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>The <strong>Karl Pearson correlation coefficient</strong> $\rho(X, Y)$ measures the strength and direction of linear relationship between $X$ and $Y$:
+  $$\rho(X, Y) = \frac{\text{Cov}(X, Y)}{\sigma_X \sigma_Y}, \qquad -1 \le \rho(X, Y) \le 1$$</li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q37" data-q="q37">
+  <div class="q-header"><h3 id="q37-fit-a-straight-line-math_497-for-the-data-math_498-and-math_499-l2-co2-2-marks">Q37. Fit a straight line $y = a + bx$ for the data $x = 1, 2, 3$ and $y = 2, 3, 5$. <em>(L2, CO2, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>$n = 3$, $\sum x = 6$, $\sum y = 10$, $\sum x^2 = 14$, $\sum xy = 2+6+15 = 23$.</li>
+<li>Normal equations: $3a + 6b = 10$ and $6a + 14b = 23$.</li>
+<li>Multiplying first by 2: $6a + 12b = 20 \implies 2b = 3 \implies b = \frac{3}{2} = 1.5$, $a = \frac{10 - 9}{3} = \frac{1}{3} \approx 0.3333$.</li>
+<li><strong>Fitted line:</strong> $y = \mathbf{0.3333 + 1.5x}$ (or $y = \frac{1}{3} + \frac{3}{2}x$).</li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q38" data-q="q38">
+  <div class="q-header"><h3 id="q38-fit-a-parabola-math_511-for-the-data-math_512-and-math_513-l2-co2-2-marks">Q38. Fit a parabola $y = a + bx + cx^2$ for the data $x = 1, 2, 3$ and $y = 2, 5, 10$. <em>(L2, CO2, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>Observe directly that $y = x^2 + 1$: at $x=1 \implies 2$, $x=2 \implies 5$, $x=3 \implies 10$ (exact fit, 3 points determine a unique quadratic).</li>
+<li><strong>Fitted parabola:</strong> $y = \mathbf{1 + 0x + x^2}$ ($a = 1, b = 0, c = 1$).</li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q39" data-q="q39">
+  <div class="q-header"><h3 id="q39-fit-an-exponential-curve-math_520-to-the-data-math_521-and-math_522-l2-co2-2-marks">Q39. Fit an exponential curve $y = ab^x$ to the data $x = 0, 1, 2$ and $y = 2, 4, 8$. <em>(L2, CO2, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>Notice $y = 2 \cdot 2^x$ fits all 3 points exactly: $x=0 \implies 2$, $x=1 \implies 4$, $x=2 \implies 8$.</li>
+<li><strong>Fitted curve:</strong> $y = \mathbf{2 \cdot (2)^x}$ ($a = 2, b = 2$).</li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q40" data-q="q40">
+  <div class="q-header"><h3 id="q40-fit-an-exponential-curve-math_529-to-the-data-math_530-and-math_531-l2-co2-2-marks">Q40. Fit an exponential curve $y = ba^x$ to the data $x = 0, 1, 2$ and $y = 2, 4, 8$. <em>(L2, CO2, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>Same data as Q39 with $a, b$ swapped in notation: $b = 2, a = 2$.</li>
+<li><strong>Fitted curve:</strong> $y = \mathbf{2 \cdot (2)^x}$.</li>
+</ul>
+</div>
+</div>
+<hr />
+<h2 id="part-b-8-mark-questions-q41q60">Part B — 8-Mark Questions (Q41–Q60)</h2>
+<div class="q-card" id="q41" data-q="q41">
+  <div class="q-header"><h3 id="q41-image-image9png-the-joint-probability-function-of-2-random-variables-math_535-and-math_536-is-given-by-math_537-where-math_538-and-math_539-can-assume-all-integers-such-that-math_540-math_541-and-math_542-otherwise-find-i-math_543-ii-math_544-iii-math_545-and-iv-marginal-pmfs-l2-co2-8-marks">Q41. <em>(Image <code>image9.png</code>)</em> The joint probability function of 2 random variables $X$ and $Y$ is given by $f(x, y) = c(2x + y)$ where $x$ and $y$ can assume all integers such that $0 \le x \le 2$, $0 \le y \le 3$ and $f(x, y) = 0$ otherwise. Find (i) $c$, (ii) $P(X=2, Y=1)$, (iii) $P(X \ge 1, Y \le 2)$, and (iv) Marginal PMFs. <em>(L2, CO2, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+Joint table of $(2x + y)$ for $x \in \{0, 1, 2\}$, $y \in \{0, 1, 2, 3\}$:</p>
+<table>
+<thead>
+<tr>
+<th>$x \backslash y$</th>
+<th>$0$</th>
+<th>$1$</th>
+<th>$2$</th>
+<th>$3$</th>
+<th>Row sum ($P_X$)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$0$</td>
+<td>$0$</td>
+<td>$1c$</td>
+<td>$2c$</td>
+<td>$3c$</td>
+<td>$6c$</td>
+</tr>
+<tr>
+<td>$1$</td>
+<td>$2c$</td>
+<td>$3c$</td>
+<td>$4c$</td>
+<td>$5c$</td>
+<td>$14c$</td>
+</tr>
+<tr>
+<td>$2$</td>
+<td>$4c$</td>
+<td>$5c$</td>
+<td>$6c$</td>
+<td>$7c$</td>
+<td>$22c$</td>
+</tr>
+<tr>
+<td><strong>Col sum ($P_Y$)</strong></td>
+<td>$6c$</td>
+<td>$9c$</td>
+<td>$12c$</td>
+<td>$15c$</td>
+<td><strong>$42c$</strong></td>
+</tr>
+</tbody>
+</table>
+<ol>
+<li><strong>(i)</strong> $\sum\sum f(x,y) = 42c = 1 \implies \mathbf{c = \frac{1}{42}}$.</li>
+<li><strong>(ii)</strong> $P(X=2, Y=1) = 5c = \mathbf{\frac{5}{42}}$.</li>
+<li><strong>(iii)</strong> $P(X \ge 1, Y \le 2) = c[(2+3+4) + (4+5+6)] = 24c = \frac{24}{42} = \mathbf{\frac{4}{7}}$.</li>
+<li><strong>(iv) Marginal PMFs:</strong></li>
+<li>$P_X(x)$: $P(X=0) = \frac{6}{42} = \frac{1}{7}$, $P(X=1) = \frac{14}{42} = \frac{1}{3}$, $P(X=2) = \frac{22}{42} = \frac{11}{21}$.</li>
+<li>$P_Y(y)$: $P(Y=0) = \frac{6}{42} = \frac{1}{7}$, $P(Y=1) = \frac{9}{42} = \frac{3}{14}$, $P(Y=2) = \frac{12}{42} = \frac{2}{7}$, $P(Y=3) = \frac{15}{42} = \frac{5}{14}$.</li>
+</ol>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q42" data-q="q42">
+  <div class="q-header"><h3 id="q42-image-image10png-the-joint-probability-function-of-2-random-variables-math_591-and-math_592-is-given-by-math_593-for-integers-math_594-math_595-and-math_596-otherwise-find-i-math_597-ii-math_598-iii-math_599-iv-math_600-v-math_601-vi-math_602-vii-math_603-viii-marginal-pmfs-l2-co2-8-marks">Q42. <em>(Image <code>image10.png</code>)</em> The joint probability function of 2 random variables $X$ and $Y$ is given by $f(x, y) = cxy$ for integers $1 \le x \le 3$, $1 \le y \le 3$, and $0$ otherwise. Find (i) $c$, (ii) $P(X=2, Y=3)$, (iii) $P(1 \le X \le 2, Y \le 2)$, (iv) $P(X \ge 2)$, (v) $P(Y &lt; 2)$, (vi) $P(X=1)$, (vii) $P(Y=3)$, (viii) Marginal PMFs. <em>(L2, CO2, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+1. <strong>(i)</strong> $\sum_{x=1}^3 \sum_{y=1}^3 cxy = c(1+2+3)(1+2+3) = 36c = 1 \implies \mathbf{c = \frac{1}{36}}$.
+2. <strong>(ii)</strong> $P(X=2, Y=3) = \frac{2 \times 3}{36} = \frac{6}{36} = \mathbf{\frac{1}{6}}$.
+3. <strong>(iii)</strong> $P(1 \le X \le 2, Y \le 2) = \frac{(1+2)(1+2)}{36} = \frac{9}{36} = \mathbf{\frac{1}{4}}$.
+4. <strong>(iv)</strong> $P(X \ge 2) = \frac{(2+3)(1+2+3)}{36} = \frac{30}{36} = \mathbf{\frac{5}{6}}$.
+5. <strong>(v)</strong> $P(Y &lt; 2) = P(Y=1) = \frac{(1+2+3)(1)}{36} = \frac{6}{36} = \mathbf{\frac{1}{6}}$.
+6. <strong>(vi)</strong> $P(X=1) = \frac{1(1+2+3)}{36} = \mathbf{\frac{1}{6}}$.
+7. <strong>(vii)</strong> $P(Y=3) = \frac{(1+2+3)(3)}{36} = \frac{18}{36} = \mathbf{\frac{1}{2}}$.
+8. <strong>(viii) Marginal PMFs:</strong>
+   - $P_X(x) = \frac{x}{6}$ for $x \in \{1, 2, 3\}$ ($\frac{1}{6}, \frac{2}{6}, \frac{3}{6}$).
+   - $P_Y(y) = \frac{y}{6}$ for $y \in \{1, 2, 3\}$ ($\frac{1}{6}, \frac{2}{6}, \frac{3}{6}$).</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q43" data-q="q43">
+  <div class="q-header"><h3 id="q43-image-image11png-the-joint-pdf-of-2-random-variables-math_617-and-math_618-is-math_619-find-i-math_620-ii-math_621-iii-math_622-iv-marginal-pdfs-l2-co2-8-marks">Q43. <em>(Image <code>image11.png</code>)</em> The joint PDF of 2 random variables $X$ and $Y$ is $f(x, y) = \begin{cases} cxy, &amp; 0 &lt; x &lt; 4,\ 1 &lt; y &lt; 5 \\ 0, &amp; \text{otherwise} \end{cases}$. Find (i) $c$, (ii) $P(1 &lt; X &lt; 2, 2 &lt; Y &lt; 3)$, (iii) $P(X \ge 3, Y \le 2)$, (iv) Marginal PDFs. <em>(L2, CO2, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+1. <strong>(i)</strong> $c \int_0^4 x\,dx \int_1^5 y\,dy = c \left[\frac{x^2}{2}\right]_0^4 \left[\frac{y^2}{2}\right]_1^5 = c (8)(12) = 96c = 1 \implies \mathbf{c = \frac{1}{96}}$.
+2. <strong>(ii)</strong> $P(1 &lt; X &lt; 2, 2 &lt; Y &lt; 3) = \frac{1}{96} \left[\frac{x^2}{2}\right]_1^2 \left[\frac{y^2}{2}\right]_2^3 = \frac{1}{96}\left(\frac{3}{2}\right)\left(\frac{5}{2}\right) = \mathbf{\frac{15}{384} = \frac{5}{128}}$.
+3. <strong>(iii)</strong> $P(X \ge 3, Y \le 2) = \frac{1}{96} \int_3^4 x\,dx \int_1^2 y\,dy = \frac{1}{96}\left(\frac{7}{2}\right)\left(\frac{3}{2}\right) = \mathbf{\frac{21}{384} = \frac{7}{128}}$.
+4. <strong>(iv) Marginal PDFs:</strong>
+   - $f_X(x) = \int_1^5 \frac{xy}{96}\,dy = \frac{x}{96}(12) = \mathbf{\frac{x}{8}}$, $0 &lt; x &lt; 4$.
+   - $f_Y(y) = \int_0^4 \frac{xy}{96}\,dx = \frac{y}{96}(8) = \mathbf{\frac{y}{12}}$, $1 &lt; y &lt; 5$.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q44" data-q="q44">
+  <div class="q-header"><h3 id="q44-image-image12png-the-joint-pdf-of-2-random-variables-math_630-and-math_631-is-math_632-find-i-math_633-ii-math_634-iii-math_635-iv-math_636-v-marginal-pdfs-l2-co2-8-marks">Q44. <em>(Image <code>image12.png</code>)</em> The joint PDF of 2 random variables $X$ and $Y$ is $f(x, y) = \begin{cases} c(x^2 + y^2), &amp; 0 \le x \le 1,\ 0 \le y \le 1 \\ 0, &amp; \text{otherwise} \end{cases}$. Find (i) $c$, (ii) $P(X &lt; \frac{1}{2}, Y &gt; \frac{1}{2})$, (iii) $P(\frac{1}{4} &lt; X &lt; \frac{3}{4})$, (iv) $P(Y &lt; \frac{1}{2})$, (v) Marginal PDFs. <em>(L2, CO2, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+1. <strong>(i)</strong> $c \int_0^1 \int_0^1 (x^2+y^2)\,dx\,dy = c \left(\frac{1}{3} + \frac{1}{3}\right) = \frac{2}{3}c = 1 \implies \mathbf{c = \frac{3}{2}}$.
+2. <strong>(ii)</strong> $P(X &lt; \frac{1}{2}, Y &gt; \frac{1}{2}) = \frac{3}{2} \int_0^{1/2} \int_{1/2}^1 (x^2+y^2)\,dy\,dx = \frac{3}{2}\left[\left(\frac{1}{24}\right)\left(\frac{1}{2}\right) + \left(\frac{1}{2}\right)\left(\frac{7}{24}\right)\right] = \frac{3}{2}\cdot\frac{8}{48} = \mathbf{\frac{1}{4}}$.
+3. <strong>(v) Marginal PDFs:</strong>
+   - $f_X(x) = \frac{3}{2} \int_0^1 (x^2+y^2)\,dy = \mathbf{\frac{3}{2}\left(x^2 + \frac{1}{3}\right) = \frac{3x^2+1}{2}}$, $0 \le x \le 1$.
+   - $f_Y(y) = \mathbf{\frac{3y^2+1}{2}}$, $0 \le y \le 1$.
+4. <strong>(iii)</strong> $P(\frac{1}{4} &lt; X &lt; \frac{3}{4}) = \int_{1/4}^{3/4} \frac{3x^2+1}{2}\,dx = \frac{1}{2}\left[x^3 + x\right]_{1/4}^{3/4} = \mathbf{\frac{29}{64}}$.
+5. <strong>(iv)</strong> $P(Y &lt; \frac{1}{2}) = \int_0^{1/2} \frac{3y^2+1}{2}\,dy = \frac{1}{2}\left(\frac{1}{8} + \frac{1}{2}\right) = \mathbf{\frac{5}{16}}$.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q45" data-q="q45">
+  <div class="q-header"><h3 id="q45-image-image13png-joint-pmf-of-math_645-and-math_646-is-given-by-math_647-math_648-with-rows-math_649-and-math_650-find-i-math_651-math_652-ii-math_653-iii-math_654-math_655-iv-math_656-v-math_657-l2-co2-8-marks">Q45. <em>(Image <code>image13.png</code>)</em> Joint PMF of $X$ and $Y$ is given by: $X \in \{1, 5\}$, $Y \in \{-4, 2, 7\}$ with rows $[1/8, 1/4, 1/8]$ and $[1/4, 1/8, 1/8]$. Find (i) $E(X)$ &amp; $E(Y)$, (ii) $E(XY)$, (iii) $\sigma_X$ &amp; $\sigma_Y$, (iv) $\text{Cov}(X,Y)$, (v) $\rho(X,Y)$. <em>(L2, CO2, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+- Marginal of $X$: $P(X=1) = \frac{1}{2}$, $P(X=5) = \frac{1}{2}$.
+- Marginal of $Y$: $P(Y=-4) = \frac{3}{8}$, $P(Y=2) = \frac{3}{8}$, $P(Y=7) = \frac{2}{8} = \frac{1}{4}$.
+1. <strong>(i)</strong> $E(X) = 1(\frac{1}{2}) + 5(\frac{1}{2}) = \mathbf{3}$; $\quad E(Y) = -4(\frac{3}{8}) + 2(\frac{3}{8}) + 7(\frac{1}{4}) = \mathbf{1}$.
+2. <strong>(ii)</strong> $E(XY) = 1(-4)(\frac{1}{8}) + 1(2)(\frac{1}{4}) + 1(7)(\frac{1}{8}) + 5(-4)(\frac{1}{4}) + 5(2)(\frac{1}{8}) + 5(7)(\frac{1}{8}) = \mathbf{\frac{3}{2} = 1.5}$.
+3. <strong>(iii)</strong> $E(X^2) = 1(\frac{1}{2}) + 25(\frac{1}{2}) = 13 \implies \text{Var}(X) = 13 - 9 = 4 \implies \mathbf{\sigma_X = 2}$.
+   $E(Y^2) = 16(\frac{3}{8}) + 4(\frac{3}{8}) + 49(\frac{1}{4}) = 19.75 \implies \text{Var}(Y) = 19.75 - 1 = 18.75 \implies \mathbf{\sigma_Y = \sqrt{18.75} \approx 4.3301}$.
+4. <strong>(iv)</strong> $\text{Cov}(X,Y) = E(XY) - E(X)E(Y) = 1.5 - 3(1) = \mathbf{-1.5}$.
+5. <strong>(v)</strong> $\rho(X,Y) = \frac{-1.5}{2 \times 4.3301} = \mathbf{-0.1732}$.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q46" data-q="q46">
+  <div class="q-header"><h3 id="q46-image-image48png-joint-pmf-math_672-math_673-with-rows-math_674-and-math_675-find-iv-l2-co2-8-marks">Q46. <em>(Image <code>image48.png</code>)</em> Joint PMF: $X \in \{-1, 1\}$, $Y \in \{0, 1\}$ with rows $[1/8, 2/8]$ and $[3/8, 2/8]$. Find (i)–(v). <em>(L2, CO2, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+- Marginals: $P(X=-1)=\frac{3}{8}, P(X=1)=\frac{5}{8}$; $P(Y=0)=\frac{1}{2}, P(Y=1)=\frac{1}{2}$.
+1. <strong>(i)</strong> $E(X) = \mathbf{\frac{1}{4} = 0.25}$, $\quad E(Y) = \mathbf{\frac{1}{2} = 0.5}$.
+2. <strong>(ii)</strong> $E(XY) = (-1)(1)(\frac{2}{8}) + (1)(1)(\frac{2}{8}) = \mathbf{0}$.
+3. <strong>(iii)</strong> $\text{Var}(X) = 1 - (\frac{1}{4})^2 = \frac{15}{16} \implies \mathbf{\sigma_X \approx 0.9682}$; $\quad \text{Var}(Y) = \frac{1}{2} - \frac{1}{4} = \frac{1}{4} \implies \mathbf{\sigma_Y = 0.5}$.
+4. <strong>(iv)</strong> $\text{Cov}(X,Y) = 0 - (0.25)(0.5) = \mathbf{-0.125 = -\frac{1}{8}}$.
+5. <strong>(v)</strong> $\rho(X,Y) = \frac{-0.125}{0.9682 \times 0.5} = \mathbf{-0.2582}$.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q47" data-q="q47">
+  <div class="q-header"><h3 id="q47-image-image14png-joint-pmf-math_685-math_686-with-rows-math_687-and-math_688-find-iv-l2-co2-8-marks">Q47. <em>(Image <code>image14.png</code>)</em> Joint PMF: $X \in \{6, 4\}$, $Y \in \{5, 4, 2\}$ with rows $[1/8, 1/4, 1/8]$ and $[1/4, 1/8, 1/8]$. Find (i)–(v). <em>(L2, CO2, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+- Marginals: $P(X=6)=\frac{1}{2}, P(X=4)=\frac{1}{2}$; $P(Y=5)=\frac{3}{8}, P(Y=4)=\frac{3}{8}, P(Y=2)=\frac{1}{4}$.
+1. <strong>(i)</strong> $E(X) = \mathbf{5}$, $\quad E(Y) = \mathbf{\frac{31}{8} = 3.875}$.
+2. <strong>(ii)</strong> $E(XY) = \mathbf{\frac{77}{4} = 19.25}$.
+3. <strong>(iii)</strong> $\text{Var}(X) = 26 - 25 = 1 \implies \mathbf{\sigma_X = 1}$; $\quad \text{Var}(Y) = \frac{87}{64} = 1.3594 \implies \mathbf{\sigma_Y \approx 1.1659}$.
+4. <strong>(iv)</strong> $\text{Cov}(X,Y) = 19.25 - 5(3.875) = \mathbf{-0.125 = -\frac{1}{8}}$.
+5. <strong>(v)</strong> $\rho(X,Y) = \frac{-0.125}{1 \times 1.1659} = \mathbf{-0.1072}$.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q48" data-q="q48">
+  <div class="q-header"><h3 id="q48-image-image15png-joint-pmf-math_698-math_699-with-rows-math_700-and-math_701-find-iv-l2-co2-8-marks">Q48. <em>(Image <code>image15.png</code>)</em> Joint PMF: $X \in \{1, 3\}$, $Y \in \{-3, 2, 4\}$ with rows $[0.1, 0.2, 0.2]$ and $[0.3, 0.1, 0.1]$. Find (i)–(v). <em>(L2, CO2, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+- Marginals: $P(X=1)=0.5, P(X=3)=0.5$; $P(Y=-3)=0.4, P(Y=2)=0.3, P(Y=4)=0.3$.
+1. <strong>(i)</strong> $E(X) = \mathbf{2}$, $\quad E(Y) = \mathbf{0.6}$.
+2. <strong>(ii)</strong> $E(XY) = 1(-3)(0.1)+1(2)(0.2)+1(4)(0.2)+3(-3)(0.3)+3(2)(0.1)+3(4)(0.1) = \mathbf{0}$.
+3. <strong>(iii)</strong> $\text{Var}(X) = 5 - 4 = 1 \implies \mathbf{\sigma_X = 1}$; $\quad \text{Var}(Y) = 9.6 - 0.36 = 9.24 \implies \mathbf{\sigma_Y \approx 3.0397}$.
+4. <strong>(iv)</strong> $\text{Cov}(X,Y) = 0 - 2(0.6) = \mathbf{-1.2}$.
+5. <strong>(v)</strong> $\rho(X,Y) = \frac{-1.2}{1 \times 3.0397} = \mathbf{-0.3948}$.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q49" data-q="q49">
+  <div class="q-header"><h3 id="q49-two-images-present-in-cell-image38png-and-image39png-l2-co2-8-marks">Q49. <em>(Two images present in cell: <code>image38.png</code> and <code>image39.png</code>)</em> <em>(L2, CO2, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Version A (<code>image38.png</code>):</strong> $f(x, y) = x + y$, $0 \le x \le 1$, $0 \le y \le 1$.
+1. $E(X) = \int_0^1 \int_0^1 x(x+y)\,dx\,dy = \mathbf{\frac{7}{12}}$, $\quad E(Y) = \mathbf{\frac{7}{12}}$.
+2. $E(XY) = \int_0^1 \int_0^1 xy(x+y)\,dx\,dy = \mathbf{\frac{1}{3}}$.
+3. $\text{Var}(X) = \text{Var}(Y) = \frac{5}{12} - \left(\frac{7}{12}\right)^2 = \frac{11}{144} \implies \mathbf{\sigma_X = \sigma_Y = \frac{\sqrt{11}}{12} \approx 0.2764}$.
+4. $\text{Cov}(X,Y) = \frac{1}{3} - \frac{49}{144} = \mathbf{-\frac{1}{144}}$.
+5. $\rho(X,Y) = \frac{-1/144}{11/144} = \mathbf{-\frac{1}{11} \approx -0.0909}$.</p>
+<p><strong>Version B (<code>image39.png</code>):</strong> $f(x, y) = 2 - x - y$, $0 \le x \le 1$, $0 \le y \le 1$.
+1. $E(X) = \mathbf{\frac{5}{12}}$, $\quad E(Y) = \mathbf{\frac{5}{12}}$.
+2. $E(XY) = \mathbf{\frac{1}{6}}$.
+3. $\text{Var}(X) = \text{Var}(Y) = \frac{11}{144} \implies \mathbf{\sigma_X = \sigma_Y \approx 0.2764}$.
+4. $\text{Cov}(X,Y) = \frac{1}{6} - \frac{25}{144} = \mathbf{-\frac{1}{144}}$.
+5. $\rho(X,Y) = \mathbf{-\frac{1}{11} \approx -0.0909}$.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q50" data-q="q50">
+  <div class="q-header"><h3 id="q50-blank-in-source-excel-sheet-psnm-4math2043-qb-final1xlsx-no-text-or-image-present">Q50. <em>(Blank in source Excel sheet <code>PSNM-4MATH2043-QB final(1).xlsx</code> — no text or image present.)</em></h3></div>
+  <div class="q-solution">
+</div>
+</div>
+<hr />
+<div class="q-card" id="q51" data-q="q51">
+  <div class="q-header"><h3 id="q51-image-image41png-by-method-of-least-squares-fit-a-straight-line-math_729-to-math_730-math_731-l2-co2-8-marks">Q51. <em>(Image <code>image41.png</code>)</em> By Method of Least Squares, fit a straight line $y = a + bx$ to: $x = [1, 2, 3, 4, 5]$, $y = [14, 27, 40, 55, 68]$. <em>(L2, CO2, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Step 1: Tabulate sums ($n = 5$)</strong></p>
+<table>
+<thead>
+<tr>
+<th>$x$</th>
+<th>$y$</th>
+<th>$x^2$</th>
+<th>$xy$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>14</td>
+<td>1</td>
+<td>14</td>
+</tr>
+<tr>
+<td>2</td>
+<td>27</td>
+<td>4</td>
+<td>54</td>
+</tr>
+<tr>
+<td>3</td>
+<td>40</td>
+<td>9</td>
+<td>120</td>
+</tr>
+<tr>
+<td>4</td>
+<td>55</td>
+<td>16</td>
+<td>220</td>
+</tr>
+<tr>
+<td>5</td>
+<td>68</td>
+<td>25</td>
+<td>340</td>
+</tr>
+<tr>
+<td><strong>$\sum x = 15$</strong></td>
+<td><strong>$\sum y = 204$</strong></td>
+<td><strong>$\sum x^2 = 55$</strong></td>
+<td><strong>$\sum xy = 748$</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 2: Normal equations for $y = a + bx$</strong>
+$$\sum y = na + b\sum x \implies 5a + 15b = 204 \quad \text{--- (1)}$$
+$$\sum xy = a\sum x + b\sum x^2 \implies 15a + 55b = 748 \quad \text{--- (2)}$$</p>
+<p><strong>Step 3: Solve (1) and (2)</strong>
+$$b = \frac{n\sum xy - \sum x \sum y}{n\sum x^2 - (\sum x)^2} = \frac{5(748) - (15)(204)}{5(55) - (15)^2} = \frac{680}{50} = \mathbf{13.6000}$$
+$$a = \frac{\sum y - b\sum x}{n} = \frac{204 - (13.6000)(15)}{5} = \mathbf{0.0000}$$
+- <strong>Fitted straight line:</strong> $\mathbf{y = 0.0000 + 13.6000x}$</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q52" data-q="q52">
+  <div class="q-header"><h3 id="q52-image-image42png-by-method-of-least-squares-fit-a-degree-2-polynomial-math_743-to-math_744-math_745-l2-co2-8-marks">Q52. <em>(Image <code>image42.png</code>)</em> By Method of Least Squares, fit a degree-2 polynomial $y = a + bx + cx^2$ to: $x = [0, 1, 2, 3, 4]$, $y = [-4, -1, 4, 11, 20]$. <em>(L2, CO2, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Step 1: Tabulate sums ($n = 5$)</strong></p>
+<table>
+<thead>
+<tr>
+<th>$x$</th>
+<th>$y$</th>
+<th>$x^2$</th>
+<th>$x^3$</th>
+<th>$x^4$</th>
+<th>$xy$</th>
+<th>$x^2 y$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>-4</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>-1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>-1</td>
+<td>-1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td>4</td>
+<td>8</td>
+<td>16</td>
+<td>8</td>
+<td>16</td>
+</tr>
+<tr>
+<td>3</td>
+<td>11</td>
+<td>9</td>
+<td>27</td>
+<td>81</td>
+<td>33</td>
+<td>99</td>
+</tr>
+<tr>
+<td>4</td>
+<td>20</td>
+<td>16</td>
+<td>64</td>
+<td>256</td>
+<td>80</td>
+<td>320</td>
+</tr>
+<tr>
+<td><strong>$\sum=10$</strong></td>
+<td><strong>$\sum=30$</strong></td>
+<td><strong>$\sum=30$</strong></td>
+<td><strong>$\sum=100$</strong></td>
+<td><strong>$\sum=354$</strong></td>
+<td><strong>$\sum=120$</strong></td>
+<td><strong>$\sum=434$</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 2: Normal equations for $y = a + bx + cx^2$</strong>
+$$5a + 10b + 30c = 30$$
+$$10a + 30b + 100c = 120$$
+$$30a + 100b + 354c = 434$$</p>
+<p><strong>Step 3: Solve the $3\times 3$ system</strong>
+Solving by elimination gives:
+$$a = \mathbf{-4.0000}, \qquad b = \mathbf{2.0000}, \qquad c = \mathbf{1.0000}$$
+- <strong>Fitted parabola:</strong> $\mathbf{y = -4.0000 + (2.0000)x + (1.0000)x^2}$</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q53" data-q="q53">
+  <div class="q-header"><h3 id="q53-image-image43png-fit-math_764-to-math_765-math_766-and-estimate-math_767-at-math_768-l3-co2-8-marks">Q53. <em>(Image <code>image43.png</code>)</em> Fit $y = ab^x$ to $x = [2, 4, 6, 8, 10, 12]$, $y = [1.8, 1.5, 1.4, 1.1, 1.1, 0.9]$ and estimate $y$ at $x = 5$. <em>(L3, CO2, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Step 1: Linearize by taking natural logarithm ($\ln y = A + Bx$, $n=6$)</strong></p>
+<table>
+<thead>
+<tr>
+<th>$x$</th>
+<th>$y$</th>
+<th>$x^2$</th>
+<th>$Y = \ln y$</th>
+<th>$xY$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>2</td>
+<td>1.8</td>
+<td>4</td>
+<td>0.5878</td>
+<td>1.1756</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1.5</td>
+<td>16</td>
+<td>0.4055</td>
+<td>1.6219</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1.4</td>
+<td>36</td>
+<td>0.3365</td>
+<td>2.0188</td>
+</tr>
+<tr>
+<td>8</td>
+<td>1.1</td>
+<td>64</td>
+<td>0.0953</td>
+<td>0.7625</td>
+</tr>
+<tr>
+<td>10</td>
+<td>1.1</td>
+<td>100</td>
+<td>0.0953</td>
+<td>0.9531</td>
+</tr>
+<tr>
+<td>12</td>
+<td>0.9</td>
+<td>144</td>
+<td>-0.1054</td>
+<td>-1.2643</td>
+</tr>
+<tr>
+<td><strong>$\sum x=42$</strong></td>
+<td></td>
+<td><strong>$\sum x^2=364$</strong></td>
+<td><strong>$\sum Y=1.4150$</strong></td>
+<td><strong>$\sum xY=5.2675$</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 2: Normal equations</strong>
+$$6A + 42B = 1.4150, \qquad 42A + 364B = 5.2675$$</p>
+<p><strong>Step 3: Solve for $A, B$ and back-transform</strong>
+$$B = -0.0662, \quad A = 0.6996 \implies a = e^{0.6996} = \mathbf{2.0129}, \quad b = e^{-0.0662} = \mathbf{0.9359}$$
+- <strong>Fitted curve:</strong> $\mathbf{y = 2.0129\,(0.9359)^x}$
+- <strong>Predictions:</strong> $y(5) = \mathbf{1.4453}$</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q54" data-q="q54">
+  <div class="q-header"><h3 id="q54-image-image16png-fit-a-straight-line-math_783-to-math_784-math_785-l2-co2-8-marks">Q54. <em>(Image <code>image16.png</code>)</em> Fit a straight line $y = a + bx$ to: $x = [15, 17, 20, 21, 25]$, $y = [2, 5, 8, 11, 14]$. <em>(L2, CO2, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Step 1: Tabulate sums ($n = 5$)</strong></p>
+<table>
+<thead>
+<tr>
+<th>$x$</th>
+<th>$y$</th>
+<th>$x^2$</th>
+<th>$xy$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>15</td>
+<td>2</td>
+<td>225</td>
+<td>30</td>
+</tr>
+<tr>
+<td>17</td>
+<td>5</td>
+<td>289</td>
+<td>85</td>
+</tr>
+<tr>
+<td>20</td>
+<td>8</td>
+<td>400</td>
+<td>160</td>
+</tr>
+<tr>
+<td>21</td>
+<td>11</td>
+<td>441</td>
+<td>231</td>
+</tr>
+<tr>
+<td>25</td>
+<td>14</td>
+<td>625</td>
+<td>350</td>
+</tr>
+<tr>
+<td><strong>$\sum x = 98$</strong></td>
+<td><strong>$\sum y = 40$</strong></td>
+<td><strong>$\sum x^2 = 1980$</strong></td>
+<td><strong>$\sum xy = 856$</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 2: Normal equations for $y = a + bx$</strong>
+$$\sum y = na + b\sum x \implies 5a + 98b = 40 \quad \text{--- (1)}$$
+$$\sum xy = a\sum x + b\sum x^2 \implies 98a + 1980b = 856 \quad \text{--- (2)}$$</p>
+<p><strong>Step 3: Solve (1) and (2)</strong>
+$$b = \frac{n\sum xy - \sum x \sum y}{n\sum x^2 - (\sum x)^2} = \frac{5(856) - (98)(40)}{5(1980) - (98)^2} = \frac{360}{296} = \mathbf{1.2162}$$
+$$a = \frac{\sum y - b\sum x}{n} = \frac{40 - (1.2162)(98)}{5} = \mathbf{-15.8378}$$
+- <strong>Fitted straight line:</strong> $\mathbf{y = -15.8378 + 1.2162x}$</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q55" data-q="q55">
+  <div class="q-header"><h3 id="q55-image-image19png-fit-math_797-to-house-size-math_798-and-price-math_799-predict-price-for-math_800-sq-ft-l3-co2-8-marks">Q55. <em>(Image <code>image19.png</code>)</em> Fit $y = mx + b$ to house size $x = [800, 1000, 1200, 1400, 1600]$ and price $y = [150, 180, 210, 240, 270]$. Predict price for $1300$ sq ft. <em>(L3, CO2, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Step 1: Tabulate sums ($n = 5$)</strong></p>
+<table>
+<thead>
+<tr>
+<th>$x$</th>
+<th>$y$</th>
+<th>$x^2$</th>
+<th>$xy$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>800</td>
+<td>150</td>
+<td>640000</td>
+<td>120000</td>
+</tr>
+<tr>
+<td>1000</td>
+<td>180</td>
+<td>1000000</td>
+<td>180000</td>
+</tr>
+<tr>
+<td>1200</td>
+<td>210</td>
+<td>1440000</td>
+<td>252000</td>
+</tr>
+<tr>
+<td>1400</td>
+<td>240</td>
+<td>1960000</td>
+<td>336000</td>
+</tr>
+<tr>
+<td>1600</td>
+<td>270</td>
+<td>2560000</td>
+<td>432000</td>
+</tr>
+<tr>
+<td><strong>$\sum x = 6000$</strong></td>
+<td><strong>$\sum y = 1050$</strong></td>
+<td><strong>$\sum x^2 = 7600000$</strong></td>
+<td><strong>$\sum xy = 1320000$</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 2: Normal equations for $y = a + bx$</strong>
+$$\sum y = na + b\sum x \implies 5a + 6000b = 1050 \quad \text{--- (1)}$$
+$$\sum xy = a\sum x + b\sum x^2 \implies 6000a + 7600000b = 1320000 \quad \text{--- (2)}$$</p>
+<p><strong>Step 3: Solve (1) and (2)</strong>
+$$b = \frac{n\sum xy - \sum x \sum y}{n\sum x^2 - (\sum x)^2} = \frac{5(1320000) - (6000)(1050)}{5(7600000) - (6000)^2} = \frac{300000}{2000000} = \mathbf{0.1500}$$
+$$a = \frac{\sum y - b\sum x}{n} = \frac{1050 - (0.1500)(6000)}{5} = \mathbf{30.0000}$$
+- <strong>Fitted straight line:</strong> $\mathbf{y = 30.0000 + 0.1500x}$
+- <strong>Prediction at $x = 1300$:</strong> $y = 30.0000 + 0.1500(1300) = \mathbf{225.0000}$.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q56" data-q="q56">
+  <div class="q-header"><h3 id="q56-image-image17png-fit-math_814-to-water-math_815-height-math_816-predict-height-for-math_817-liters-l3-co2-8-marks">Q56. <em>(Image <code>image17.png</code>)</em> Fit $y = mx + b$ to water $x = [1, 2, 3, 4, 5]$, height $y = [5, 7, 9, 10, 12]$. Predict height for $6$ liters. <em>(L3, CO2, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Step 1: Tabulate sums ($n = 5$)</strong></p>
+<table>
+<thead>
+<tr>
+<th>$x$</th>
+<th>$y$</th>
+<th>$x^2$</th>
+<th>$xy$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>5</td>
+<td>1</td>
+<td>5</td>
+</tr>
+<tr>
+<td>2</td>
+<td>7</td>
+<td>4</td>
+<td>14</td>
+</tr>
+<tr>
+<td>3</td>
+<td>9</td>
+<td>9</td>
+<td>27</td>
+</tr>
+<tr>
+<td>4</td>
+<td>10</td>
+<td>16</td>
+<td>40</td>
+</tr>
+<tr>
+<td>5</td>
+<td>12</td>
+<td>25</td>
+<td>60</td>
+</tr>
+<tr>
+<td><strong>$\sum x = 15$</strong></td>
+<td><strong>$\sum y = 43$</strong></td>
+<td><strong>$\sum x^2 = 55$</strong></td>
+<td><strong>$\sum xy = 146$</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 2: Normal equations for $y = a + bx$</strong>
+$$\sum y = na + b\sum x \implies 5a + 15b = 43 \quad \text{--- (1)}$$
+$$\sum xy = a\sum x + b\sum x^2 \implies 15a + 55b = 146 \quad \text{--- (2)}$$</p>
+<p><strong>Step 3: Solve (1) and (2)</strong>
+$$b = \frac{n\sum xy - \sum x \sum y}{n\sum x^2 - (\sum x)^2} = \frac{5(146) - (15)(43)}{5(55) - (15)^2} = \frac{85}{50} = \mathbf{1.7000}$$
+$$a = \frac{\sum y - b\sum x}{n} = \frac{43 - (1.7000)(15)}{5} = \mathbf{3.5000}$$
+- <strong>Fitted straight line:</strong> $\mathbf{y = 3.5000 + 1.7000x}$
+- <strong>Prediction at $x = 6$:</strong> $y = 3.5000 + 1.7000(6) = \mathbf{13.7000}$.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q57" data-q="q57">
+  <div class="q-header"><h3 id="q57-image-image18png-fit-a-degree-2-polynomial-math_831-to-math_832-math_833-l2-co2-8-marks">Q57. <em>(Image <code>image18.png</code>)</em> Fit a degree-2 polynomial $y = a + bx + cx^2$ to $x = [0, 1, 2, 3, 4]$, $y = [-4, -1, 4, 2, 1]$. <em>(L2, CO2, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Step 1: Tabulate sums ($n = 5$)</strong></p>
+<table>
+<thead>
+<tr>
+<th>$x$</th>
+<th>$y$</th>
+<th>$x^2$</th>
+<th>$x^3$</th>
+<th>$x^4$</th>
+<th>$xy$</th>
+<th>$x^2 y$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>-4</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+<td>0</td>
+</tr>
+<tr>
+<td>1</td>
+<td>-1</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>-1</td>
+<td>-1</td>
+</tr>
+<tr>
+<td>2</td>
+<td>4</td>
+<td>4</td>
+<td>8</td>
+<td>16</td>
+<td>8</td>
+<td>16</td>
+</tr>
+<tr>
+<td>3</td>
+<td>2</td>
+<td>9</td>
+<td>27</td>
+<td>81</td>
+<td>6</td>
+<td>18</td>
+</tr>
+<tr>
+<td>4</td>
+<td>1</td>
+<td>16</td>
+<td>64</td>
+<td>256</td>
+<td>4</td>
+<td>16</td>
+</tr>
+<tr>
+<td><strong>$\sum=10$</strong></td>
+<td><strong>$\sum=2$</strong></td>
+<td><strong>$\sum=30$</strong></td>
+<td><strong>$\sum=100$</strong></td>
+<td><strong>$\sum=354$</strong></td>
+<td><strong>$\sum=17$</strong></td>
+<td><strong>$\sum=49$</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 2: Normal equations for $y = a + bx + cx^2$</strong>
+$$5a + 10b + 30c = 2$$
+$$10a + 30b + 100c = 17$$
+$$30a + 100b + 354c = 49$$</p>
+<p><strong>Step 3: Solve the $3\times 3$ system</strong>
+Solving by elimination gives:
+$$a = \mathbf{-4.3429}, \qquad b = \mathbf{5.5857}, \qquad c = \mathbf{-1.0714}$$
+- <strong>Fitted parabola:</strong> $\mathbf{y = -4.3429 + (5.5857)x + (-1.0714)x^2}$</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q58" data-q="q58">
+  <div class="q-header"><h3 id="q58-image-image44png-fit-math_852-to-math_853-math_854-estimate-math_855-and-math_856-l2-co2-8-marks">Q58. <em>(Image <code>image44.png</code>)</em> Fit $y = ba^x$ to $x = [1, 2, 3, 4]$, $y = [2, 5, 8, 11]$. Estimate $y(2.5)$ and $y(5)$. <em>(L2, CO2, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Step 1: Linearize by taking natural logarithm ($\ln y = A + Bx$, $n=4$)</strong></p>
+<table>
+<thead>
+<tr>
+<th>$x$</th>
+<th>$y$</th>
+<th>$x^2$</th>
+<th>$Y = \ln y$</th>
+<th>$xY$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>0.6931</td>
+<td>0.6931</td>
+</tr>
+<tr>
+<td>2</td>
+<td>5</td>
+<td>4</td>
+<td>1.6094</td>
+<td>3.2189</td>
+</tr>
+<tr>
+<td>3</td>
+<td>8</td>
+<td>9</td>
+<td>2.0794</td>
+<td>6.2383</td>
+</tr>
+<tr>
+<td>4</td>
+<td>11</td>
+<td>16</td>
+<td>2.3979</td>
+<td>9.5916</td>
+</tr>
+<tr>
+<td><strong>$\sum x=10$</strong></td>
+<td></td>
+<td><strong>$\sum x^2=30$</strong></td>
+<td><strong>$\sum Y=6.7799$</strong></td>
+<td><strong>$\sum xY=19.7419$</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 2: Normal equations</strong>
+$$4A + 10B = 6.7799, \qquad 10A + 30B = 19.7419$$</p>
+<p><strong>Step 3: Solve for $A, B$ and back-transform</strong>
+$$B = 0.5584, \quad A = 0.2989 \implies b = e^{0.2989} = \mathbf{1.3484}, \quad a = e^{0.5584} = \mathbf{1.7479}$$
+- <strong>Fitted curve:</strong> $\mathbf{y = 1.3484\,(1.7479)^x}$
+- <strong>Predictions:</strong> $y(2.5) = \mathbf{5.4465}$, $y(5) = \mathbf{22.0000}$</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q59" data-q="q59">
+  <div class="q-header"><h3 id="q59-image-image78png-fit-math_872-to-math_873-math_874-l2-co2-8-marks">Q59. <em>(Image <code>image78.png</code>)</em> Fit $y = ae^{bx}$ to $x = [1, 2, 3, 4, 5, 6]$, $y = [7.2, 5.6, 3.8, 2.9, 2.0, 1.4]$. <em>(L2, CO2, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Step 1: Linearize by taking natural logarithm ($\ln y = A + Bx$, $n=6$)</strong></p>
+<table>
+<thead>
+<tr>
+<th>$x$</th>
+<th>$y$</th>
+<th>$x^2$</th>
+<th>$Y = \ln y$</th>
+<th>$xY$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>7.2</td>
+<td>1</td>
+<td>1.9741</td>
+<td>1.9741</td>
+</tr>
+<tr>
+<td>2</td>
+<td>5.6</td>
+<td>4</td>
+<td>1.7228</td>
+<td>3.4455</td>
+</tr>
+<tr>
+<td>3</td>
+<td>3.8</td>
+<td>9</td>
+<td>1.3350</td>
+<td>4.0050</td>
+</tr>
+<tr>
+<td>4</td>
+<td>2.9</td>
+<td>16</td>
+<td>1.0647</td>
+<td>4.2588</td>
+</tr>
+<tr>
+<td>5</td>
+<td>2.0</td>
+<td>25</td>
+<td>0.6931</td>
+<td>3.4657</td>
+</tr>
+<tr>
+<td>6</td>
+<td>1.4</td>
+<td>36</td>
+<td>0.3365</td>
+<td>2.0188</td>
+</tr>
+<tr>
+<td><strong>$\sum x=21$</strong></td>
+<td></td>
+<td><strong>$\sum x^2=91$</strong></td>
+<td><strong>$\sum Y=7.1262$</strong></td>
+<td><strong>$\sum xY=19.1680$</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 2: Normal equations</strong>
+$$6A + 21B = 7.1262, \qquad 21A + 91B = 19.1680$$</p>
+<p><strong>Step 3: Solve for $A, B$ and back-transform</strong>
+$$B = -0.3299, \quad A = 2.3424 \implies a = e^{2.3424} = \mathbf{10.4063}, \quad b = \mathbf{-0.3299}$$
+- <strong>Fitted curve:</strong> $\mathbf{y = 10.4063\,e^{-0.3299x}}$</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q60" data-q="q60">
+  <div class="q-header"><h3 id="q60-image-image20png-fit-a-parabola-math_888-to-math_889-math_890-l2-co2-8-marks">Q60. <em>(Image <code>image20.png</code>)</em> Fit a parabola $y = ax^2 + bx + c$ to $x = [1, 2, 3, 5, 7, 11, 13, 17, 19, 23]$, $y = [2, 3, 5, 7, 11, 13, 17, 19, 23, 29]$. <em>(L2, CO2, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Step 1: Tabulate sums ($n = 10$)</strong></p>
+<table>
+<thead>
+<tr>
+<th>$x$</th>
+<th>$y$</th>
+<th>$x^2$</th>
+<th>$x^3$</th>
+<th>$x^4$</th>
+<th>$xy$</th>
+<th>$x^2 y$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>1</td>
+<td>2</td>
+<td>1</td>
+<td>1</td>
+<td>1</td>
+<td>2</td>
+<td>2</td>
+</tr>
+<tr>
+<td>2</td>
+<td>3</td>
+<td>4</td>
+<td>8</td>
+<td>16</td>
+<td>6</td>
+<td>12</td>
+</tr>
+<tr>
+<td>3</td>
+<td>5</td>
+<td>9</td>
+<td>27</td>
+<td>81</td>
+<td>15</td>
+<td>45</td>
+</tr>
+<tr>
+<td>5</td>
+<td>7</td>
+<td>25</td>
+<td>125</td>
+<td>625</td>
+<td>35</td>
+<td>175</td>
+</tr>
+<tr>
+<td>7</td>
+<td>11</td>
+<td>49</td>
+<td>343</td>
+<td>2401</td>
+<td>77</td>
+<td>539</td>
+</tr>
+<tr>
+<td>11</td>
+<td>13</td>
+<td>121</td>
+<td>1331</td>
+<td>14641</td>
+<td>143</td>
+<td>1573</td>
+</tr>
+<tr>
+<td>13</td>
+<td>17</td>
+<td>169</td>
+<td>2197</td>
+<td>28561</td>
+<td>221</td>
+<td>2873</td>
+</tr>
+<tr>
+<td>17</td>
+<td>19</td>
+<td>289</td>
+<td>4913</td>
+<td>83521</td>
+<td>323</td>
+<td>5491</td>
+</tr>
+<tr>
+<td>19</td>
+<td>23</td>
+<td>361</td>
+<td>6859</td>
+<td>130321</td>
+<td>437</td>
+<td>8303</td>
+</tr>
+<tr>
+<td>23</td>
+<td>29</td>
+<td>529</td>
+<td>12167</td>
+<td>279841</td>
+<td>667</td>
+<td>15341</td>
+</tr>
+<tr>
+<td><strong>$\sum=101$</strong></td>
+<td><strong>$\sum=129$</strong></td>
+<td><strong>$\sum=1557$</strong></td>
+<td><strong>$\sum=27971$</strong></td>
+<td><strong>$\sum=540009$</strong></td>
+<td><strong>$\sum=1926$</strong></td>
+<td><strong>$\sum=34354$</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 2: Normal equations for $y = a + bx + cx^2$</strong>
+$$10a + 101b + 1557c = 129$$
+$$101a + 1557b + 27971c = 1926$$
+$$1557a + 27971b + 540009c = 34354$$</p>
+<p><strong>Step 3: Solve the $3\times 3$ system</strong>
+Solving by elimination gives:
+$$a = \mathbf{1.4126}, \qquad b = \mathbf{1.0890}, \qquad c = \mathbf{0.0031}$$
+- <strong>Fitted parabola:</strong> $\mathbf{y = 1.4126 + (1.0890)x + (0.0031)x^2}$</p>
+</div>
+</div>
+<hr />
+<h1 id="module-3-testing-of-hypothesis-sampling-distributions-co3">MODULE 3: Testing of Hypothesis &amp; Sampling Distributions (<code>CO3</code>)</h1>
+<h2 id="part-a-2-mark-questions-q61q70">Part A — 2-Mark Questions (Q61–Q70)</h2>
+<div class="q-card" id="q61" data-q="q61">
+  <div class="q-header"><h3 id="q61-define-statistical-hypothesis-l1-co3-2-marks">Q61. Define statistical hypothesis. <em>(L1, CO3, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>A <strong>statistical hypothesis</strong> is an assumption or statement about one or more parameters of a population distribution (such as population mean $\mu$ or variance $\sigma^2$), which may or may not be true and is tested using sample data.</li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q62" data-q="q62">
+  <div class="q-header"><h3 id="q62-define-null-hypothesis-and-alternative-hypothesis-l1-co3-2-marks">Q62. Define Null hypothesis and alternative hypothesis. <em>(L1, CO3, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li><strong>Null Hypothesis ($H_0$):</strong> The hypothesis of no difference or status quo (e.g., $H_0: \mu = \mu_0$), which is assumed true until sample evidence strongly contradicts it.</li>
+<li><strong>Alternative Hypothesis ($H_1$ or $H_a$):</strong> The complementary hypothesis accepted if $H_0$ is rejected (e.g., $H_1: \mu \ne \mu_0$, $\mu &gt; \mu_0$, or $\mu &lt; \mu_0$).</li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q63" data-q="q63">
+  <div class="q-header"><h3 id="q63-define-level-of-significance-l1-co3-2-marks">Q63. Define level of significance. <em>(L1, CO3, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>The <strong>level of significance ($\alpha$)</strong> is the maximum probability of committing a <strong>Type I error</strong> (rejecting a true null hypothesis $H_0$). Common values are $\alpha = 0.05$ ($5\%$) and $\alpha = 0.01$ ($1\%$).</li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q64" data-q="q64">
+  <div class="q-header"><h3 id="q64-distinguish-between-one-tailed-and-two-tailed-tests-l2-co3-2-marks">Q64. Distinguish between one tailed and two tailed tests. <em>(L2, CO3, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<table>
+<thead>
+<tr>
+<th>Feature</th>
+<th>One-Tailed Test</th>
+<th>Two-Tailed Test</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Alternative Hypothesis</td>
+<td>Directional ($H_1: \mu &gt; \mu_0$ or $\mu &lt; \mu_0$)</td>
+<td>Non-directional ($H_1: \mu \ne \mu_0$)</td>
+</tr>
+<tr>
+<td>Critical Region</td>
+<td>Entire $\alpha$ lies in one tail (right or left)</td>
+<td>Split equally ($\alpha/2$) in both tails</td>
+</tr>
+<tr>
+<td>Critical $Z$ at $\alpha = 0.05$</td>
+<td>$\pm 1.645$</td>
+<td>$\pm 1.96$</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<div class="q-card" id="q65" data-q="q65">
+  <div class="q-header"><h3 id="q65-a-sample-of-100-observations-has-mean-52-the-population-standard-deviation-is-10-test-whether-the-population-mean-is-50-at-5-level-of-significance-l2-co3-2-marks">Q65. A sample of 100 observations has mean 52. The Population standard deviation is 10. Test whether the population mean is 50 at 5% level of significance. <em>(L2, CO3, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>$H_0: \mu = 50$, $H_1: \mu \ne 50$ (two-tailed).</li>
+<li>$Z = \frac{\bar{x} - \mu}{\sigma / \sqrt{n}} = \frac{52 - 50}{10 / \sqrt{100}} = \frac{2}{1} = \mathbf{2.00}$.</li>
+<li>Since $|Z| = 2.00 &gt; Z_{0.025} = 1.96$, <strong>reject $H_0$</strong> at $5\%$ LOS. The population mean is significantly different from $50$.</li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q66" data-q="q66">
+  <div class="q-header"><h3 id="q66-a-sample-of-64-observations-has-mean-103-and-population-standard-deviation-is-8-test-whether-the-population-mean-is-100-at-5-level-of-significance-l2-co3-2-marks">Q66. A sample of 64 observations has mean 103 and Population standard deviation is 8. Test whether the population mean is 100 at 5% level of significance. <em>(L2, CO3, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>$H_0: \mu = 100$, $H_1: \mu \ne 100$.</li>
+<li>$Z = \frac{103 - 100}{8 / \sqrt{64}} = \frac{3}{1} = \mathbf{3.00}$.</li>
+<li>Since $|Z| = 3.00 &gt; 1.96$, <strong>reject $H_0$</strong> at $5\%$ LOS.</li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q67" data-q="q67">
+  <div class="q-header"><h3 id="q67-a-sample-of-25-observations-has-mean-48-and-standard-deviation-5-test-whether-the-population-mean-is-50-at-5-level-of-significance-l2-co3-2-marks">Q67. A sample of 25 observations has mean 48 and standard deviation 5. Test whether the population mean is 50 at 5% level of significance. <em>(L2, CO3, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>$H_0: \mu = 50$, $H_1: \mu \ne 50$ ($n = 25 &lt; 30$, $\text{df} = 24$).</li>
+<li>$t = \frac{\bar{x} - \mu}{s / \sqrt{n}} = \frac{48 - 50}{5 / \sqrt{25}} = \mathbf{-2.00}$.</li>
+<li>Critical $t_{0.025, 24} = 2.064$. Since $|t| = 2.00 &lt; 2.064$, <strong>fail to reject (accept) $H_0$</strong> at $5\%$ LOS. <em>(Note: if treated as large-sample $Z$-test, $|Z|=2.00 &gt; 1.96$ would reject $H_0$.)</em></li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q68" data-q="q68">
+  <div class="q-header"><h3 id="q68-state-the-formula-for-the-z-test-for-a-population-mean-when-the-population-sd-is-known-l2-co3-2-marks">Q68. State the formula for the Z-test for a population mean when the population S.D is known. <em>(L2, CO3, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<p>$$Z = \frac{\bar{X} - \mu}{\sigma / \sqrt{n}}$$
+where $\bar{X}$ is sample mean, $\mu$ is population mean, $\sigma$ is population SD, and $n$ is sample size.</p>
+</div>
+</div>
+<div class="q-card" id="q69" data-q="q69">
+  <div class="q-header"><h3 id="q69-state-the-formula-for-the-one-sample-t-test-l2-co3-2-marks">Q69. State the formula for the one sample t-test. <em>(L2, CO3, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<p>$$t = \frac{\bar{X} - \mu}{s / \sqrt{n}} \quad \text{with } \nu = n - 1 \text{ degrees of freedom, where } s = \sqrt{\frac{\sum (x_i - \bar{X})^2}{n - 1}}$$</p>
+</div>
+</div>
+<div class="q-card" id="q70" data-q="q70">
+  <div class="q-header"><h3 id="q70-a-population-consists-of-the-five-numbers-2-3-6-8-11-consider-all-possible-samples-of-size-two-which-can-be-drawn-without-replacement-from-this-population-find-the-mean-of-the-sampling-distribution-of-variances-l2-co3-2-marks">Q70. A population consists of the five numbers 2, 3, 6, 8, 11. Consider all possible samples of size two which can be drawn without replacement from this population. Find the mean of the sampling distribution of variances. <em>(L2, CO3, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>Number of samples $= \binom{5}{2} = 10$: $(2,3), (2,6), (2,8), (2,11), (3,6), (3,8), (3,11), (6,8), (6,11), (8,11)$.</li>
+<li>Unbiased sample variances $s^2 = \frac{(x_1 - x_2)^2}{2}$: $0.5, 8, 18, 40.5, 4.5, 12.5, 32, 2, 12.5, 4.5$.</li>
+<li><strong>Mean of sampling distribution of variances:</strong> $\mu_{s^2} = \frac{135}{10} = \mathbf{13.5}$. <em>(Note: using $n=2$ in denominator instead of $n-1$ gives $\frac{13.5}{2} = 6.75$.)</em></li>
+</ul>
+</div>
+</div>
+<hr />
+<h2 id="part-b-8-mark-questions-q71q90">Part B — 8-Mark Questions (Q71–Q90)</h2>
+<div class="q-card" id="q71" data-q="q71">
+  <div class="q-header"><h3 id="q71-population-math_971-all-samples-of-size-2-with-replacement-math_972-samples-find-a-math_973-b-math_974-c-math_975-d-math_976-l2-co3-8-marks">Q71. Population $\{2, 3, 6, 8, 11\}$, all samples of size 2 <strong>with replacement</strong> ($5^2 = 25$ samples). Find (a) $\mu$, (b) $\sigma$, (c) $\mu_{\bar{x}}$, (d) $\sigma_{\bar{x}}$. <em>(L2, CO3, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Step 1: Population Mean ($\mu$) and Standard Deviation ($\sigma$)</strong>
+- $N = 5$, $\mu = \frac{2+3+6+8+11}{5} = \mathbf{6.0000}$
+- $\sigma^2 = \frac{1}{5}\sum (x_i - 6.0000)^2 = \mathbf{10.8000} \implies \mathbf{\sigma = 3.2863}$</p>
+<p><strong>Step 2: All $25$ possible samples of size $n=2$ (with replacement)</strong>
+(2, 2) $\to \bar{x}=2.00$ | (2, 3) $\to \bar{x}=2.50$ | (2, 6) $\to \bar{x}=4.00$ | (2, 8) $\to \bar{x}=5.00$ | (2, 11) $\to \bar{x}=6.50$ | (3, 2) $\to \bar{x}=2.50$ | (3, 3) $\to \bar{x}=3.00$ | (3, 6) $\to \bar{x}=4.50$ | (3, 8) $\to \bar{x}=5.50$ | (3, 11) $\to \bar{x}=7.00$ | (6, 2) $\to \bar{x}=4.00$ | (6, 3) $\to \bar{x}=4.50$ | (6, 6) $\to \bar{x}=6.00$ | (6, 8) $\to \bar{x}=7.00$ | (6, 11) $\to \bar{x}=8.50$ | (8, 2) $\to \bar{x}=5.00$ | (8, 3) $\to \bar{x}=5.50$ | (8, 6) $\to \bar{x}=7.00$ | (8, 8) $\to \bar{x}=8.00$ | (8, 11) $\to \bar{x}=9.50$ | (11, 2) $\to \bar{x}=6.50$ | (11, 3) $\to \bar{x}=7.00$ | (11, 6) $\to \bar{x}=8.50$ | (11, 8) $\to \bar{x}=9.50$ | (11, 11) $\to \bar{x}=11.00$</p>
+<p><strong>Step 3: Sampling Distribution of Means</strong>
+- $\mu_{\bar{x}} = \frac{\sum \bar{x}}{25} = \mathbf{6.0000}$ (matches $\mu$)
+- $\sigma_{\bar{x}}^2 = \frac{\sum (\bar{x} - 6.0000)^2}{25} = \mathbf{5.4000} \implies \mathbf{\sigma_{\bar{x}} = 2.3238}$</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q72" data-q="q72">
+  <div class="q-header"><h3 id="q72-population-math_1012-all-samples-of-size-2-without-replacement-math_1013-samples-find-a-math_1014-b-math_1015-c-math_1016-d-math_1017-l2-co3-8-marks">Q72. Population $\{2, 3, 6, 8, 11\}$, all samples of size 2 <strong>without replacement</strong> ($\binom{5}{2} = 10$ samples). Find (a) $\mu_{s^2}$, (b) $\sigma_{s^2}$, (c) $\mu_{\bar{x}}$, (d) $\sigma_{\bar{x}}$. <em>(L2, CO3, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+The $10$ samples, their means $\bar{x}$, and unbiased variances $s^2 = \frac{(x_1-x_2)^2}{2}$:
+1. $(2,3)$: $\bar{x}=2.5, s^2=0.5$ | 2. $(2,6)$: $\bar{x}=4, s^2=8$ | 3. $(2,8)$: $\bar{x}=5, s^2=18$ | 4. $(2,11)$: $\bar{x}=6.5, s^2=40.5$ | 5. $(3,6)$: $\bar{x}=4.5, s^2=4.5$
+6. $(3,8)$: $\bar{x}=5.5, s^2=12.5$ | 7. $(3,11)$: $\bar{x}=7, s^2=32$ | 8. $(6,8)$: $\bar{x}=7, s^2=2$ | 9. $(6,11)$: $\bar{x}=8.5, s^2=12.5$ | 10. $(8,11)$: $\bar{x}=9.5, s^2=4.5$
+- <strong>(a)</strong> $\mu_{s^2} = \frac{135}{10} = \mathbf{13.5}$. <em>(Using $1/n$ convention: $6.75$.)</em>
+- <strong>(b)</strong> $\sigma_{s^2}^2 = \frac{\sum (s^2 - 13.5)^2}{10} = 158.7 \implies \mathbf{\sigma_{s^2} = \sqrt{158.7} \approx 12.5976}$. <em>(Using $1/n$ convention: $6.2988$.)</em>
+- <strong>(c)</strong> $\mu_{\bar{x}} = \frac{60}{10} = \mathbf{6}$.
+- <strong>(d)</strong> $\sigma_{\bar{x}}^2 = \frac{\sigma^2}{n}\left(\frac{N-n}{N-1}\right) = \frac{10.8}{2}\left(\frac{3}{4}\right) = 4.05 \implies \mathbf{\sigma_{\bar{x}} = \sqrt{4.05} \approx 2.0125}$.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q73" data-q="q73">
+  <div class="q-header"><h3 id="q73-population-math_1049-all-samples-of-size-2-with-replacement-math_1050-samples-find-a-math_1051-b-math_1052-c-math_1053-d-math_1054-l2-co3-8-marks">Q73. Population $\{2, 3, 4, 5\}$, all samples of size 2 <strong>with replacement</strong> ($4^2 = 16$ samples). Find (a) $\mu$, (b) $\sigma$, (c) $\mu_{\bar{x}}$, (d) $\sigma_{\bar{x}}$. <em>(L2, CO3, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Step 1: Population Mean ($\mu$) and Standard Deviation ($\sigma$)</strong>
+- $N = 4$, $\mu = \frac{2+3+4+5}{4} = \mathbf{3.5000}$
+- $\sigma^2 = \frac{1}{4}\sum (x_i - 3.5000)^2 = \mathbf{1.2500} \implies \mathbf{\sigma = 1.1180}$</p>
+<p><strong>Step 2: All $16$ possible samples of size $n=2$ (with replacement)</strong>
+(2, 2) $\to \bar{x}=2.00$ | (2, 3) $\to \bar{x}=2.50$ | (2, 4) $\to \bar{x}=3.00$ | (2, 5) $\to \bar{x}=3.50$ | (3, 2) $\to \bar{x}=2.50$ | (3, 3) $\to \bar{x}=3.00$ | (3, 4) $\to \bar{x}=3.50$ | (3, 5) $\to \bar{x}=4.00$ | (4, 2) $\to \bar{x}=3.00$ | (4, 3) $\to \bar{x}=3.50$ | (4, 4) $\to \bar{x}=4.00$ | (4, 5) $\to \bar{x}=4.50$ | (5, 2) $\to \bar{x}=3.50$ | (5, 3) $\to \bar{x}=4.00$ | (5, 4) $\to \bar{x}=4.50$ | (5, 5) $\to \bar{x}=5.00$</p>
+<p><strong>Step 3: Sampling Distribution of Means</strong>
+- $\mu_{\bar{x}} = \frac{\sum \bar{x}}{16} = \mathbf{3.5000}$ (matches $\mu$)
+- $\sigma_{\bar{x}}^2 = \frac{\sum (\bar{x} - 3.5000)^2}{16} = \mathbf{0.6250} \implies \mathbf{\sigma_{\bar{x}} = 0.7906}$</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q74" data-q="q74">
+  <div class="q-header"><h3 id="q74-population-math_1081-all-samples-of-size-2-without-replacement-math_1082-samples-find-a-math_1083-b-math_1084-c-math_1085-d-math_1086-l2-co3-8-marks">Q74. Population $\{5, 10, 14, 18, 13, 24\}$, all samples of size 2 <strong>without replacement</strong> ($\binom{6}{2} = 15$ samples). Find (a) $\mu$, (b) $\sigma$, (c) $\mu_{\bar{x}}$, (d) $\sigma_{\bar{x}}$. <em>(L2, CO3, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Step 1: Population Mean ($\mu$) and Standard Deviation ($\sigma$)</strong>
+- $N = 6$, $\mu = \frac{5+10+14+18+13+24}{6} = \mathbf{14.0000}$
+- $\sigma^2 = \frac{1}{6}\sum (x_i - 14.0000)^2 = \mathbf{35.6667} \implies \mathbf{\sigma = 5.9722}$</p>
+<p><strong>Step 2: All $15$ possible samples of size $n=2$ (without replacement)</strong>
+(5, 10) $\to \bar{x}=7.50$ | (5, 14) $\to \bar{x}=9.50$ | (5, 18) $\to \bar{x}=11.50$ | (5, 13) $\to \bar{x}=9.00$ | (5, 24) $\to \bar{x}=14.50$ | (10, 14) $\to \bar{x}=12.00$ | (10, 18) $\to \bar{x}=14.00$ | (10, 13) $\to \bar{x}=11.50$ | (10, 24) $\to \bar{x}=17.00$ | (14, 18) $\to \bar{x}=16.00$ | (14, 13) $\to \bar{x}=13.50$ | (14, 24) $\to \bar{x}=19.00$ | (18, 13) $\to \bar{x}=15.50$ | (18, 24) $\to \bar{x}=21.00$ | (13, 24) $\to \bar{x}=18.50$</p>
+<p><strong>Step 3: Sampling Distribution of Means</strong>
+- $\mu_{\bar{x}} = \frac{\sum \bar{x}}{15} = \mathbf{14.0000}$ (matches $\mu$)
+- $\sigma_{\bar{x}}^2 = \frac{\sum (\bar{x} - 14.0000)^2}{15} = \mathbf{14.2667} \implies \mathbf{\sigma_{\bar{x}} = 3.7771}$</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q75" data-q="q75">
+  <div class="q-header"><h3 id="q75-rowing-team-weights-math_1112-lb-all-samples-of-size-2-with-replacement-math_1113-samples-find-ad-l2-co3-8-marks">Q75. Rowing team weights $\{152, 156, 160, 164\}$ lb, all samples of size 2 <strong>with replacement</strong> ($16$ samples). Find (a)–(d). <em>(L2, CO3, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Step 1: Population Mean ($\mu$) and Standard Deviation ($\sigma$)</strong>
+- $N = 4$, $\mu = \frac{152+156+160+164}{4} = \mathbf{158.0000}$
+- $\sigma^2 = \frac{1}{4}\sum (x_i - 158.0000)^2 = \mathbf{20.0000} \implies \mathbf{\sigma = 4.4721}$</p>
+<p><strong>Step 2: All $16$ possible samples of size $n=2$ (with replacement)</strong>
+(152, 152) $\to \bar{x}=152.00$ | (152, 156) $\to \bar{x}=154.00$ | (152, 160) $\to \bar{x}=156.00$ | (152, 164) $\to \bar{x}=158.00$ | (156, 152) $\to \bar{x}=154.00$ | (156, 156) $\to \bar{x}=156.00$ | (156, 160) $\to \bar{x}=158.00$ | (156, 164) $\to \bar{x}=160.00$ | (160, 152) $\to \bar{x}=156.00$ | (160, 156) $\to \bar{x}=158.00$ | (160, 160) $\to \bar{x}=160.00$ | (160, 164) $\to \bar{x}=162.00$ | (164, 152) $\to \bar{x}=158.00$ | (164, 156) $\to \bar{x}=160.00$ | (164, 160) $\to \bar{x}=162.00$ | (164, 164) $\to \bar{x}=164.00$</p>
+<p><strong>Step 3: Sampling Distribution of Means</strong>
+- $\mu_{\bar{x}} = \frac{\sum \bar{x}}{16} = \mathbf{158.0000}$ (matches $\mu$)
+- $\sigma_{\bar{x}}^2 = \frac{\sum (\bar{x} - 158.0000)^2}{16} = \mathbf{10.0000} \implies \mathbf{\sigma_{\bar{x}} = 3.1623}$</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q76" data-q="q76">
+  <div class="q-header"><h3 id="q76-sample-of-math_1140-bulbs-has-math_1141-hr-math_1142-hr-test-math_1143-vs-math_1144-at-a-math_1145-and-b-math_1146-l2-co3-8-marks">Q76. Sample of $100$ bulbs has $\bar{x} = 1570$ hr, $s = 120$ hr. Test $H_0: \mu = 1600$ vs $H_1: \mu \ne 1600$ at (a) $0.05$ and (b) $0.01$. <em>(L2, CO3, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><em>(Also covers </em><em>Q79</em><em>, which is identical.)</em>
+<strong>Solution:</strong>
+- $Z = \frac{1570 - 1600}{120 / \sqrt{100}} = \frac{-30}{12} = \mathbf{-2.50}$, so $|Z| = 2.50$.
+- <strong>(a) At $\alpha = 0.05$:</strong> $Z_{0.025} = 1.96$. Since $2.50 &gt; 1.96$, <strong>reject $H_0$</strong>.
+- <strong>(b) At $\alpha = 0.01$:</strong> $Z_{0.005} = 2.58$. Since $2.50 &lt; 2.58$, <strong>accept (fail to reject) $H_0$</strong>.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q77" data-q="q77">
+  <div class="q-header"><h3 id="q77-sample-of-math_1157-members-has-math_1158-cm-math_1159-cm-is-it-from-a-population-with-math_1160-cm-math_1161-cm-at-a-math_1162-and-b-math_1163-l2-co3-8-marks">Q77. Sample of $900$ members has $\bar{x} = 3.4$ cm, $s = 2.61$ cm. Is it from a population with $\mu = 3.25$ cm, $\sigma = 2.61$ cm at (a) $0.05$ and (b) $0.01$? <em>(L2, CO3, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+- $H_0: \mu = 3.25$, $H_1: \mu \ne 3.25$.
+- $Z = \frac{3.4 - 3.25}{2.61 / \sqrt{900}} = \frac{0.15}{0.087} = \mathbf{1.7241}$.
+- <strong>(a) At $\alpha = 0.05$:</strong> $1.7241 &lt; 1.96 \implies$ <strong>accept $H_0$</strong>.
+- <strong>(b) At $\alpha = 0.01$:</strong> $1.7241 &lt; 2.58 \implies$ <strong>accept $H_0$</strong>.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q78" data-q="q78">
+  <div class="q-header"><h3 id="q78-cables-math_1173-lb-math_1174-lb-new-technique-sample-math_1175-has-math_1176-lb-can-we-support-the-claim-that-breaking-strength-increased-at-a-math_1177-and-b-math_1178-l2-co3-8-marks">Q78. Cables: $\mu = 1800$ lb, $\sigma = 100$ lb. New technique sample $n=50$ has $\bar{x} = 1850$ lb. Can we support the claim that breaking strength increased at (a) $0.01$ and (b) $0.05$? <em>(L2, CO3, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+- $H_0: \mu = 1800$, $H_1: \mu &gt; 1800$ (<strong>right-tailed test</strong>).
+- $Z = \frac{1850 - 1800}{100 / \sqrt{50}} = \frac{50}{14.1421} = \mathbf{3.5355}$.
+- <strong>(a) At $\alpha = 0.01$ (one-tailed):</strong> $Z_{0.01} = 2.33$. Since $3.5355 &gt; 2.33$, <strong>reject $H_0$</strong> — claim is supported.
+- <strong>(b) At $\alpha = 0.05$ (one-tailed):</strong> $Z_{0.05} = 1.645$. Since $3.5355 &gt; 1.645$, <strong>reject $H_0$</strong> — claim is supported.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q79" data-q="q79">
+  <div class="q-header"><h3 id="q79-identical-to-q76-see-q76-for-full-solution-l2-co3-8-marks">Q79. <em>(Identical to Q76 — see Q76 for full solution.)</em> <em>(L2, CO3, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+</div>
+</div>
+<hr />
+<div class="q-card" id="q80" data-q="q80">
+  <div class="q-header"><h3 id="q80-sample-of-math_1190-items-has-math_1191-population-math_1192-test-math_1193-vs-math_1194-at-a-math_1195-and-b-math_1196-l2-co3-8-marks">Q80. Sample of $400$ items has $\bar{x} = 40$, population $\sigma = 10$. Test $H_0: \mu = 38$ vs $H_1: \mu \ne 38$ at (a) $0.05$ and (b) $0.01$. <em>(L2, CO3, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+- $Z = \frac{40 - 38}{10 / \sqrt{400}} = \frac{2}{0.5} = \mathbf{4.00}$.
+- <strong>(a) At $0.05$:</strong> $4.00 &gt; 1.96 \implies$ <strong>reject $H_0$</strong>.
+- <strong>(b) At $0.01$:</strong> $4.00 &gt; 2.58 \implies$ <strong>reject $H_0$</strong>.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q81" data-q="q81">
+  <div class="q-header"><h3 id="q81-washer-thickness-math_1204-in-math_1205-math_1206-in-math_1207-in-test-math_1208-at-a-math_1209-math_1210-and-b-math_1211-math_1212-l2-co3-8-marks">Q81. Washer thickness: $\mu = 0.050$ in, $n=10$, $\bar{x} = 0.053$ in, $s = 0.003$ in. Test $H_0: \mu = 0.050$ at (a) $0.05$ ($t_{\text{tab}}=2.262$) and (b) $0.01$ ($t_{\text{tab}}=3.250$). <em>(L2, CO3, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+- $H_0: \mu = 0.050$, $H_1: \mu \ne 0.050$, $\text{df} = 9$.
+- $t = \frac{0.053 - 0.050}{0.003 / \sqrt{10}} = \sqrt{10} = \mathbf{3.1623}$. <em>(Note: if using $s/\sqrt{n-1}$, $t = 3.0000$.)</em>
+- <strong>(a) At $0.05$:</strong> $3.1623 &gt; 2.262 \implies$ <strong>reject $H_0$</strong> (machine not in proper working order).
+- <strong>(b) At $0.01$:</strong> $3.1623 &lt; 3.250 \implies$ <strong>accept $H_0$</strong> (machine in proper working order).</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q82" data-q="q82">
+  <div class="q-header"><h3 id="q82-axle-diameter-math_1225-in-math_1226-math_1227-in-math_1228-in-is-work-inferior-one-tailed-math_1229-math_1230-math_1231-math_1232-l2-co3-8-marks">Q82. Axle diameter $\mu = 0.7$ in, $n=10$, $\bar{x} = 0.742$ in, $s = 0.04$ in. Is work inferior? One-tailed $t_{\text{tab}} = 1.833$ ($5\%$), $2.821$ ($1\%$). <em>(L2, CO3, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+- $H_0: \mu = 0.7$, $H_1: \mu &gt; 0.7$, $\text{df} = 9$.
+- $t = \frac{0.742 - 0.7}{0.04 / \sqrt{10}} = \frac{0.042}{0.012649} = \mathbf{3.3204}$. <em>(With $s/\sqrt{n-1}$: $t = 3.1500$.)</em>
+- At both $5\%$ ($3.3204 &gt; 1.833$) and $1\%$ ($3.3204 &gt; 2.821$), <strong>reject $H_0$</strong> — yes, the work is inferior.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q83" data-q="q83">
+  <div class="q-header"><h3 id="q83-math_1244-bulbs-math_1245-hr-math_1246-hr-claim-math_1247-hr-test-at-math_1248-los-math_1249-l2-co3-8-marks">Q83. $n=25$ bulbs, $\bar{x}=1550$ hr, $s=120$ hr, claim $\mu = 1600$ hr. Test at $5\%$ LOS ($t_{\text{tab}} = 2.064$). <em>(L2, CO3, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+- $H_0: \mu = 1600$, $H_1: \mu \ne 1600$, $\text{df} = 24$.
+- $t = \frac{1550 - 1600}{120 / \sqrt{25}} = \frac{-50}{24} = \mathbf{-2.0833}$, so $|t| = 2.0833$.
+- Since $2.0833 &gt; 2.064$, <strong>reject $H_0$</strong> — claim is not acceptable at $5\%$ LOS. <em>(Note: if using $s/\sqrt{n-1}$, $|t| = 2.0412 &lt; 2.064$.)</em></p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q84" data-q="q84">
+  <div class="q-header"><h3 id="q84-electric-bulbs-math_1260-hr-math_1261-math_1262-hr-math_1263-hr-test-at-a-math_1264-math_1265-and-b-math_1266-math_1267-l2-co3-8-marks">Q84. Electric bulbs: $\mu = 1120$ hr, $n=8$, $\bar{x} = 1070$ hr, $s = 125$ hr. Test at (a) $0.05$ ($t_{\text{tab}}=2.306$) and (b) $0.01$ ($t_{\text{tab}}=3.355$). <em>(L2, CO3, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><em>(Note: The table values $2.306, 3.355$ given in the question are for $\text{df}=8$; for $n=8$, $\text{df}=7$ gives $2.365, 3.499$. Using the problem's given values:)</em>
+- $t = \frac{1070 - 1120}{125 / \sqrt{8}} = \frac{-50}{44.1942} = \mathbf{-1.1314}$ ($|t| = 1.1314$).
+- Since $1.1314 &lt; 2.306$ and $1.1314 &lt; 3.355$, <strong>accept $H_0$</strong> at both $5\%$ and $1\%$ LOS — mean lifetime has not changed.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q85" data-q="q85">
+  <div class="q-header"><h3 id="q85-sample-of-math_1280-items-has-math_1281-population-math_1282-test-math_1283-vs-math_1284-at-a-math_1285-and-b-math_1286-l2-co3-8-marks">Q85. Sample of $500$ items has $\bar{x} = 40$, population $\sigma = 10$. Test $H_0: \mu = 38$ vs $H_1: \mu \ne 38$ at (a) $0.05$ and (b) $0.01$. <em>(L2, CO3, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+- $Z = \frac{40 - 38}{10 / \sqrt{500}} = 2\sqrt{5} = \mathbf{4.4721}$.
+- Since $4.4721 &gt; 1.96$ ($5\%$) and $4.4721 &gt; 2.58$ ($1\%$), <strong>reject $H_0$</strong> at both levels.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q86" data-q="q86">
+  <div class="q-header"><h3 id="q86-pea-breeding-frequencies-observed-math_1293-math_1294-theory-predicts-math_1295-test-math_1296-printed-as-math_1297-math_1298-l2-co3-8-marks">Q86. Pea-breeding frequencies: Observed $O = [315, 101, 108, 32]$ ($N = 556$). Theory predicts $9:3:3:1$. Test ($\chi^2_{0.05, 3} = 7.815$ [printed as $7.115$], $\chi^2_{0.01, 3} = 11.34$). <em>(L2, CO3, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Step 1: Hypotheses</strong>
+- $H_0$: Observed frequencies follow the theoretical/expected distribution.
+- $H_1$: Observed frequencies do not follow the expected distribution.</p>
+<p><strong>Step 2: Chi-Square Computation Table</strong></p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>$O_i$</th>
+<th>$E_i$</th>
+<th>$O_i - E_i$</th>
+<th>$(O_i - E_i)^2$</th>
+<th>$\frac{(O_i - E_i)^2}{E_i}$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Round &amp; Yellow</td>
+<td>315</td>
+<td>312.75</td>
+<td>+2.25</td>
+<td>5.0625</td>
+<td>0.0162</td>
+</tr>
+<tr>
+<td>Wrinkled &amp; Yellow</td>
+<td>101</td>
+<td>104.25</td>
+<td>-3.25</td>
+<td>10.5625</td>
+<td>0.1013</td>
+</tr>
+<tr>
+<td>Round &amp; Green</td>
+<td>108</td>
+<td>104.25</td>
+<td>+3.75</td>
+<td>14.0625</td>
+<td>0.1349</td>
+</tr>
+<tr>
+<td>Wrinkled &amp; Green</td>
+<td>32</td>
+<td>34.75</td>
+<td>-2.75</td>
+<td>7.5625</td>
+<td>0.2176</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>556</strong></td>
+<td><strong>556.00</strong></td>
+<td></td>
+<td></td>
+<td><strong>$\chi^2 = 0.4700$</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 3: Decision ($	ext{df} = 4 - 1 = 3$)</strong>
+- At $5\%$ LOS: $\chi^2_{0.05, 3} = 7.115$ $\implies$ <strong>Accept $H_0$</strong> (0.4700 &lt; 7.115).
+- At $1\%$ LOS: $\chi^2_{0.01, 3} = 11.34$ $\implies$ <strong>Accept $H_0$</strong> (0.4700 &lt; 11.34).</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q87" data-q="q87">
+  <div class="q-header"><h3 id="q87-images-image45png-image46png-random-number-table-of-math_1316-digits-math_1317math_1318-math_1319-math_1320-each-test-at-math_1321-and-math_1322-l2-co3-8-marks">Q87. <em>(Images <code>image45.png</code>, <code>image46.png</code>)</em> Random number table of $250$ digits ($0$–$9$): $O = [17, 31, 29, 18, 14, 20, 35, 30, 20, 36]$, $E = 25$ each. Test at $0.05$ and $0.01$. <em>(L2, CO3, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Step 1: Hypotheses</strong>
+- $H_0$: Observed frequencies follow the theoretical/expected distribution.
+- $H_1$: Observed frequencies do not follow the expected distribution.</p>
+<p><strong>Step 2: Chi-Square Computation Table</strong></p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>$O_i$</th>
+<th>$E_i$</th>
+<th>$O_i - E_i$</th>
+<th>$(O_i - E_i)^2$</th>
+<th>$\frac{(O_i - E_i)^2}{E_i}$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0</td>
+<td>17</td>
+<td>25.00</td>
+<td>-8.00</td>
+<td>64.0000</td>
+<td>2.5600</td>
+</tr>
+<tr>
+<td>1</td>
+<td>31</td>
+<td>25.00</td>
+<td>+6.00</td>
+<td>36.0000</td>
+<td>1.4400</td>
+</tr>
+<tr>
+<td>2</td>
+<td>29</td>
+<td>25.00</td>
+<td>+4.00</td>
+<td>16.0000</td>
+<td>0.6400</td>
+</tr>
+<tr>
+<td>3</td>
+<td>18</td>
+<td>25.00</td>
+<td>-7.00</td>
+<td>49.0000</td>
+<td>1.9600</td>
+</tr>
+<tr>
+<td>4</td>
+<td>14</td>
+<td>25.00</td>
+<td>-11.00</td>
+<td>121.0000</td>
+<td>4.8400</td>
+</tr>
+<tr>
+<td>5</td>
+<td>20</td>
+<td>25.00</td>
+<td>-5.00</td>
+<td>25.0000</td>
+<td>1.0000</td>
+</tr>
+<tr>
+<td>6</td>
+<td>35</td>
+<td>25.00</td>
+<td>+10.00</td>
+<td>100.0000</td>
+<td>4.0000</td>
+</tr>
+<tr>
+<td>7</td>
+<td>30</td>
+<td>25.00</td>
+<td>+5.00</td>
+<td>25.0000</td>
+<td>1.0000</td>
+</tr>
+<tr>
+<td>8</td>
+<td>20</td>
+<td>25.00</td>
+<td>-5.00</td>
+<td>25.0000</td>
+<td>1.0000</td>
+</tr>
+<tr>
+<td>9</td>
+<td>36</td>
+<td>25.00</td>
+<td>+11.00</td>
+<td>121.0000</td>
+<td>4.8400</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>250</strong></td>
+<td><strong>250.00</strong></td>
+<td></td>
+<td></td>
+<td><strong>$\chi^2 = 23.2800$</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 3: Decision ($	ext{df} = 10 - 1 = 9$)</strong>
+- At $5\%$ LOS: $\chi^2_{0.05, 9} = 16.919$ $\implies$ <strong>Reject $H_0$</strong> (23.2800 &gt; 16.919).
+- At $1\%$ LOS: $\chi^2_{0.01, 9} = 21.666$ $\implies$ <strong>Reject $H_0$</strong> (23.2800 &gt; 21.666).</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q88" data-q="q88">
+  <div class="q-header"><h3 id="q88-population-math_1340-all-samples-of-size-2-without-replacement-math_1341-samples-find-a-math_1342-b-math_1343-c-math_1344-d-math_1345-l2-co3-8-marks">Q88. Population $\{2, 3, 4, 5\}$, all samples of size 2 <strong>without replacement</strong> ($\binom{4}{2} = 6$ samples). Find (a) $\mu$, (b) $\sigma$, (c) $\mu_{\bar{x}}$, (d) $\sigma_{\bar{x}}$. <em>(L2, CO3, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+- <strong>(a)</strong> $\mu = \mathbf{3.5}$. <strong>(b)</strong> $\sigma = \sqrt{1.25} \approx \mathbf{1.1180}$.
+- <strong>(c)</strong> Samples: $(2,3),(2,4),(2,5),(3,4),(3,5),(4,5)$ with means $2.5, 3, 3.5, 3.5, 4, 4.5 \implies \mu_{\bar{x}} = \mathbf{3.5}$.
+- <strong>(d)</strong> $\sigma_{\bar{x}} = \sqrt{\frac{1.25}{2}\cdot\frac{4-2}{4-1}} = \sqrt{\frac{5}{12}} \approx \mathbf{0.6455}$.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q89" data-q="q89">
+  <div class="q-header"><h3 id="q89-image-image21png-three-coins-tossed-math_1351-times-math_1352-math_1353-test-fairness-at-math_1354-and-math_1355-l2-co3-8-marks">Q89. <em>(Image <code>image21.png</code>)</em> Three coins tossed $250$ times: $O = [24, 108, 95, 23]$, $E = [31.25, 93.75, 93.75, 31.25]$. Test fairness at $0.01$ and $0.05$. <em>(L2, CO3, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Step 1: Hypotheses</strong>
+- $H_0$: Observed frequencies follow the theoretical/expected distribution.
+- $H_1$: Observed frequencies do not follow the expected distribution.</p>
+<p><strong>Step 2: Chi-Square Computation Table</strong></p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>$O_i$</th>
+<th>$E_i$</th>
+<th>$O_i - E_i$</th>
+<th>$(O_i - E_i)^2$</th>
+<th>$\frac{(O_i - E_i)^2}{E_i}$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>0 Heads</td>
+<td>24</td>
+<td>31.25</td>
+<td>-7.25</td>
+<td>52.5625</td>
+<td>1.6820</td>
+</tr>
+<tr>
+<td>1 Head</td>
+<td>108</td>
+<td>93.75</td>
+<td>+14.25</td>
+<td>203.0625</td>
+<td>2.1660</td>
+</tr>
+<tr>
+<td>2 Heads</td>
+<td>95</td>
+<td>93.75</td>
+<td>+1.25</td>
+<td>1.5625</td>
+<td>0.0167</td>
+</tr>
+<tr>
+<td>3 Heads</td>
+<td>23</td>
+<td>31.25</td>
+<td>-8.25</td>
+<td>68.0625</td>
+<td>2.1780</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>250</strong></td>
+<td><strong>250.00</strong></td>
+<td></td>
+<td></td>
+<td><strong>$\chi^2 = 6.0427$</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 3: Decision ($	ext{df} = 4 - 1 = 3$)</strong>
+- At $5\%$ LOS: $\chi^2_{0.05, 3} = 7.815$ $\implies$ <strong>Accept $H_0$</strong> (6.0427 &lt; 7.815).
+- At $1\%$ LOS: $\chi^2_{0.01, 3} = 11.345$ $\implies$ <strong>Accept $H_0$</strong> (6.0427 &lt; 11.345).</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q90" data-q="q90">
+  <div class="q-header"><h3 id="q90-image-image22png-die-thrown-math_1373-times-math_1374-math_1375-each-show-that-the-die-is-biased-at-math_1376-and-math_1377-l2-co3-8-marks">Q90. <em>(Image <code>image22.png</code>)</em> Die thrown $264$ times: $O = [40, 32, 28, 58, 54, 52]$, $E = 44$ each. Show that the die is biased at $0.01$ and $0.05$. <em>(L2, CO3, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Step 1: Hypotheses</strong>
+- $H_0$: Observed frequencies follow the theoretical/expected distribution.
+- $H_1$: Observed frequencies do not follow the expected distribution.</p>
+<p><strong>Step 2: Chi-Square Computation Table</strong></p>
+<table>
+<thead>
+<tr>
+<th>Category</th>
+<th>$O_i$</th>
+<th>$E_i$</th>
+<th>$O_i - E_i$</th>
+<th>$(O_i - E_i)^2$</th>
+<th>$\frac{(O_i - E_i)^2}{E_i}$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Face 1</td>
+<td>40</td>
+<td>44.00</td>
+<td>-4.00</td>
+<td>16.0000</td>
+<td>0.3636</td>
+</tr>
+<tr>
+<td>Face 2</td>
+<td>32</td>
+<td>44.00</td>
+<td>-12.00</td>
+<td>144.0000</td>
+<td>3.2727</td>
+</tr>
+<tr>
+<td>Face 3</td>
+<td>28</td>
+<td>44.00</td>
+<td>-16.00</td>
+<td>256.0000</td>
+<td>5.8182</td>
+</tr>
+<tr>
+<td>Face 4</td>
+<td>58</td>
+<td>44.00</td>
+<td>+14.00</td>
+<td>196.0000</td>
+<td>4.4545</td>
+</tr>
+<tr>
+<td>Face 5</td>
+<td>54</td>
+<td>44.00</td>
+<td>+10.00</td>
+<td>100.0000</td>
+<td>2.2727</td>
+</tr>
+<tr>
+<td>Face 6</td>
+<td>52</td>
+<td>44.00</td>
+<td>+8.00</td>
+<td>64.0000</td>
+<td>1.4545</td>
+</tr>
+<tr>
+<td><strong>Total</strong></td>
+<td><strong>264</strong></td>
+<td><strong>264.00</strong></td>
+<td></td>
+<td></td>
+<td><strong>$\chi^2 = 17.6364$</strong></td>
+</tr>
+</tbody>
+</table>
+<p><strong>Step 3: Decision ($	ext{df} = 6 - 1 = 5$)</strong>
+- At $5\%$ LOS: $\chi^2_{0.05, 5} = 11.07$ $\implies$ <strong>Reject $H_0$</strong> (17.6364 &gt; 11.07).
+- At $1\%$ LOS: $\chi^2_{0.01, 5} = 15.086$ $\implies$ <strong>Reject $H_0$</strong> (17.6364 &gt; 15.086).</p>
+</div>
+</div>
+<hr />
+<h1 id="module-4-numerical-methods-i-co4_1">MODULE 4: Numerical Methods — I (<code>CO4</code>)</h1>
+<h2 id="part-a-2-mark-questions-q91q100">Part A — 2-Mark Questions (Q91–Q100)</h2>
+<div class="q-card" id="q91" data-q="q91">
+  <div class="q-header"><h3 id="q91-define-algebraic-equation-l1-co4-2-marks">Q91. Define algebraic equation. <em>(L1, CO4, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>An equation $f(x) = 0$ involving only algebraic operations (addition, subtraction, multiplication, division, powers, and roots) — i.e., a polynomial equation $a_0 x^n + a_1 x^{n-1} + \dots + a_n = 0$ — is called an <strong>algebraic equation</strong> (e.g., $x^3 - 2x - 5 = 0$).</li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q92" data-q="q92">
+  <div class="q-header"><h3 id="q92-define-transcendental-equation-l1-co4-2-marks">Q92. Define transcendental equation. <em>(L1, CO4, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>An equation $f(x) = 0$ that involves non-algebraic (transcendental) functions such as trigonometric, exponential, or logarithmic functions is called a <strong>transcendental equation</strong> (e.g., $x - \cos x = 0$, $e^{-x} + x = 1$).</li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q93" data-q="q93">
+  <div class="q-header"><h3 id="q93-what-is-the-regula-falsi-method-l1-co4-2-marks">Q93. What is the Regula Falsi method? <em>(L1, CO4, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>The <strong>Regula Falsi (Method of False Position)</strong> is a bracketing root-finding method for $f(x) = 0$. Given an interval $[x_0, x_1]$ with $f(x_0)f(x_1) &lt; 0$, the next approximation is the $x$-intercept of the secant line joining $(x_0, f(x_0))$ and $(x_1, f(x_1))$:
+  $$x_2 = \frac{x_0 f(x_1) - x_1 f(x_0)}{f(x_1) - f(x_0)}$$</li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q94" data-q="q94">
+  <div class="q-header"><h3 id="q94-write-newton-raphson-formula-l1-co4-2-marks">Q94. Write Newton Raphson formula. <em>(L1, CO4, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<p>$$x_{n+1} = x_n - \frac{f(x_n)}{f'(x_n)}, \qquad f'(x_n) \ne 0$$</p>
+</div>
+</div>
+<div class="q-card" id="q95" data-q="q95">
+  <div class="q-header"><h3 id="q95-write-the-taylors-series-expansion-of-math_1407-l1-co4-2-marks">Q95. Write the Taylor's series expansion of $y(x+h)$. <em>(L1, CO4, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<p>$$y(x+h) = y(x) + h\,y'(x) + \frac{h^2}{2!}\,y''(x) + \frac{h^3}{3!}\,y'''(x) + \frac{h^4}{4!}\,y^{(4)}(x) + \cdots$$</p>
+</div>
+</div>
+<div class="q-card" id="q96" data-q="q96">
+  <div class="q-header"><h3 id="q96-write-the-formula-for-math_1408-in-the-r-k-method-l1-co4-2-marks">Q96. Write the formula for $k_1, k_2, k_3, k_4$ in the R-K Method. <em>(L1, CO4, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<p>For $\frac{dy}{dx} = f(x, y)$ with step size $h$:
+$$k_1 = h\,f(x_0, y_0), \quad k_2 = h\,f\!\left(x_0 + \frac{h}{2}, y_0 + \frac{k_1}{2}\right), \quad k_3 = h\,f\!\left(x_0 + \frac{h}{2}, y_0 + \frac{k_2}{2}\right), \quad k_4 = h\,f(x_0 + h, y_0 + k_3)$$</p>
+</div>
+</div>
+<div class="q-card" id="q97" data-q="q97">
+  <div class="q-header"><h3 id="q97-write-the-final-formula-for-r-k-method-l1-co4-2-marks">Q97. Write the final formula for R-K method. <em>(L1, CO4, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<p>$$y_1 = y_0 + \frac{1}{6}\left(k_1 + 2k_2 + 2k_3 + k_4\right)$$</p>
+</div>
+</div>
+<div class="q-card" id="q98" data-q="q98">
+  <div class="q-header"><h3 id="q98-write-milnes-predictor-formula-l1-co4-2-marks">Q98. Write Milne's predictor formula. <em>(L1, CO4, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<p>$$y_{4}^{(p)} = y_0 + \frac{4h}{3}\left(2y_1' - y_2' + 2y_3'\right)$$</p>
+</div>
+</div>
+<div class="q-card" id="q99" data-q="q99">
+  <div class="q-header"><h3 id="q99-write-milnes-corrector-formula-l1-co4-2-marks">Q99. Write Milne's corrector formula. <em>(L1, CO4, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<p>$$y_{4}^{(c)} = y_2 + \frac{h}{3}\left(y_2' + 4y_3' + y_4'\right)$$</p>
+</div>
+</div>
+<div class="q-card" id="q100" data-q="q100">
+  <div class="q-header"><h3 id="q100-image-image31png-identical-to-q116-find-the-real-root-of-math_1411-by-newton-raphson-method-l2-co4-2-marks">Q100. <em>(Image <code>image31.png</code> — identical to Q116)</em> Find the real root of $x^3 + 5x - 11 = 0$ by Newton-Raphson method. <em>(L2, CO4, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>Let $f(x) = x^3 + 5x - 11$, $f'(x) = 3x^2 + 5$.</li>
+<li>$f(1) = -5 &lt; 0$, $f(2) = 7 &gt; 0 \implies$ root lies in $(1, 2)$. Take $x_0 = 1.5$.</li>
+<li>$x_1 = 1.5 - \frac{1.5^3 + 7.5 - 11}{3(1.5^2) + 5} = 1.5 - \frac{-0.125}{11.75} = \mathbf{1.51064}$.</li>
+<li>$x_2 = 1.51064 - \frac{f(1.51064)}{f'(1.51064)} = \mathbf{1.51060}$.</li>
+<li><strong>Real root:</strong> $\mathbf{x \approx 1.5106}$.</li>
+</ul>
+</div>
+</div>
+<hr />
+<h2 id="part-b-8-mark-questions-q101q120">Part B — 8-Mark Questions (Q101–Q120)</h2>
+<div class="q-card" id="q101" data-q="q101">
+  <div class="q-header"><h3 id="q101-image-image47png-form-the-difference-table-and-find-math_1421-using-newtons-forward-interpolation-formula-for-math_1422-math_1423-l2-co4-8-marks">Q101. <em>(Image <code>image47.png</code>)</em> Form the difference table and find $f(0.5)$ using Newton's forward interpolation formula for: $x = [0, 1, 2, 3, 4]$, $y = [1, 7, 23, 55, 109]$. <em>(L2, CO4, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+Forward difference table ($h = 1$):</p>
+<table>
+<thead>
+<tr>
+<th>$x$</th>
+<th>$y$</th>
+<th>$\Delta y$</th>
+<th>$\Delta^2 y$</th>
+<th>$\Delta^3 y$</th>
+<th>$\Delta^4 y$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$0$</td>
+<td><strong>$1$</strong></td>
+<td><strong>$6$</strong></td>
+<td><strong>$10$</strong></td>
+<td><strong>$6$</strong></td>
+<td><strong>$0$</strong></td>
+</tr>
+<tr>
+<td>$1$</td>
+<td>$7$</td>
+<td>$16$</td>
+<td>$16$</td>
+<td>$6$</td>
+<td></td>
+</tr>
+<tr>
+<td>$2$</td>
+<td>$23$</td>
+<td>$32$</td>
+<td>$22$</td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>$3$</td>
+<td>$55$</td>
+<td>$54$</td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+<tr>
+<td>$4$</td>
+<td>$109$</td>
+<td></td>
+<td></td>
+<td></td>
+<td></td>
+</tr>
+</tbody>
+</table>
+<p>Here $x_0 = 0$, $h = 1$, $p = \frac{0.5 - 0}{1} = 0.5$.
+$$f(0.5) = y_0 + p\Delta y_0 + \frac{p(p-1)}{2!}\Delta^2 y_0 + \frac{p(p-1)(p-2)}{3!}\Delta^3 y_0$$
+$$= 1 + 0.5(6) + \frac{0.5(-0.5)}{2}(10) + \frac{0.5(-0.5)(-1.5)}{6}(6) = 1 + 3 - 1.25 + 0.375 = \mathbf{3.125}$$</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q102" data-q="q102">
+  <div class="q-header"><h3 id="q102-image-image67png-use-taylors-series-method-to-find-math_1454-at-math_1455-to-five-decimal-places-given-math_1456-math_1457-l2-co4-8-marks">Q102. <em>(Image <code>image67.png</code>)</em> Use Taylor's series method to find $y$ at $x = 0.4$ to five decimal places given $\frac{dy}{dx} = x^2 y - 1$, $y(0) = 1$. <em>(L2, CO4, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+At $x_0 = 0, y_0 = 1$:
+- $y' = x^2 y - 1 \implies y'(0) = -1$
+- $y'' = 2xy + x^2 y' \implies y''(0) = 0$
+- $y''' = 2y + 4xy' + x^2 y'' \implies y'''(0) = 2(1) = 2$
+- $y^{(4)} = 6y' + 6xy'' + x^2 y''' \implies y^{(4)}(0) = 6(-1) = -6$
+- $y^{(5)} = 12y'' + 8xy''' + x^2 y^{(4)} \implies y^{(5)}(0) = 0$
+- $y^{(6)} = 20y''' + 10xy^{(4)} + x^2 y^{(5)} \implies y^{(6)}(0) = 40$</p>
+<p>Taylor's series at $x = 0.4$:
+$$y(0.4) = 1 - 0.4 + 0 + \frac{2(0.4)^3}{6} - \frac{6(0.4)^4}{24} + 0 + \frac{40(0.4)^6}{720}$$
+$$= 0.6 + 0.021333 - 0.006400 + 0.000228 = \mathbf{0.61516}$$</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q103" data-q="q103">
+  <div class="q-header"><h3 id="q103-image-image68png-employ-taylors-series-method-to-obtain-approximate-value-of-math_1466-at-math_1467-for-math_1468-math_1469-l2-co4-8-marks">Q103. <em>(Image <code>image68.png</code>)</em> Employ Taylor's series method to obtain approximate value of $y$ at $x = 0.2$ for $\frac{dy}{dx} = 2y + 3e^x$, $y(0) = 0$. <em>(L2, CO4, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+At $x_0 = 0, y_0 = 0$:
+- $y' = 2y + 3e^x \implies y'(0) = 3$
+- $y'' = 2y' + 3e^x \implies y''(0) = 2(3) + 3 = 9$
+- $y''' = 2y'' + 3e^x \implies y'''(0) = 2(9) + 3 = 21$
+- $y^{(4)} = 2y''' + 3e^x \implies y^{(4)}(0) = 2(21) + 3 = 45$
+- $y^{(5)} = 2y^{(4)} + 3e^x \implies y^{(5)}(0) = 2(45) + 3 = 93$</p>
+<p>At $x = 0.2$:
+$$y(0.2) = 0 + 3(0.2) + \frac{9(0.2)^2}{2} + \frac{21(0.2)^3}{6} + \frac{45(0.2)^4}{24} + \frac{93(0.2)^5}{120}$$
+$$= 0.6 + 0.18 + 0.028 + 0.003 + 0.000248 = \mathbf{0.81125}$$</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q104" data-q="q104">
+  <div class="q-header"><h3 id="q104-image-image69png-solve-math_1477-math_1478-using-eulers-modified-method-to-find-math_1479-taking-math_1480-l3-co4-8-marks">Q104. <em>(Image <code>image69.png</code>)</em> Solve $\frac{dy}{dx} = \log(x+y)$, $y(0) = 2$ using Euler's modified method to find $y(0.4)$ taking $h = 0.4$. <em>(L3, CO4, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution (using $\log_{10}(x+y)$, standard in VTU/CMR notes):</strong>
+- Predictor: $y_1^{(0)} = 2 + 0.4 \log_{10}(0 + 2) = 2 + 0.4(0.30103) = 2.12041$.
+- Corrector 1: $y_1^{(1)} = 2 + \frac{0.4}{2}\left[\log_{10}(2) + \log_{10}(0.4 + 2.12041)\right] = 2 + 0.2(0.30103 + 0.40147) = 2.14050$.
+- Corrector 2: $y_1^{(2)} = 2 + 0.2\left[0.30103 + \log_{10}(2.54050)\right] = 2.14119$.
+- Corrector 3: $y_1^{(3)} = 2 + 0.2\left[0.30103 + \log_{10}(2.54119)\right] = \mathbf{2.14121}$.
+<em>(Note: If natural logarithm $\ln(x+y)$ is used, $y_1^{(0)} = 2.27726 \to y_1^{(3)} = \mathbf{2.34021}$.)</em></p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q105" data-q="q105">
+  <div class="q-header"><h3 id="q105-image-image70png-solve-math_1488-math_1489-using-eulers-modified-method-to-find-math_1490-math_1491-l3-co4-8-marks">Q105. <em>(Image <code>image70.png</code>)</em> Solve $\frac{dy}{dx} = \frac{y-x}{y+x}$, $y(1) = 2$ using Euler's modified method to find $y(1.2)$ ($h = 0.2$). <em>(L3, CO4, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+$x_0 = 1, y_0 = 2, h = 0.2$, $f(1, 2) = \frac{2-1}{2+1} = \frac{1}{3} = 0.33333$.
+- Predictor: $y_1^{(0)} = 2 + 0.2(0.33333) = 2.06667$.
+- Corrector 1: $y_1^{(1)} = 2 + 0.1\left[0.33333 + \frac{2.06667 - 1.2}{2.06667 + 1.2}\right] = 2 + 0.1(0.33333 + 0.26531) = 2.05986$.
+- Corrector 2: $y_1^{(2)} = 2 + 0.1\left[0.33333 + \frac{2.05986 - 1.2}{2.05986 + 1.2}\right] = \mathbf{2.05971}$.
+- Corrector 3: $y_1^{(3)} = \mathbf{2.05971}$. Thus <strong>$y(1.2) \approx 2.0597$</strong>.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q106" data-q="q106">
+  <div class="q-header"><h3 id="q106-image-image71png-solve-math_1499-math_1500-using-eulers-modified-method-to-find-math_1501-math_1502-l3-co4-8-marks">Q106. <em>(Image <code>image71.png</code>)</em> Solve $\frac{dy}{dx} = x^2 + y^2$, $y(0) = 1$ using Euler's modified method to find $y(0.1)$ ($h = 0.1$). <em>(L3, CO4, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+$x_0 = 0, y_0 = 1, h = 0.1$, $f(0, 1) = 1$.
+- Predictor: $y_1^{(0)} = 1 + 0.1(1) = 1.1$.
+- Corrector 1: $y_1^{(1)} = 1 + 0.05\left[1 + (0.1^2 + 1.1^2)\right] = 1 + 0.05(1 + 1.22) = 1.11100$.
+- Corrector 2: $y_1^{(2)} = 1 + 0.05\left[1 + (0.01 + 1.111^2)\right] = 1.11222$.
+- Corrector 3: $y_1^{(3)} = 1 + 0.05\left[1 + (0.01 + 1.11222^2)\right] = \mathbf{1.11235}$.
+Thus <strong>$y(0.1) \approx 1.1124$</strong>.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q107" data-q="q107">
+  <div class="q-header"><h3 id="q107-image-image23png-solve-math_1510-math_1511-using-eulers-modified-method-to-find-math_1512-math_1513-l3-co4-8-marks">Q107. <em>(Image <code>image23.png</code>)</em> Solve $\frac{dy}{dx} = 3x + \frac{y}{2}$, $y(0) = 1$ using Euler's modified method to find $y(0.1)$ ($h = 0.1$). <em>(L3, CO4, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+$x_0 = 0, y_0 = 1, h = 0.1$, $f(0, 1) = 0.5$.
+- Predictor: $y_1^{(0)} = 1 + 0.1(0.5) = 1.05$.
+- Corrector 1: $y_1^{(1)} = 1 + 0.05\left[0.5 + (0.3 + \frac{1.05}{2})\right] = 1 + 0.05(0.5 + 0.825) = 1.06625$.
+- Corrector 2: $y_1^{(2)} = 1 + 0.05\left[0.5 + (0.3 + \frac{1.06625}{2})\right] = 1.06666$.
+- Corrector 3: $y_1^{(3)} = \mathbf{1.06667}$. Thus <strong>$y(0.1) \approx 1.0667$</strong>.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q108" data-q="q108">
+  <div class="q-header"><h3 id="q108-image-image24png-solve-using-runge-kutta-method-to-find-math_1521-correct-to-4-decimal-places-given-math_1522-math_1523-math_1524-l3-co4-8-marks">Q108. <em>(Image <code>image24.png</code>)</em> Solve using Runge-Kutta method to find $y(0.2)$ correct to 4 decimal places given $\frac{dy}{dx} = y(x+y)$, $y(0) = 1$, $h = 0.2$. <em>(L3, CO4, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+- $k_1 = 0.2 \cdot f(0, 1) = 0.2(1) = \mathbf{0.20000}$
+- $k_2 = 0.2 \cdot f(0.1, 1.1) = 0.2 \cdot 1.1(1.2) = \mathbf{0.26400}$
+- $k_3 = 0.2 \cdot f(0.1, 1.132) = 0.2 \cdot 1.132(1.232) = \mathbf{0.27892}$
+- $k_4 = 0.2 \cdot f(0.2, 1.27892) = 0.2 \cdot 1.27892(1.47892) = \mathbf{0.37829}$
+- $y(0.2) = 1 + \frac{1}{6}(0.2 + 2(0.264) + 2(0.27892) + 0.37829) = \mathbf{1.2774}$.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q109" data-q="q109">
+  <div class="q-header"><h3 id="q109-image-image25png-solve-using-runge-kutta-method-to-find-math_1530-correct-to-4-decimal-places-given-math_1531-math_1532-math_1533-l3-co4-8-marks">Q109. <em>(Image <code>image25.png</code>)</em> Solve using Runge-Kutta method to find $y(0.2)$ correct to 4 decimal places given $\frac{dy}{dx} = \frac{y^2 - x^2}{y^2 + x^2}$, $y(0) = 1$, $h = 0.2$. <em>(L3, CO4, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+- $k_1 = 0.2 \cdot f(0, 1) = 0.2(1) = \mathbf{0.20000}$
+- $k_2 = 0.2 \cdot f(0.1, 1.1) = 0.2 \cdot \frac{1.21 - 0.01}{1.21 + 0.01} = \mathbf{0.19672}$
+- $k_3 = 0.2 \cdot f(0.1, 1.09836) = 0.2 \cdot \frac{1.2064 - 0.01}{1.2064 + 0.01} = \mathbf{0.19671}$
+- $k_4 = 0.2 \cdot f(0.2, 1.19671) = 0.2 \cdot \frac{1.43211 - 0.04}{1.43211 + 0.04} = \mathbf{0.18913}$
+- $y(0.2) = 1 + \frac{1}{6}(0.2 + 2(0.19672) + 2(0.19671) + 0.18913) = \mathbf{1.1960}$.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q110" data-q="q110">
+  <div class="q-header"><h3 id="q110-image-image26png-solve-using-runge-kutta-method-to-find-math_1539-correct-to-4-decimal-places-given-math_1540-math_1541-math_1542-l3-co4-8-marks">Q110. <em>(Image <code>image26.png</code>)</em> Solve using Runge-Kutta method to find $y(0.2)$ correct to 4 decimal places given $\frac{dy}{dx} = x + y^2$, $y(0) = 1$ ($h = 0.2$). <em>(L3, CO4, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+- $k_1 = 0.2(0 + 1^2) = \mathbf{0.20000}$
+- $k_2 = 0.2(0.1 + 1.1^2) = \mathbf{0.26200}$
+- $k_3 = 0.2(0.1 + 1.131^2) = \mathbf{0.27583}$
+- $k_4 = 0.2(0.2 + 1.27583^2) = \mathbf{0.36555}$
+- $y(0.2) = 1 + \frac{1}{6}(0.2 + 2(0.262) + 2(0.27583) + 0.36555) = \mathbf{1.2735}$.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q111" data-q="q111">
+  <div class="q-header"><h3 id="q111-image-image27png-solve-using-runge-kutta-method-to-find-math_1548-correct-to-4-decimal-places-given-math_1549-printed-as-math_1550-math_1551-math_1552-l3-co4-8-marks">Q111. <em>(Image <code>image27.png</code>)</em> Solve using Runge-Kutta method to find $y(0.2)$ correct to 4 decimal places given $\frac{dy}{dx} = \frac{y-x}{y+x}$ <em>(printed as $v+x$)</em>, $y(0) = 1$, $h = 0.2$. <em>(L3, CO4, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+- $k_1 = 0.2 \cdot \frac{1-0}{1+0} = \mathbf{0.20000}$
+- $k_2 = 0.2 \cdot \frac{1.1 - 0.1}{1.1 + 0.1} = \mathbf{0.16667}$
+- $k_3 = 0.2 \cdot \frac{1.08333 - 0.1}{1.08333 + 0.1} = \mathbf{0.16620}$
+- $k_4 = 0.2 \cdot \frac{1.16620 - 0.2}{1.16620 + 0.2} = \mathbf{0.14144}$
+- $y(0.2) = 1 + \frac{1}{6}(0.2 + 2(0.16667) + 2(0.16620) + 0.14144) = \mathbf{1.1679}$.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q112" data-q="q112">
+  <div class="q-header"><h3 id="q112-image-image37png-apply-milnes-method-to-find-math_1558-given-math_1559-math_1560-math_1561-math_1562-math_1563-l3-co4-8-marks">Q112. <em>(Image <code>image37.png</code>)</em> Apply Milne's method to find $y(0.8)$ given $y' = x - y^2$, $y(0)=0$, $y(0.2)=0.02$, $y(0.4)=0.0795$, $y(0.6)=0.1762$. <em>(L3, CO4, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution ($h = 0.2$):</strong>
+- $y_0' = 0$, $y_1' = 0.2 - 0.02^2 = 0.19960$, $y_2' = 0.4 - 0.0795^2 = 0.39368$, $y_3' = 0.6 - 0.1762^2 = 0.56895$.
+- <strong>Predictor:</strong> $y_4^{(p)} = 0 + \frac{4(0.2)}{3}(2(0.19960) - 0.39368 + 2(0.56895)) = \mathbf{0.30491}$.
+- $y_4' = 0.8 - (0.30491)^2 = 0.70703$.
+- <strong>Corrector:</strong> $y_4^{(c)} = 0.0795 + \frac{0.2}{3}(0.39368 + 4(0.56895) + 0.70703) = \mathbf{0.30460}$ (refined: $\mathbf{0.30461}$).</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q113" data-q="q113">
+  <div class="q-header"><h3 id="q113-image-image28png-solve-using-milnes-method-for-math_1573-find-math_1574-given-math_1575-math_1576-math_1577-math_1578-l2-co4-8-marks">Q113. <em>(Image <code>image28.png</code>)</em> Solve using Milne's method for $\frac{dy}{dx} = xy + y^2$, find $y(0.4)$ given $y(0)=1$, $y(0.1)=1.1169$, $y(0.2)=1.2773$, $y(0.3)=1.504$. <em>(L2, CO4, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution ($h = 0.1$):</strong>
+- $y_0' = 1$, $y_1' = 1.35916$, $y_2' = 1.88696$, $y_3' = 2.71322$.
+- <strong>Predictor:</strong> $y_4^{(p)} = 1 + \frac{0.4}{3}(2(1.35916) - 1.88696 + 2(2.71322)) = \mathbf{1.83437}$.
+- $y_4' = 0.4(1.83437) + 1.83437^2 = 4.09867$.
+- <strong>Corrector 1:</strong> $y_4^{(c1)} = 1.2773 + \frac{0.1}{3}(1.88696 + 4(2.71322) + 4.09867) = \mathbf{1.83858}$.
+- <strong>Corrector 2:</strong> Using $y_4' = 0.4(1.83858)+1.83858^2 = 4.11581 \implies y_4^{(c2)} = \mathbf{1.83915}$.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q114" data-q="q114">
+  <div class="q-header"><h3 id="q114-image-image29png-solve-by-milnes-method-to-find-math_1588-given-math_1589-math_1590-math_1591-math_1592-math_1593-l2-co4-8-marks">Q114. <em>(Image <code>image29.png</code>)</em> Solve by Milne's method to find $y(0.4)$ given $\frac{dy}{dx} = x^2 + y^2$, $y(0)=1$, $y(0.1)=1.1113$, $y(0.2)=1.2507$, $y(0.3)=1.426$. <em>(L2, CO4, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution ($h = 0.1$):</strong>
+- $y_0' = 1$, $y_1' = 1.24499$, $y_2' = 1.60425$, $y_3' = 2.12348$.
+- <strong>Predictor:</strong> $y_4^{(p)} = 1 + \frac{0.4}{3}(2(1.24499) - 1.60425 + 2(2.12348)) = \mathbf{1.68436}$.
+- $y_4' = 0.16 + 1.68436^2 = 2.99706$.
+- <strong>Corrector 1:</strong> $y_4^{(c1)} = 1.2507 + \frac{0.1}{3}(1.60425 + 4(2.12348) + 2.99706) = \mathbf{1.68721}$.
+- <strong>Corrector 2:</strong> $y_4^{(c2)} = \mathbf{1.68753}$.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q115" data-q="q115">
+  <div class="q-header"><h3 id="q115-image-image30png-find-the-real-root-of-math_1603-by-newton-raphson-method-l2-co4-8-marks">Q115. <em>(Image <code>image30.png</code>)</em> Find the real root of $x^3 - 2x - 5 = 0$ by Newton-Raphson method. <em>(L2, CO4, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+$f(x) = x^3 - 2x - 5$, $f'(x) = 3x^2 - 2$. Since $f(2) = -1 &lt; 0$ and $f(3) = 16 &gt; 0$, take $x_0 = 2$.
+- $x_1 = 2 - \frac{-1}{10} = \mathbf{2.1}$
+- $x_2 = 2.1 - \frac{2.1^3 - 4.2 - 5}{3(2.1^2) - 2} = 2.1 - \frac{0.061}{11.23} = \mathbf{2.09457}$
+- $x_3 = 2.09457 - \frac{0.00018}{11.1617} = \mathbf{2.09455}$
+<strong>Real root:</strong> $\mathbf{x \approx 2.09455}$.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q116" data-q="q116">
+  <div class="q-header"><h3 id="q116-image-image31png-identical-to-q100-find-the-real-root-of-math_1613-by-newton-raphson-method-l2-co4-8-marks">Q116. <em>(Image <code>image31.png</code> — identical to Q100)</em> Find the real root of $x^3 + 5x - 11 = 0$ by Newton-Raphson method. <em>(L2, CO4, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><em>(See </em><em>Q100</em><em> for complete solution: $x_0 = 1.5 \to x_1 = 1.51064 \to x_2 = \mathbf{1.51060}$.)</em></p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q117" data-q="q117">
+  <div class="q-header"><h3 id="q117-image-image32png-find-the-real-root-of-math_1615-by-regula-falsi-method-l2-co4-8-marks">Q117. <em>(Image <code>image32.png</code>)</em> Find the real root of $x^3 - 2x - 5 = 0$ by Regula Falsi method. <em>(L2, CO4, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+$f(2) = -1 &lt; 0$, $f(3) = 16 &gt; 0 \implies$ root in $(2, 3)$.
+1. $x_2 = \frac{2(16) - 3(-1)}{16 - (-1)} = \frac{35}{17} = \mathbf{2.05882}$, $f(2.05882) = -0.39080 &lt; 0 \implies$ root in $(2.05882, 3)$.
+2. $x_3 = \mathbf{2.08126}$, $f(x_3) = -0.14720 &lt; 0$.
+3. $x_4 = \mathbf{2.08964}$, $f(x_4) = -0.05468 &lt; 0$.
+4. $x_5 = \mathbf{2.09274}$, $f(x_5) = -0.02020 &lt; 0$.
+5. $x_6 = \mathbf{2.09388}$, $f(x_6) = -0.00745 &lt; 0$.
+6. $x_7 = \mathbf{2.09431}$ (converges to $\mathbf{2.09455}$).</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q118" data-q="q118">
+  <div class="q-header"><h3 id="q118-image-image33png-find-the-real-root-of-math_1632-by-regula-falsi-method-l2-co4-8-marks">Q118. <em>(Image <code>image33.png</code>)</em> Find the real root of $x^3 - 4x - 9 = 0$ by Regula Falsi method. <em>(L2, CO4, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+$f(2) = -9 &lt; 0$, $f(3) = 6 &gt; 0 \implies$ root in $(2, 3)$.
+1. $x_2 = \frac{2(6) - 3(-9)}{6 - (-9)} = \frac{39}{15} = \mathbf{2.60000}$, $f(2.6) = -1.82400 &lt; 0 \implies$ root in $(2.6, 3)$.
+2. $x_3 = \mathbf{2.69325}$, $f(x_3) = -0.23723 &lt; 0$.
+3. $x_4 = \mathbf{2.70492}$, $f(x_4) = -0.02891 &lt; 0$.
+4. $x_5 = \mathbf{2.70633}$, $f(x_5) = -0.00350 &lt; 0$.
+5. $x_6 = \mathbf{2.70650}$, $f(x_6) = -0.00042 &lt; 0$.
+6. $x_7 = \mathbf{2.70653}$. <strong>Real root:</strong> $\mathbf{x \approx 2.7065}$.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q119" data-q="q119">
+  <div class="q-header"><h3 id="q119-image-image49png-use-runge-kutta-method-to-find-math_1649-at-math_1650-to-five-places-of-decimal-given-math_1651-math_1652-l2-co4-8-marks">Q119. <em>(Image <code>image49.png</code>)</em> Use Runge-Kutta method to find $y$ at $x = 0.4$ to five places of decimal given $\frac{dy}{dx} = x^2 y + 1$, $y(0) = 0$. <em>(L2, CO4, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution (using $h = 0.2$ in two steps):</strong>
+- <strong>Step 1 ($x_0 = 0 \to 0.2$):</strong> $k_1 = 0.2$, $k_2 = 0.20020$, $k_3 = 0.20020$, $k_4 = 0.20160 \implies y(0.2) = \mathbf{0.20040}$.
+- <strong>Step 2 ($x_1 = 0.2 \to 0.4$):</strong> $k_1 = 0.20160$, $k_2 = 0.20542$, $k_3 = 0.20546$, $k_4 = 0.21299 \implies y(0.4) = \mathbf{0.40646}$.
+<em>(Single step $h = 0.4$ gives $y(0.4) = 0.40644$.)</em></p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q120" data-q="q120">
+  <div class="q-header"><h3 id="q120-image-image34png-solve-using-runge-kutta-method-math_1666-math_1667-and-find-math_1668-at-math_1669-math_1670-l2-co4-8-marks">Q120. <em>(Image <code>image34.png</code>)</em> Solve using Runge-Kutta method $\frac{dy}{dx} = 3x + \frac{y}{2}$, $y(0) = 1$ and find $y$ at $x = 0.1$ ($h = 0.1$). <em>(L2, CO4, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+- $k_1 = 0.1(0 + 0.5) = \mathbf{0.05000}$
+- $k_2 = 0.1(0.15 + 0.5125) = \mathbf{0.06625}$
+- $k_3 = 0.1(0.15 + 0.51656) = \mathbf{0.06666}$
+- $k_4 = 0.1(0.3 + 0.53333) = \mathbf{0.08333}$
+- $y(0.1) = 1 + \frac{1}{6}(0.05 + 2(0.06625) + 2(0.06666) + 0.08333) = \mathbf{1.06652}$.</p>
+</div>
+</div>
+<hr />
+<h1 id="module-5-numerical-methods-ii-partial-differential-equations-co5">MODULE 5: Numerical Methods — II (Partial Differential Equations) (<code>CO5</code>)</h1>
+<h2 id="part-a-2-mark-questions-q121q130">Part A — 2-Mark Questions (Q121–Q130)</h2>
+<div class="q-card" id="q121" data-q="q121">
+  <div class="q-header"><h3 id="q121-image-image51png-classify-the-partial-differential-equation-math_1676-l2-co5-2-marks">Q121. <em>(Image <code>image51.png</code>)</em> Classify the partial differential equation $2\frac{\partial^2 u}{\partial x^2} + 4\frac{\partial^2 u}{\partial x \partial y} + 3\frac{\partial^2 u}{\partial y^2} = 2$. <em>(L2, CO5, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>Comparing with $A u_{xx} + B u_{xy} + C u_{yy} + \dots = G$: $A = 2$, $B = 4$, $C = 3$.</li>
+<li>Discriminant: $\Delta = B^2 - 4AC = 4^2 - 4(2)(3) = 16 - 24 = -8 &lt; 0$.</li>
+<li>Since $B^2 - 4AC &lt; 0$, the PDE is <strong>Elliptic</strong>.</li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q122" data-q="q122">
+  <div class="q-header"><h3 id="q122-image-image52png-classify-the-pde-math_1683-l2-co5-2-marks">Q122. <em>(Image <code>image52.png</code>)</em> Classify the PDE $4u_{xx} + 4u_{xy} + u_{yy} + 2u_x - 4y = 0$. <em>(L2, CO5, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>$A = 4$, $B = 4$, $C = 1$.</li>
+<li>$\Delta = B^2 - 4AC = 4^2 - 4(4)(1) = 16 - 16 = 0$.</li>
+<li>Since $B^2 - 4AC = 0$, the PDE is <strong>Parabolic</strong>.</li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q123" data-q="q123">
+  <div class="q-header"><h3 id="q123-image-image53png-identical-to-q124-classify-the-pde-math_1689-l2-co5-2-marks">Q123. <em>(Image <code>image53.png</code> — identical to Q124)</em> Classify the PDE $(x+1)u_{xx} - 2(x+2)u_{xy} + (3+x)u_{yy} = 0$. <em>(L2, CO5, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>$A = x + 1$, $B = -2(x + 2)$, $C = x + 3$.</li>
+<li>$\Delta = B^2 - 4AC = 4(x+2)^2 - 4(x+1)(x+3) = 4(x^2+4x+4 - x^2-4x-3) = \mathbf{4 &gt; 0}$ for all $x$.</li>
+<li>Since $B^2 - 4AC &gt; 0$, the PDE is <strong>Hyperbolic</strong> everywhere.</li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q124" data-q="q124">
+  <div class="q-header"><h3 id="q124-image-image53png-identical-to-q123-classify-math_1696-l2-co5-2-marks">Q124. <em>(Image <code>image53.png</code> — identical to Q123)</em> Classify $(x+1)u_{xx} - 2(x+2)u_{xy} + (3+x)u_{yy} = 0$. <em>(L2, CO5, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li><strong>Hyperbolic</strong> everywhere ($\Delta = 4 &gt; 0$; see Q123).</li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q125" data-q="q125">
+  <div class="q-header"><h3 id="q125-image-image72png-find-the-value-at-interior-point-math_1698-given-math_1699-math_1700-math_1701-math_1702-l1-co5-2-marks">Q125. <em>(Image <code>image72.png</code>)</em> Find the value at interior point $u_1$ given $u_{\text{left}} = 10$, $u_{\text{right}} = 20$, $u_{\text{top}} = 30$, $u_{\text{bottom}} = 40$. <em>(L1, CO5, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>By the Standard Five-Point Formula:
+  $$u_1 = \frac{u_{\text{left}} + u_{\text{right}} + u_{\text{top}} + u_{\text{bottom}}}{4} = \frac{10 + 20 + 30 + 40}{4} = \frac{100}{4} = \mathbf{25}$$</li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q126" data-q="q126">
+  <div class="q-header"><h3 id="q126-how-are-second-order-linear-partial-differential-equations-classified-based-on-the-discriminant-l1-co5-2-marks">Q126. How are second order linear partial differential equations classified based on the discriminant? <em>(L1, CO5, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<p>For $A u_{xx} + B u_{xy} + C u_{yy} + D u_x + E u_y + F u = G$, using $\Delta = B^2 - 4AC$:
+- $\Delta &lt; 0 \implies$ <strong>Elliptic</strong> (e.g., Laplace's equation)
+- $\Delta = 0 \implies$ <strong>Parabolic</strong> (e.g., 1D Heat equation)
+- $\Delta &gt; 0 \implies$ <strong>Hyperbolic</strong> (e.g., 1D Wave equation)</p>
+</div>
+</div>
+<div class="q-card" id="q127" data-q="q127">
+  <div class="q-header"><h3 id="q127-write-the-standard-five-point-formula-used-to-solve-laplaces-equation-numerically-l1-co5-2-marks">Q127. Write the standard five point formula used to solve Laplace's equation numerically. <em>(L1, CO5, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<p>$$u_{i,j} = \frac{1}{4}\left(u_{i-1,j} + u_{i+1,j} + u_{i,j-1} + u_{i,j+1}\right)$$</p>
+</div>
+</div>
+<div class="q-card" id="q128" data-q="q128">
+  <div class="q-header"><h3 id="q128-image-image73png-same-pde-as-q121q146-classify-math_1708-l2-co5-2-marks">Q128. <em>(Image <code>image73.png</code> — same PDE as Q121/Q146)</em> Classify $2\frac{\partial^2 u}{\partial x^2} + 4\frac{\partial^2 u}{\partial x \partial y} + 3\frac{\partial^2 u}{\partial y^2} = 0$. <em>(L2, CO5, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>$A=2, B=4, C=3 \implies \Delta = 16 - 24 = -8 &lt; 0 \implies$ <strong>Elliptic</strong>.</li>
+</ul>
+</div>
+</div>
+<div class="q-card" id="q129" data-q="q129">
+  <div class="q-header"><h3 id="q129-state-the-bender-schmidt-formula-for-solving-the-1d-heat-equation-l1-co5-2-marks">Q129. State the Bender Schmidt formula for solving the 1D heat equation. <em>(L1, CO5, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<p>For $u_t = c^2 u_{xx}$, choosing step sizes $h = \Delta x$ and $k = \Delta t$ such that $\lambda = \frac{c^2 k}{h^2} = \frac{1}{2}$ (i.e., $k = \frac{h^2}{2c^2}$):
+$$u_{i, j+1} = \frac{1}{2}\left(u_{i-1, j} + u_{i+1, j}\right)$$</p>
+</div>
+</div>
+<div class="q-card" id="q130" data-q="q130">
+  <div class="q-header"><h3 id="q130-what-is-the-crank-nicolson-formula-for-1d-heat-equation-l1-co5-2-marks">Q130. What is the Crank Nicolson formula for 1D Heat equation? <em>(L1, CO5, 2 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>General form ($\lambda = \frac{c^2 k}{h^2}$):
+  $$-\lambda u_{i-1, j+1} + 2(1+\lambda)u_{i, j+1} - \lambda u_{i+1, j+1} = \lambda u_{i-1, j} + 2(1-\lambda)u_{i, j} + \lambda u_{i+1, j}$$</li>
+<li>Simplified form ($\lambda = 1$, i.e., $k = \frac{h^2}{c^2}$):
+  $$u_{i, j+1} = \frac{1}{4}\left(u_{i-1, j+1} + u_{i+1, j+1} + u_{i-1, j} + u_{i+1, j}\right)$$</li>
+</ul>
+</div>
+</div>
+<hr />
+<h2 id="part-b-8-mark-questions-q131q150">Part B — 8-Mark Questions (Q131–Q150)</h2>
+<div class="q-card" id="q131" data-q="q131">
+  <div class="q-header"><h3 id="q131-image-image54png-solve-laplaces-equation-math_1718-for-the-math_1719-interior-mesh-math_1720-with-boundary-values-top-math_1721-bottom-math_1722-left-math_1723-right-math_1724-l3-co5-8-marks">Q131. <em>(Image <code>image54.png</code>)</em> Solve Laplace's equation $u_{xx} + u_{yy} = 0$ for the $3 \times 3$ interior mesh ($u_1..u_9$) with boundary values: Top $[11.1, 17, 19.7]$, Bottom $[8.7, 12.1, 12.8]$, Left $[0, 0, 0]$, Right $[21.9, 21, 17]$. <em>(L3, CO5, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+Applying the Standard Five-Point Formula $u_{i,j} = \frac{1}{4}(u_{\text{up}}+u_{\text{down}}+u_{\text{left}}+u_{\text{right}})$ to the 9 interior nodes gives the linear system $A\mathbf{u} = \mathbf{b}$:
+- $4u_1 - u_2 - u_4 = 11.1$
+- $4u_2 - u_1 - u_3 - u_5 = 17$
+- $4u_3 - u_2 - u_6 = 19.7 + 21.9 = 41.6$
+- $4u_4 - u_1 - u_5 - u_7 = 0$
+- $4u_5 - u_2 - u_4 - u_6 - u_8 = 0$
+- $4u_6 - u_3 - u_5 - u_9 = 21$
+- $4u_7 - u_4 - u_8 = 8.7$
+- $4u_8 - u_5 - u_7 - u_9 = 12.1$
+- $4u_9 - u_6 - u_8 = 12.8 + 17 = 29.8$</p>
+<p>Solving via Liebmann's iteration (converged values):
+- $u_1 = \mathbf{7.847}$, $u_2 = \mathbf{13.676}$, $u_3 = \mathbf{17.894}$
+- $u_4 = \mathbf{6.613}$, $u_5 = \mathbf{11.962}$, $u_6 = \mathbf{16.299}$
+- $u_7 = \mathbf{6.644}$, $u_8 = \mathbf{11.262}$, $u_9 = \mathbf{14.340}$</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q132" data-q="q132">
+  <div class="q-header"><h3 id="q132-image-image62png-solve-laplaces-equation-math_1745-for-the-math_1746-interior-mesh-with-boundary-values-top-math_1747-bottom-math_1748-left-math_1749-right-math_1750-l3-co5-8-marks">Q132. <em>(Image <code>image62.png</code>)</em> Solve Laplace's equation $u_{xx} + u_{yy} = 0$ for the $3 \times 3$ interior mesh with boundary values: Top $[10, 15, 16]$, Bottom $[7.2, 10, 11.7]$, Left $[0, 0, 0]$, Right $[21.9, 21, 15]$. <em>(L3, CO5, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+Setting up the 9 five-point equations and iterating by Liebmann's method:
+- $u_1 = \mathbf{7.062}$, $u_2 = \mathbf{12.327}$, $u_3 = \mathbf{16.383}$
+- $u_4 = \mathbf{5.920}$, $u_5 = \mathbf{10.862}$, $u_6 = \mathbf{15.305}$
+- $u_7 = \mathbf{5.754}$, $u_8 = \mathbf{9.898}$, $u_9 = \mathbf{12.976}$</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q133" data-q="q133">
+  <div class="q-header"><h3 id="q133-image-image63png-solve-laplaces-equation-math_1760-for-the-math_1761-interior-mesh-math_1762-with-boundary-values-top-math_1763-bottom-math_1764-left-math_1765-right-math_1766-l3-co5-8-marks">Q133. <em>(Image <code>image63.png</code>)</em> Solve Laplace's equation $u_{xx} + u_{yy} = 0$ for the $2 \times 2$ interior mesh ($u_1, u_2; u_3, u_4$) with boundary values: Top $[100, 100]$, Bottom $[0, 0]$, Left $[20, 30]$, Right $[0, 0]$. <em>(L3, CO5, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+Five-point equations:
+1. $4u_1 = 100 + 20 + u_2 + u_3 \implies 4u_1 - u_2 - u_3 = 120$
+2. $4u_2 = 100 + 0 + u_1 + u_4 \implies -u_1 + 4u_2 - u_4 = 100$
+3. $4u_3 = 30 + 0 + u_1 + u_4 \implies -u_1 + 4u_3 - u_4 = 30$
+4. $4u_4 = 0 + 0 + u_2 + u_3 \implies -u_2 - u_3 + 4u_4 = 0$</p>
+<p>Adding (2) and (3): $4(u_2+u_3) - 2(u_1+u_4) = 130$; from (1)+(4): $4(u_1+u_4) - 2(u_2+u_3) = 120$.
+Solving exactly:
+- $u_1 = \frac{550}{12} = \mathbf{45.833}$
+- $u_2 = \frac{485}{12} = \mathbf{40.417}$
+- $u_3 = \frac{275}{12} = \mathbf{22.917}$
+- $u_4 = \frac{190}{12} = \mathbf{15.833}$</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q134" data-q="q134">
+  <div class="q-header"><h3 id="q134-image-image61png-solve-math_1777-in-math_1778-math_1779-with-math_1780-math_1781-math_1782-math_1783-compute-up-to-the-2nd-liebmann-iteration-to-2-decimal-places-l3-co5-8-marks">Q134. <em>(Image <code>image61.png</code>)</em> Solve $\nabla^2 u = 0$ in $0 \le x \le 4, 0 \le y \le 4$ ($h = 1$) with $u(0,y)=0$, $u(4,y)=12+y$, $u(x,0)=3x$, $u(x,4)=x^2$. Compute up to the 2nd Liebmann iteration (to 2 decimal places). <em>(L3, CO5, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+Boundary grid values ($h = 1$):
+- Top ($y=4$, $x=1,2,3$): $1, 4, 9$
+- Bottom ($y=0$, $x=1,2,3$): $3, 6, 9$
+- Left ($x=0$, $y=3,2,1$): $0, 0, 0$
+- Right ($x=4$, $y=3,2,1$): $15, 14, 13$</p>
+<p>Using Liebmann's Gauss-Seidel iteration ($u^{(k+1)}$ uses latest available neighbors, starting from $u^{(0)}=0$):
+- <strong>Iteration 1:</strong>
+  $u_1=0.25, u_2=1.06, u_3=6.27, u_4=0.06, u_5=0.28, u_6=5.14, u_7=0.77, u_8=1.76, u_9=7.22$
+- <strong>Iteration 2:</strong>
+  $u_1 = \mathbf{0.53}$, $u_2 = \mathbf{2.77}$, $u_3 = \mathbf{7.98}$
+  $u_4 = \mathbf{0.40}$, $u_5 = \mathbf{2.52}$, $u_6 = \mathbf{7.93}$
+  $u_7 = \mathbf{1.29}$, $u_8 = \mathbf{4.26}$, $u_9 = \mathbf{8.55}$
+<em>(Exact steady-state solution: $[2.37, 5.59, 9.87;\; 2.88, 6.13, 9.88;\; 3.01, 6.16, 9.51]$. Using the class-note SFPF/DFPF initial guess, 2nd iteration gives $[2.26, 5.58, 9.86;\; 2.87, 6.13, 9.87;\; 3.00, 6.16, 9.50]$.)</em></p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q135" data-q="q135">
+  <div class="q-header"><h3 id="q135-image-image60png-identical-to-q148-solve-math_1811-in-math_1812-math_1813-with-math_1814-math_1815-math_1816-math_1817-compute-up-to-the-2nd-liebmann-iteration-l3-co5-8-marks">Q135. <em>(Image <code>image60.png</code> — identical to Q148)</em> Solve $\nabla^2 u = 0$ in $0 \le x \le 4, 0 \le y \le 4$ ($h = 1$) with $u(0,y)=0$, $u(4,y)=10+y$, $u(x,0)=3x^2$, $u(x,4)=x^3$. Compute up to the 2nd Liebmann iteration. <em>(L3, CO5, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+Boundary grid values ($h = 1$):
+- Top ($y=4$, $x=1,2,3$): $1, 8, 27$
+- Bottom ($y=0$, $x=1,2,3$): $3, 12, 27$
+- Left ($x=0$, $y=3,2,1$): $0, 0, 0$
+- Right ($x=4$, $y=3,2,1$): $13, 12, 11$</p>
+<p>Starting from $u^{(0)}=0$:
+- <strong>Iteration 1:</strong> $[0.25, 2.06, 10.52;\; 0.06, 0.53, 5.76;\; 0.77, 3.32, 11.77]$
+- <strong>Iteration 2:</strong>
+  $u_1 = \mathbf{0.78}$, $u_2 = \mathbf{4.96}$, $u_3 = \mathbf{12.68}$
+  $u_4 = \mathbf{0.52}$, $u_5 = \mathbf{3.64}$, $u_6 = \mathbf{10.02}$
+  $u_7 = \mathbf{1.71}$, $u_8 = \mathbf{7.28}$, $u_9 = \mathbf{13.83}$
+<em>(Exact steady-state solution: $[3.58, 9.05, 15.51;\; 4.27, 9.13, 12.98;\; 4.37, 10.20, 15.30]$.)</em></p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q136" data-q="q136">
+  <div class="q-header"><h3 id="q136-image-image55png-solve-math_1843-by-bender-schmidt-method-subject-to-math_1844-math_1845-math_1846-l3-co5-8-marks">Q136. <em>(Image <code>image55.png</code>)</em> Solve $\frac{\partial^2 u}{\partial x^2} - \frac{\partial u}{\partial t} = 0$ by Bender-Schmidt method subject to $u(0,t)=u(1,t)=0$, $u(x,0)=\sin\pi x$, $0 \le x \le 1$. <em>(L3, CO5, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution (taking $h = 0.2$, $c^2 = 1 \implies k = \frac{h^2}{2} = 0.02$):</strong>
+Formula: $u_{i, j+1} = \frac{1}{2}(u_{i-1, j} + u_{i+1, j})$.</p>
+<table>
+<thead>
+<tr>
+<th>$t \backslash x$</th>
+<th>$0.0$</th>
+<th>$0.2$</th>
+<th>$0.4$</th>
+<th>$0.6$</th>
+<th>$0.8$</th>
+<th>$1.0$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$0.00$</td>
+<td>$0$</td>
+<td>$0.5878$</td>
+<td>$0.9511$</td>
+<td>$0.9511$</td>
+<td>$0.5878$</td>
+<td>$0$</td>
+</tr>
+<tr>
+<td>$0.02$</td>
+<td>$0$</td>
+<td>$0.4755$</td>
+<td>$0.7694$</td>
+<td>$0.7694$</td>
+<td>$0.4755$</td>
+<td>$0$</td>
+</tr>
+<tr>
+<td>$0.04$</td>
+<td>$0$</td>
+<td>$0.3847$</td>
+<td>$0.6225$</td>
+<td>$0.6225$</td>
+<td>$0.3847$</td>
+<td>$0$</td>
+</tr>
+<tr>
+<td>$0.06$</td>
+<td>$0$</td>
+<td>$0.3112$</td>
+<td>$0.5036$</td>
+<td>$0.5036$</td>
+<td>$0.3112$</td>
+<td>$0$</td>
+</tr>
+<tr>
+<td>$0.08$</td>
+<td>$0$</td>
+<td>$0.2518$</td>
+<td>$0.4074$</td>
+<td>$0.4074$</td>
+<td>$0.2518$</td>
+<td>$0$</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q137" data-q="q137">
+  <div class="q-header"><h3 id="q137-image-image76png-identical-to-q147-solve-math_1892-subject-to-math_1893-math_1894-taking-math_1895-up-to-math_1896-seconds-using-bender-schmidt-method-l3-co5-8-marks">Q137. <em>(Image <code>image76.png</code> — identical to Q147)</em> Solve $\frac{\partial^2 u}{\partial x^2} - \frac{\partial u}{\partial t} = 0$ subject to $u(0,t)=u(5,t)=0$, $u(x,0)=x^2(25-x^2)$ taking $h = 1$ up to $3$ seconds using Bender-Schmidt method. <em>(L3, CO5, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+Here $c^2 = 1$, $h = 1 \implies k = \frac{h^2}{2c^2} = 0.5$ s (so $3$ seconds $= 6$ time steps).</p>
+<table>
+<thead>
+<tr>
+<th>$t \backslash x$</th>
+<th>$0$</th>
+<th>$1$</th>
+<th>$2$</th>
+<th>$3$</th>
+<th>$4$</th>
+<th>$5$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$0.0$</td>
+<td>$0$</td>
+<td>$24$</td>
+<td>$84$</td>
+<td>$144$</td>
+<td>$144$</td>
+<td>$0$</td>
+</tr>
+<tr>
+<td>$0.5$</td>
+<td>$0$</td>
+<td>$42$</td>
+<td>$84$</td>
+<td>$114$</td>
+<td>$72$</td>
+<td>$0$</td>
+</tr>
+<tr>
+<td>$1.0$</td>
+<td>$0$</td>
+<td>$42$</td>
+<td>$78$</td>
+<td>$78$</td>
+<td>$57$</td>
+<td>$0$</td>
+</tr>
+<tr>
+<td>$1.5$</td>
+<td>$0$</td>
+<td>$39$</td>
+<td>$60$</td>
+<td>$67.5$</td>
+<td>$39$</td>
+<td>$0$</td>
+</tr>
+<tr>
+<td>$2.0$</td>
+<td>$0$</td>
+<td>$30$</td>
+<td>$53.25$</td>
+<td>$49.5$</td>
+<td>$33.75$</td>
+<td>$0$</td>
+</tr>
+<tr>
+<td>$2.5$</td>
+<td>$0$</td>
+<td>$26.625$</td>
+<td>$39.75$</td>
+<td>$43.5$</td>
+<td>$24.75$</td>
+<td>$0$</td>
+</tr>
+<tr>
+<td>$3.0$</td>
+<td>$0$</td>
+<td><strong>$19.875$</strong></td>
+<td><strong>$35.0625$</strong></td>
+<td><strong>$32.25$</strong></td>
+<td><strong>$21.75$</strong></td>
+<td>$0$</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q138" data-q="q138">
+  <div class="q-header"><h3 id="q138-image-image56png-identical-to-q150-solve-math_1957-by-bender-schmidt-method-with-math_1958-math_1959-math_1960-math_1961-math_1962-l3-co5-8-marks">Q138. <em>(Image <code>image56.png</code> — identical to Q150)</em> Solve $\frac{\partial^2 u}{\partial x^2} - 32\frac{\partial u}{\partial t} = 0$ by Bender-Schmidt method with $u(0,t)=0$, $u(x,0)=0$, $u(1,t)=t$, $0 &lt; x &lt; 1$, $h = 0.25$. <em>(L3, CO5, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+Here $c^2 = \frac{1}{32}$, $h = 0.25 \implies k = \frac{h^2}{2c^2} = \frac{0.0625}{2(1/32)} = \mathbf{1}$ second.</p>
+<table>
+<thead>
+<tr>
+<th>$t \backslash x$</th>
+<th>$0$</th>
+<th>$0.25$</th>
+<th>$0.50$</th>
+<th>$0.75$</th>
+<th>$1.00$</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+</tr>
+<tr>
+<td>$1$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$1$</td>
+</tr>
+<tr>
+<td>$2$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0.5$</td>
+<td>$2$</td>
+</tr>
+<tr>
+<td>$3$</td>
+<td>$0$</td>
+<td>$0$</td>
+<td>$0.25$</td>
+<td>$1.0$</td>
+<td>$3$</td>
+</tr>
+<tr>
+<td>$4$</td>
+<td>$0$</td>
+<td>$0.125$</td>
+<td>$0.50$</td>
+<td>$1.625$</td>
+<td>$4$</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q139" data-q="q139">
+  <div class="q-header"><h3 id="q139-image-image57png-using-crank-nicolson-simplified-formula-solve-math_2001-math_2002-math_2003-math_2004-math_2005-taking-math_2006-for-one-time-step-l3-co5-8-marks">Q139. <em>(Image <code>image57.png</code>)</em> Using Crank-Nicolson simplified formula solve $\frac{\partial^2 u}{\partial x^2} - \frac{\partial u}{\partial t} = 0$, $0 &lt; x &lt; 1$, $u(0,t)=0$, $u(1,t)=0$, $u(x,0)=100x(1-x)$, taking $h = 0.25$ for one time step. <em>(L3, CO5, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+With $\lambda = 1$, $k = h^2 = 0.0625$. At $t = 0$: $u_{0,0}=0$, $u_{1,0}=18.75$, $u_{2,0}=25$, $u_{3,0}=18.75$, $u_{4,0}=0$.
+Simplified CN equations ($4u_{i,1} = u_{i-1,1} + u_{i+1,1} + u_{i-1,0} + u_{i+1,0}$):
+- $4u_{1,1} - u_{2,1} = 0 + 25 = 25$
+- $-u_{1,1} + 4u_{2,1} - u_{3,1} = 18.75 + 18.75 = 37.5$
+- $-u_{2,1} + 4u_{3,1} = 25 + 0 = 25$
+By symmetry ($u_{1,1} = u_{3,1}$): $14 u_{1,1} = 137.5 \implies \mathbf{u_{1,1} = u_{3,1} = 9.8214}$, $\mathbf{u_{2,1} = 14.2857}$.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q140" data-q="q140">
+  <div class="q-header"><h3 id="q140-image-image58png-using-crank-nicolson-simplified-formula-solve-math_2022-math_2023-math_2024-math_2025-math_2026-for-one-step-in-math_2027-taking-math_2028-l3-co5-8-marks">Q140. <em>(Image <code>image58.png</code>)</em> Using Crank-Nicolson simplified formula solve $\frac{\partial^2 u}{\partial x^2} - 16\frac{\partial u}{\partial t} = 0$, $0 &lt; x &lt; 1$, $u(0,t)=0$, $u(1,t)=100t$, $u(x,0)=0$ for one step in $t$ taking $h = 0.25$. <em>(L3, CO5, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+Here $c^2 = \frac{1}{16}$, $\lambda = 1 \implies k = \frac{h^2}{c^2} = 16(0.25)^2 = 1$.
+At $t=0$: $u_{i,0} = 0$ for all $i$. At $t=1$: $u_{0,1}=0$, $u_{4,1}=100$.
+Equations:
+- $4u_{1,1} - u_{2,1} = 0$
+- $-u_{1,1} + 4u_{2,1} - u_{3,1} = 0$
+- $-u_{2,1} + 4u_{3,1} = 100$
+Solving: $u_{1,1} = \mathbf{1.7857}$, $u_{2,1} = \mathbf{7.1429}$, $u_{3,1} = \mathbf{26.7857}$.</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q141" data-q="q141">
+  <div class="q-header"><h3 id="q141-image-image59png-using-crank-nicolson-simplified-formula-solve-math_2043-math_2044-math_2045-math_2046-find-math_2047-for-math_2048-and-math_2049-l3-co5-8-marks">Q141. <em>(Image <code>image59.png</code>)</em> Using Crank-Nicolson simplified formula solve $\frac{\partial^2 u}{\partial x^2} - \frac{\partial u}{\partial t} = 0$, $u(0,t)=0$, $u(4,t)=0$, $u(x,0) = \frac{x}{3}(16-x^2)$, find $U_{ij}$ for $i=0,1,2,3,4$ and $j=0,1,2$. <em>(L3, CO5, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution ($h = 1, k = 1$):</strong>
+- <strong>$j = 0$:</strong> $[0,\ 5,\ 8,\ 7,\ 0]$
+- <strong>$j = 1$:</strong> $4u_{1,1}-u_{2,1}=8$, $-u_{1,1}+4u_{2,1}-u_{3,1}=12$, $-u_{2,1}+4u_{3,1}=8 \implies$
+  $U_{i,1} = [0,\ \mathbf{3.1429},\ \mathbf{4.5714},\ \mathbf{3.1429},\ 0]$
+- <strong>$j = 2$:</strong> $4u_{1,2}-u_{2,2}=4.5714$, $-u_{1,2}+4u_{2,2}-u_{3,2}=6.2857$, $-u_{2,2}+4u_{3,2}=4.5714 \implies$
+  $U_{i,2} = [0,\ \mathbf{1.7551},\ \mathbf{2.4490},\ \mathbf{1.7551},\ 0]$</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q142" data-q="q142">
+  <div class="q-header"><h3 id="q142-image-image64png-solve-the-elliptic-equation-math_2063-for-the-math_2064-interior-mesh-with-topbottom-math_2065-and-leftright-math_2066-use-liebmanns-method-for-2nd-and-3rd-iteration-l3-co5-8-marks">Q142. <em>(Image <code>image64.png</code>)</em> Solve the elliptic equation $u_{xx} + u_{yy} = 0$ for the $3 \times 3$ interior mesh with Top/Bottom $[500, 1000, 500]$ and Left/Right $[1000, 2000, 1000]$. Use Liebmann's method for 2nd and 3rd iteration. <em>(L3, CO5, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution (starting from $u^{(0)}=0$, Gauss-Seidel order $u_1 \dots u_9$):</strong>
+- <strong>Iteration 1:</strong> $[375.00,\ 343.75,\ 460.94;\; 593.75,\ 234.38,\ 673.83;\; 523.44,\ 439.45,\ 653.32]$
+- <strong>Iteration 2:</strong>
+  $u_1=\mathbf{609.38}, u_2=\mathbf{576.17}, u_3=\mathbf{687.50}, u_4=\mathbf{841.80}, u_5=\mathbf{632.81}, u_6=\mathbf{993.41}, u_7=\mathbf{695.31}, u_8=\mathbf{745.36}, u_9=\mathbf{809.69}$
+- <strong>Iteration 3:</strong>
+  $u_1=\mathbf{729.49}, u_2=\mathbf{762.45}, u_3=\mathbf{813.96}, u_4=\mathbf{1014.40}, u_5=\mathbf{878.91}, u_6=\mathbf{1125.64}, u_7=\mathbf{814.94}, u_8=\mathbf{875.89}, u_9=\mathbf{875.38}$
+<em>(Exact steady-state values: $u_1=u_3=u_7=u_9=937.5$, $u_2=u_8=1000$, $u_4=u_6=1250$, $u_5=1125$. Using the class-note SFPF/DFPF initial guess, 2nd iteration gives $[1019.53, 1086.42, 987.30;\; 1336.43, 1244.63, 1306.45;\; 987.01, 1056.37, 965.77]$ and 3rd iteration gives $[986.71, 1052.02, 964.98;\; 1303.08, 1199.76, 1289.64;\; 964.86, 1021.58, 951.56]$.)</em></p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q143" data-q="q143">
+  <div class="q-header"><h3 id="q143-image-image65png-classify-the-following-second-order-pdes-as-elliptic-parabolic-or-hyperbolic-l2-co5-8-marks">Q143. <em>(Image <code>image65.png</code>)</em> Classify the following second order PDEs as elliptic, parabolic, or hyperbolic: <em>(L2, CO5, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<ol>
+<li>$u_{xx} + u_{yy} = 0$: $A=1, B=0, C=1 \implies \Delta = 0 - 4(1)(1) = -4 &lt; 0 \implies$ <strong>Elliptic</strong>.</li>
+<li>$u_{xx} - u_{yy} = 0$: $A=1, B=0, C=-1 \implies \Delta = 0 - 4(1)(-1) = 4 &gt; 0 \implies$ <strong>Hyperbolic</strong>.</li>
+<li>$u_{xx} + 2u_{xy} + u_{yy} = 0$: $A=1, B=2, C=1 \implies \Delta = 4 - 4(1)(1) = 0 \implies$ <strong>Parabolic</strong>.</li>
+</ol>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q144" data-q="q144">
+  <div class="q-header"><h3 id="q144-image-image66png-classify-the-following-second-order-pdes-as-elliptic-parabolic-or-hyperbolic-l2-co5-8-marks">Q144. <em>(Image <code>image66.png</code>)</em> Classify the following second order PDEs as elliptic, parabolic, or hyperbolic: <em>(L2, CO5, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<ol>
+<li>$4u_{xx} + 4u_{xy} + u_{yy} = 0$: $A=4, B=4, C=1 \implies \Delta = 16 - 16 = 0 \implies$ <strong>Parabolic</strong>.</li>
+<li>$u_{xx} + 3u_{xy} + 2u_{yy} = 0$: $A=1, B=3, C=2 \implies \Delta = 9 - 8 = 1 &gt; 0 \implies$ <strong>Hyperbolic</strong>.</li>
+<li>$9u_{xx} - 6u_{xy} + u_{yy} = 0$: $A=9, B=-6, C=1 \implies \Delta = 36 - 36 = 0 \implies$ <strong>Parabolic</strong>.</li>
+</ol>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q145" data-q="q145">
+  <div class="q-header"><h3 id="q145-image-image74png-classify-the-following-second-order-pdes-as-elliptic-parabolic-or-hyperbolic-l2-co5-8-marks">Q145. <em>(Image <code>image74.png</code>)</em> Classify the following second order PDEs as elliptic, parabolic, or hyperbolic: <em>(L2, CO5, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<ol>
+<li>$4u_{xx} + 4u_{xy} + 5u_{yy} = 0$: $A=4, B=4, C=5 \implies \Delta = 16 - 80 = -64 &lt; 0 \implies$ <strong>Elliptic</strong>.</li>
+<li>$u_{xx} - 4u_{xy} + 3u_{yy} = 0$: $A=1, B=-4, C=3 \implies \Delta = 16 - 12 = 4 &gt; 0 \implies$ <strong>Hyperbolic</strong>.</li>
+<li>$2u_{xx} + u_{xy} + 2u_{yy} = 0$: $A=2, B=1, C=2 \implies \Delta = 1 - 16 = -15 &lt; 0 \implies$ <strong>Elliptic</strong>.</li>
+</ol>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q146" data-q="q146">
+  <div class="q-header"><h3 id="q146-image-image75png-same-as-q128-classify-math_2096-l2-co5-8-marks">Q146. <em>(Image <code>image75.png</code> — same as Q128)</em> Classify $2\frac{\partial^2 u}{\partial x^2} + 4\frac{\partial^2 u}{\partial x \partial y} + 3\frac{\partial^2 u}{\partial y^2} = 0$. <em>(L2, CO5, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<ul>
+<li>$A=2, B=4, C=3 \implies \Delta = 16 - 24 = -8 &lt; 0 \implies$ <strong>Elliptic</strong>.</li>
+</ul>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q147" data-q="q147">
+  <div class="q-header"><h3 id="q147-image-image76png-identical-to-q137-solve-math_2098-with-math_2099-math_2100-math_2101-up-to-math_2102-s-by-bender-schmidt-l2-co5-8-marks">Q147. <em>(Image <code>image76.png</code> — identical to Q137)</em> Solve $\frac{\partial^2 u}{\partial x^2} - \frac{\partial u}{\partial t} = 0$ with $u(0,t)=u(5,t)=0$, $u(x,0)=x^2(25-x^2)$, $h=1$ up to $3$ s by Bender-Schmidt. <em>(L2, CO5, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><em>(See </em><em>Q137</em><em> for full step-by-step table: at $t = 3$ s, $u = [0,\ 19.875,\ 35.0625,\ 32.25,\ 21.75,\ 0]$.)</em></p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q148" data-q="q148">
+  <div class="q-header"><h3 id="q148-image-image60png-identical-to-q135-solve-math_2105-on-math_2106-with-math_2107-math_2108-math_2109-math_2110-l2-co5-8-marks">Q148. <em>(Image <code>image60.png</code> — identical to Q135)</em> Solve $\nabla^2 u = 0$ on $0 \le x \le 4, 0 \le y \le 4$ with $u(0,y)=0$, $u(4,y)=10+y$, $u(x,0)=3x^2$, $u(x,4)=x^3$. <em>(L2, CO5, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><em>(See </em><em>Q135</em><em> for complete boundary grid and Liebmann 2nd-iteration values.)</em></p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q149" data-q="q149">
+  <div class="q-header"><h3 id="q149-image-image77png-solve-laplaces-equation-over-the-math_2111-interior-mesh-math_2112-with-top-math_2113-left-math_2114-right-math_2115-bottom-math_2116-using-the-standard-five-point-formula-l2-co5-8-marks">Q149. <em>(Image <code>image77.png</code>)</em> Solve Laplace's equation over the $3 \times 3$ interior mesh ($u_1..u_9$) with Top $= [100, 100, 100]$, Left $= [100, 100, 100]$, Right $= [0, 0, 0]$, Bottom $= [0, 0, 0]$ using the Standard Five-Point Formula. <em>(L2, CO5, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><strong>Solution:</strong>
+By symmetry across the main diagonal ($u_2 = u_4$, $u_3 = u_7$, $u_6 = u_8$) and anti-symmetry ($u_5 = \frac{100+0}{2} = 50$, $u_1 + u_9 = 100$, $u_2 + u_8 = 100$, $u_3 = u_7 = 50$):
+- $u_1 = \mathbf{85.714}$, $u_2 = \mathbf{71.429}$, $u_3 = \mathbf{50.000}$
+- $u_4 = \mathbf{71.429}$, $u_5 = \mathbf{50.000}$, $u_6 = \mathbf{28.571}$
+- $u_7 = \mathbf{50.000}$, $u_8 = \mathbf{28.571}$, $u_9 = \mathbf{14.286}$</p>
+</div>
+</div>
+<hr />
+<div class="q-card" id="q150" data-q="q150">
+  <div class="q-header"><h3 id="q150-image-image56png-identical-to-q138-solve-math_2133-by-bender-schmidt-method-with-math_2134-math_2135-math_2136-math_2137-l2-co5-8-marks">Q150. <em>(Image <code>image56.png</code> — identical to Q138)</em> Solve $\frac{\partial^2 u}{\partial x^2} - 32\frac{\partial u}{\partial t} = 0$ by Bender-Schmidt method with $u(0,t)=0$, $u(x,0)=0$, $u(1,t)=t$, $h=0.25$. <em>(L2, CO5, 8 Marks)</em></h3></div>
+  <div class="q-solution">
+<p><em>(See </em><em>Q138</em><em> for full step-by-step table up to $t = 4$ s.)</em></p></div>
+</div>
+
+</main>
+<script>
+  document.querySelectorAll('.q-header').forEach(h => {
+    h.addEventListener('click', () => h.parentElement.classList.toggle('collapsed'));
+  });
+  function toggleAll(collapse) {
+    document.querySelectorAll('.q-card').forEach(c => c.classList.toggle('collapsed', collapse));
+  }
+  function filterCards() {
+    const q = document.getElementById('searchBox').value.trim().toLowerCase();
+    document.querySelectorAll('.q-card').forEach(c => {
+      c.style.display = (!q || c.textContent.toLowerCase().includes(q)) ? '' : 'none';
+    });
+  }
+</script>
+</body>
+</html>
